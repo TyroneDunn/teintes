@@ -1,0 +1,5 @@
+#!/bin/bash
+hasktags -e -x -o ./.tags ./
+
+# Load tags into Emacs with:
+# M-x visit-tags-table

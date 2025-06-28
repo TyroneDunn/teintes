@@ -12,13 +12,11 @@ import qualified ToneMap.Core.Pigments.Interpreter as PI
 
 interpret :: Interpret
 interpret state event =
-  case domain of
+  case getEventDomain event of
     App      -> empty state  -- TODO - Define app event interpreters
     Colours  -> CI.interpret state event
     Mixtures -> MI.interpret state event
     Pigments -> PI.interpret state event
-  where
-    Event domain _ _ = event
 
 empty :: AppState -> (AppState, [Effect])
 empty s = (s,[])

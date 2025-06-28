@@ -2,6 +2,7 @@ module Common.Payload
   ( Payload(..)
   , Key(..)
   , Value(..)
+  , mkPayload
   ) where
 
 import Data.Map (Map, fromList)

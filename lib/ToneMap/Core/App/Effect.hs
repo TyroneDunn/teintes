@@ -1,12 +1,19 @@
 module ToneMap.Core.App.Effect where
 
 import Common.Payload
+import ToneMap.Core.App.Event
+import ToneMap.Core.Pigments.Effect (PigmentsEffect(..))
 
-data Effect = Effect Identifier Payload
-  deriving (Eq,Read,Show)
+data Effect
+  = AEf AppEffect
+  | PEf PigmentsEffect
 
-data Identifier = Identifier String
-  deriving (Eq,Read,Show)
+data AppEffect
+  = UnhandledEvent Event
 
-mkEffect :: String -> Payload -> Effect
-mkEffect id pd = Effect (Identifier id) pd 
+unhandledEvent :: Event -> Effect
+unhandledEvent = AEf . UnhandledEvent
+
+loadPigments :: Effect
+loadPigments = PEf LoadPigments
+-- ...

@@ -6,15 +6,17 @@ import ToneMap.Core.App.Effect
 import ToneMap.Core.App.Domain
 import ToneMap.Core.App.Interpret
 import ToneMap.Core.App.Effects.UnhandledEvent
-import qualified ToneMap.Core.Pigments.Interpreter as P
+import qualified ToneMap.Core.Colours.Interpreter as CI
+import qualified ToneMap.Core.Mixtures.Interpreter as MI
+import qualified ToneMap.Core.Pigments.Interpreter as PI
 
 interpret :: Interpret
 interpret state event =
   case domain of
-    App      -> empty state  -- TODO - Delegate interpretion to specific domain interpreters
-    Colours  -> empty state 
-    Mixtures -> empty state
-    Pigments -> P.interpret state event
+    App      -> empty state  -- TODO - Define app event interpreters
+    Colours  -> CI.interpret state event
+    Mixtures -> MI.interpret state event
+    Pigments -> PI.interpret state event
   where
     Event domain _ _ = event
 

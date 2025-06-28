@@ -7,3 +7,6 @@ data Effect = Effect Identifier Payload
 
 data Identifier = Identifier String
   deriving (Eq,Read,Show)
+
+mkEffect :: String -> Payload -> Effect
+mkEffect id pd = Effect (Identifier id) pd 

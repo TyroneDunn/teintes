@@ -1,4 +1,4 @@
-module Core.Pigments.Domain.Error where
+module ToneMap.Core.Pigments.Domain.Error where
 
 import Common.Result (AppError(..))
 import Common.ID (ID)

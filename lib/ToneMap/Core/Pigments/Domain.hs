@@ -16,8 +16,8 @@ module ToneMap.Core.Pigments.Domain
   , pigmentAlreadyExists
   ) where
 
-import Core.Pigments.Domain.Pigment (Pigment(..))
-import Core.Pigments.Domain.Store
+import ToneMap.Core.Pigments.Domain.Pigment (Pigment(..))
+import ToneMap.Core.Pigments.Domain.Store
   ( PigmentsStore(..)
   , GetPigments
   , GetPigment
@@ -26,14 +26,14 @@ import Core.Pigments.Domain.Store
   , RemovePigment
   , PigmentExists
   )
-import Core.Pigments.Domain.Map
+import ToneMap.Core.Pigments.Domain.Map
   ( PigmentsMap
   , lookupPigment
   , insertPigment
   , updatePigment
   , deletePigment
   )
-import Core.Pigments.Domain.Error
+import ToneMap.Core.Pigments.Domain.Error
   ( pigmentNotFound
   , pigmentAlreadyExists
   )

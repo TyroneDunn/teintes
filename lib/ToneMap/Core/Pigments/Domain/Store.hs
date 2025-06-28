@@ -1,7 +1,7 @@
-module Core.Pigments.Domain.Store where
+module ToneMap.Core.Pigments.Domain.Store where
 
-import Core.Pigments.Domain.Pigment (Pigment)
-import Core.Pigments.Domain.Map (PigmentsMap)
+import ToneMap.Core.Pigments.Domain.Pigment (Pigment)
+import ToneMap.Core.Pigments.Domain.Map (PigmentsMap)
 import Common.ID (ID)
 import Common.Result (Result, AppError)
 

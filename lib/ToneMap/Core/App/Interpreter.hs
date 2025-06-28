@@ -1,22 +1,22 @@
 module ToneMap.Core.App.Interpreter where
 
+import ToneMap.Core.App.AppState
 import ToneMap.Core.App.Event
 import ToneMap.Core.App.Effect
 import ToneMap.Core.App.Domain
+import ToneMap.Core.App.Interpret
+import ToneMap.Core.App.Effects.UnhandledEvent
+import qualified ToneMap.Core.Pigments.Interpreter as P
 
-data AppState = AppState
-
-interpret :: AppState -> Event -> (AppState, [Effect])
+interpret :: Interpret
 interpret state event =
-  case dDomain of
+  case eDmn of
     App      -> empty state  -- TODO - Delegate interpretion to specific domain interpreters
     Colours  -> empty state 
     Mixtures -> empty state
-    Pigments -> empty state
-    _        -> empty state
+    Pigments -> P.interpret state event
   where
-    Event eDesc ePl = event
-    Description dDomain dDesc = eDesc
+    Event eDmn _ _ = event
 
 empty :: AppState -> (AppState, [Effect])
 empty s = (s,[])

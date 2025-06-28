@@ -58,16 +58,28 @@ library
     import:           warnings
 
     -- Modules exported by the library.
-    exposed-modules:  MyLib
+    exposed-modules:  MyLib,
+                      ToneMap.Core.App
 
     -- Modules included in this library but not exported.
-    -- other-modules:    Common
+    other-modules:    ToneMap.Core.App.AppState,
+                      ToneMap.Core.App.Domain,
+                      ToneMap.Core.App.Effect,
+                      ToneMap.Core.App.Effects,
+                      ToneMap.Core.App.Event,
+                      ToneMap.Core.App.Interpret,
+                      ToneMap.Core.App.Interpreter,
+                      ToneMap.Core.App.Effects.UnhandledEvent,
+                      ToneMap.Core.Pigments.Interpreter,
+                      Common.Description,
+                      Common.Payload
 
     -- LANGUAGE extensions used by modules in this package.
     -- other-extensions:
 
     -- Other library packages from which modules are imported.
-    build-depends:    base ^>=4.17.2.1
+    build-depends:    base ^>=4.17.2.1,
+                      containers
 
     -- Directories containing source files.
     hs-source-dirs:   lib

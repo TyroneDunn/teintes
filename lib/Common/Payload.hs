@@ -1,4 +1,4 @@
-module ToneMap.Core.App.Event.Payload
+module Common.Payload
   ( Payload(..)
   , Key(..)
   , Value(..)

@@ -2,11 +2,10 @@ module ToneMap.Core.App.Event
   ( Event(..)
   , Description(..)
   , Domain(..)
-  , module ToneMap.Core.App.Event.Payload
   ) where
 
 import ToneMap.Core.App.Domain (Domain(..))
-import ToneMap.Core.App.Event.Payload
+import Common.Payload
 
 import qualified Data.Map as M
 

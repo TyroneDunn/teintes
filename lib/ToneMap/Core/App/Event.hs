@@ -19,5 +19,7 @@ data Event = Event
  
 -- sample data
 e1 :: Event
-e1 = Event (Description App "Stub") (Payload M.empty)
+e1 = Event App "Stub" (Payload M.empty)
+e2 = Event Pigments "Get Pigments" (Payload M.empty)
+e3 = Event Pigments "Stub" (Payload M.empty)
 -- TODO - remove sample data

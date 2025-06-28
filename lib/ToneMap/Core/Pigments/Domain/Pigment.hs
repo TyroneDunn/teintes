@@ -1,4 +1,4 @@
-module Core.Pigments.Domain.Pigment where
+module ToneMap.Core.Pigments.Domain.Pigment where
 
 data Pigment =
   Pigment

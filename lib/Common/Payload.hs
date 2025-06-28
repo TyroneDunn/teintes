@@ -7,7 +7,7 @@ module Common.Payload
 import Data.Map (Map)
 
 newtype Payload = Payload (Map Key Value)
-  deriving (Show,Read)
+  deriving (Eq,Show,Read)
 
 newtype Key = Key String
   deriving (Eq,Ord,Show,Read)

@@ -1,22 +1,21 @@
-module ToneMap.Core.App.Event
-  ( Event(..)
-  , Description(..)
+module ToneMap.Core.App.Event where
+{-  ( Event(..)
   , Domain(..)
   ) where
-
+-}
 import ToneMap.Core.App.Domain (Domain(..))
 import Common.Payload
+import Common.Description
 
 import qualified Data.Map as M
 
 data Event = Event
-  { getEventDescription :: Description
+  { getEventDomain      :: Domain
+  , getEventDescription :: Description
   , getEventPayload     :: Payload
   }
   deriving (Show,Read)
 
-data Description = Description Domain String
-  deriving (Show,Read)
  
 -- sample data
 e1 :: Event

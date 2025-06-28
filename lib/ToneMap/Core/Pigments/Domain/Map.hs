@@ -1,7 +1,7 @@
-module Core.Pigments.Domain.Map where
+module ToneMap.Core.Pigments.Domain.Map where
 
-import Core.Pigments.Domain.Pigment (Pigment)
-import Core.Pigments.Domain.Error
+import ToneMap.Core.Pigments.Domain.Pigment (Pigment)
+import ToneMap.Core.Pigments.Domain.Error
   ( pigmentNotFound
   , pigmentAlreadyExists
   )
@@ -40,5 +40,3 @@ deletePigment id ms =
   case M.lookup id ms of
     Nothing -> failure (pigmentNotFound id)
     Just m  -> success (M.delete id ms) 
-
--- maybe add pigmentExists

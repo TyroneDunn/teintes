@@ -5,9 +5,13 @@ import ToneMap.Core.Mixtures.Event (MixturesEvent(..))
 import ToneMap.Core.Pigments.Event (PigmentsEvent(..))
 
 data Event
-  = PEv PigmentsEvent
+  = AEv AppEvent
+  | PEv PigmentsEvent
   | MEv MixturesEvent
   | CEv ColoursEvent
+  deriving (Show,Read)
+
+data AppEvent = AppEvent
   deriving (Show,Read)
 
 

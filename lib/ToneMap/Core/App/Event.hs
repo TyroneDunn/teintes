@@ -9,13 +9,6 @@ data Event
   | PEv PigmentsEvent
   | MEv MixturesEvent
   | CEv ColoursEvent
-  deriving (Show,Read)
 
 data AppEvent = AppEvent
   deriving (Show,Read)
-
-
--- sample data
-e1 :: Event
-e1 = PEv (GetPigmentRequest "asdf")
--- TODO - remove sample data

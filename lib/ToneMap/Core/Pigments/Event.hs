@@ -11,4 +11,8 @@ data PigmentsEvent
   = GetPigmentsRequest
   | GetPigmentRequest ID
   | AddPigmentRequest ID Pigment
-  deriving (Eq,Show,Read)
+  | PigmentAdded ID Pigment
+  | AddPigmentFaiure ID Pigment Error
+  deriving (Eq)
+
+type Error = String

@@ -18,25 +18,25 @@ import qualified Data.Map as M
 type PigmentsMap = M.Map ID Pigment
 
 lookupPigment :: ID -> PigmentsMap -> Result Pigment
-lookupPigment id ms =
-  case M.lookup id ms of
-    Nothing -> failure (pigmentNotFound id)
-    Just m  -> success m 
+lookupPigment pid ps =
+  case M.lookup pid ps of
+    Nothing -> failure (pigmentNotFound pid)
+    Just p  -> success p 
 
 insertPigment :: ID -> Pigment -> PigmentsMap -> Result PigmentsMap
-insertPigment id m ms =
-  case M.lookup id ms of
-    Just _  -> failure (pigmentAlreadyExists id)
-    Nothing -> success (M.insert id m ms)
+insertPigment pid p ps =
+  case M.lookup pid ps of
+    Just _  -> failure (pigmentAlreadyExists pid)
+    Nothing -> success (M.insert pid p ps)
 
 updatePigment :: ID -> Pigment -> PigmentsMap -> Result PigmentsMap
-updatePigment id m' ms =
-  case M.lookup id ms of
-    Nothing -> failure (pigmentNotFound id)
-    Just m  -> success (M.update (const (Just m')) id ms)
+updatePigment pid p' ps =
+  case M.lookup pid ps of
+    Nothing -> failure (pigmentNotFound pid)
+    Just _  -> success (M.update (const (Just p')) pid ps)
 
 deletePigment :: ID -> PigmentsMap -> Result PigmentsMap
-deletePigment id ms =
-  case M.lookup id ms of
-    Nothing -> failure (pigmentNotFound id)
-    Just m  -> success (M.delete id ms) 
+deletePigment pid ps =
+  case M.lookup pid ps of
+    Nothing -> failure (pigmentNotFound pid)
+    Just _  -> success (M.delete pid ps) 

@@ -40,4 +40,7 @@ There are two strategies here:
 
 Is there a scenario in which we construct 'valid' data and still need to validate?
 Can't immediately think of any...
+
+Solution: Make Invalid States Unrepresentable
+This eliminates the need for any validation in the core logic.
 -}

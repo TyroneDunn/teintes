@@ -59,20 +59,34 @@ library
 
     -- Modules exported by the library.
     exposed-modules:  MyLib,
-                      ToneMap.Core.App
-
+                      ToneMap.Core.App,
+                      ToneMap.Core.Pigments.Interpreter
     -- Modules included in this library but not exported.
     other-modules:    ToneMap.Core.App.AppState,
                       ToneMap.Core.App.Domain,
                       ToneMap.Core.App.Effect,
-                      ToneMap.Core.App.Effects,
                       ToneMap.Core.App.Event,
                       ToneMap.Core.App.Interpret,
                       ToneMap.Core.App.Interpreter,
-                      ToneMap.Core.App.Effects.UnhandledEvent,
-                      ToneMap.Core.Pigments.Interpreter,
+                      
+                      ToneMap.Core.Colours.Interpreter,
+                      ToneMap.Core.Colours.Event,
+                      
+                      ToneMap.Core.Mixtures.Interpreter,
+                      ToneMap.Core.Mixtures.Event,
+                      
+                      ToneMap.Core.Pigments.Domain,
+                      ToneMap.Core.Pigments.Domain.Error,
+                      ToneMap.Core.Pigments.Domain.Map,
+                      ToneMap.Core.Pigments.Domain.Pigment,
+                      ToneMap.Core.Pigments.Domain.Store,
+                      ToneMap.Core.Pigments.Effect,
+                      ToneMap.Core.Pigments.Event,
+                      
                       Common.Description,
-                      Common.Payload
+                      Common.ID,
+                      Common.Payload,
+                      Common.Result
 
     -- LANGUAGE extensions used by modules in this package.
     -- other-extensions:

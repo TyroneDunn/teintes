@@ -36,4 +36,11 @@ interpretGetPigmentRequest s id = (s,[])
 {- todo -
 validateGetPigmentRequest :: ID -> [ValidationError]
 validateGetPigmentRequest = undefined
+
+There are two strategies here:
+1. Validate input that has been constructed without rules
+2. Ensure only data that is valid can be constructed. (Make invalid states unrepresentable).
+
+Is there a scenario in which we construct 'valid' data and still need to validate?
+Can't immediately think of any...
 -}

@@ -9,7 +9,7 @@ import qualified ToneMap.Core.Pigments.Interpreter as PI
 interpret :: Interpret
 interpret state event =
   case event of
-    -- App      -> empty state  -- TODO - Define app event interpreters
+    AEv _ -> (state, [])  -- TODO - Define app event interpreters
     CEv _ -> CI.interpret state event
     MEv _ -> MI.interpret state event
-    PEv _ -> PI.interpret state event
+    PEv event' -> PI.interpret state event'

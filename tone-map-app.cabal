@@ -93,7 +93,8 @@ library
 
     -- Other library packages from which modules are imported.
     build-depends:    base ^>=4.17.2.1,
-                      containers
+                      containers,
+                      either
 
     -- Directories containing source files.
     hs-source-dirs:   lib

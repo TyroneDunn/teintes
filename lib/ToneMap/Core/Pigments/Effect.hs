@@ -6,5 +6,6 @@ import Common.ID (ID)
 data PigmentsEffect
   = LoadPigments
   | LoadPigment ID
-  | SavePigment ID String
+  | SavePigment ID Pigment
+  | EnsureNoDuplicatePigmentForAddPigment ID
   -- ...

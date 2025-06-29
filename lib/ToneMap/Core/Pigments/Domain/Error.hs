@@ -4,7 +4,7 @@ import Common.Result (AppError(..))
 import Common.ID (ID)
 
 pigmentNotFound :: ID -> AppError
-pigmentNotFound id = NotFound ("Pigment '" ++ id ++ "' not found.")
+pigmentNotFound pid = NotFound ("Pigment '" ++ pid ++ "' not found.")
 
 pigmentAlreadyExists :: ID -> AppError
-pigmentAlreadyExists id = InvalidInput ("Pigment " ++ id ++ " already exists.")
+pigmentAlreadyExists pid = InvalidInput ("Pigment " ++ pid ++ " already exists.")

@@ -25,18 +25,24 @@ lookupPigment pid ps =
 
 insertPigment :: ID -> Pigment -> PigmentsMap -> Result PigmentsMap
 insertPigment pid p ps =
-  case M.lookup pid ps of
-    Just _  -> failure (pigmentAlreadyExists pid)
-    Nothing -> success (M.insert pid p ps)
+  if pigmentExists pid ps
+  then failure (pigmentAlreadyExists pid)
+  else success (M.insert pid p ps)
 
 updatePigment :: ID -> Pigment -> PigmentsMap -> Result PigmentsMap
 updatePigment pid p' ps =
-  case M.lookup pid ps of
-    Nothing -> failure (pigmentNotFound pid)
-    Just _  -> success (M.update (const (Just p')) pid ps)
+  if pigmentExists pid ps
+  then success (M.update (const (Just p')) pid ps)
+  else failure (pigmentNotFound pid)
 
 deletePigment :: ID -> PigmentsMap -> Result PigmentsMap
 deletePigment pid ps =
+  if pigmentExists pid ps
+  then success (M.delete pid ps)
+  else failure (pigmentNotFound pid)
+
+pigmentExists :: ID -> PigmentsMap -> Bool
+pigmentExists pid ps =
   case M.lookup pid ps of
-    Nothing -> failure (pigmentNotFound pid)
-    Just _  -> success (M.delete pid ps) 
+    Nothing -> False
+    Just _  -> True

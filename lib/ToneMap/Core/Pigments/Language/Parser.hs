@@ -1,4 +1,4 @@
-module ToneMap.Core.Pigments.Parser where
+module ToneMap.Core.Pigments.Language.Parser where
 
 import ToneMap.Core.App.Event
 import ToneMap.Core.App.Effect

@@ -4,7 +4,7 @@ import ToneMap.Core.App.Event (Event(..))
 import ToneMap.Core.App.Interpret
 import qualified ToneMap.Core.Colours.Interpreter as CI
 import qualified ToneMap.Core.Mixtures.Interpreter as MI
-import qualified ToneMap.Core.Pigments.Parser as PP
+import qualified ToneMap.Core.Pigments.Language.Parser as PP
 
 import ToneMap.Core.App.Effect (throwError)
 import Common.Result (AppError(..))

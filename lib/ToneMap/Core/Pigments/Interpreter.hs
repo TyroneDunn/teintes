@@ -1,8 +1,8 @@
 module ToneMap.Core.Pigments.Interpreter where
 
-import ToneMap.Core.App.AppState
 import ToneMap.Core.App.Event
 import ToneMap.Core.App.Effect
+import ToneMap.Core.App.Model
 import ToneMap.Core.Pigments.Event
 import Common.ID (ID)
 
@@ -29,7 +29,7 @@ definitions, Free eDSLs shine.
 -}
 
 -- TODO - Repalce [Effect] with Free script eDSL
-interpret :: AppState -> PigmentsEvent -> (AppState,[Effect])
+interpret :: Model -> PigmentsEvent -> (Model, [Effect])
 interpret state event =
   case event of
     GetPigmentsRequest    -> interpretGetPigmentsRequest state
@@ -39,10 +39,10 @@ interpret state event =
     RemovePigmentRequest -> (state,[])  -}
     _ -> (state, [unhandledEvent (PEv event)])
 
-interpretGetPigmentsRequest :: AppState -> (AppState, [Effect])
+interpretGetPigmentsRequest :: Model -> (Model, [Effect])
 interpretGetPigmentsRequest s = (s, [loadPigments])
 
-interpretGetPigmentRequest :: AppState -> ID -> (AppState, [Effect])
+interpretGetPigmentRequest :: Model -> ID -> (Model, [Effect])
 interpretGetPigmentRequest s pid = (s, [loadPigment pid])
 {- todo -
 validateGetPigmentRequest :: ID -> [ValidationError]

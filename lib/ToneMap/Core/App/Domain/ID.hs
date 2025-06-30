@@ -4,23 +4,23 @@ module ToneMap.Core.App.Domain.ID
   , getID
   ) where
 
-import ToneMap.Core.App.Domain.Result
-  ( AppError(..) )
+import ToneMap.Core.App.Domain.Error
+  ( Error(..) )
 import Data.Either.Validation
-  ( Validation(Success, Failure)
+  ( Validation( Success, Failure )
   , validationToEither
   )
 
 newtype ID = ID String
   deriving (Ord,Eq)
 
-mkID :: String -> Either [AppError] ID
+mkID :: String -> Either [Error] ID
 mkID s = eID
   where
     vID = validateLength s *> Success (ID s)
     eID = validationToEither vID
 
-validateLength :: String -> Validation [AppError] ()
+validateLength :: String -> Validation [Error] ()
 validateLength s =
   if length s >= 4
   then Success ()

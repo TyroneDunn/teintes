@@ -4,6 +4,7 @@ data AppError
   = NotFound     String
   | InvalidInput String
   | IOError      String
+  | UnhandledEvent
   deriving (Show)
 
 type Result a = Either AppError a

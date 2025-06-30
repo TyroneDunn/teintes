@@ -80,8 +80,8 @@ library
                       ToneMap.Core.Pigments.Domain.Map,
                       ToneMap.Core.Pigments.Domain.Pigment,
                       ToneMap.Core.Pigments.Domain.Store,
-                      ToneMap.Core.Pigments.Effect,
-                      ToneMap.Core.Pigments.Event,
+                      ToneMap.Core.Pigments.Language.Effect,
+                      ToneMap.Core.Pigments.Language.Event,
                       
                       Common.Description,
                       Common.ID,

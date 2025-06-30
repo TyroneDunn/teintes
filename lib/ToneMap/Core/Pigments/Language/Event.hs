@@ -1,4 +1,4 @@
-module ToneMap.Core.Pigments.Event where
+module ToneMap.Core.Pigments.Language.Event where
 
 import ToneMap.Core.Pigments.Domain (Pigment)
 import Common.ID (ID)

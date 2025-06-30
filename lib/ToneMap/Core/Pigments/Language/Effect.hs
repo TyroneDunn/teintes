@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs #-}
-module ToneMap.Core.Pigments.Effect where
+module ToneMap.Core.Pigments.Language.Effect where
 
 import ToneMap.Core.Pigments.Domain (Pigment, PigmentsMap)
 import Common.ID (ID)

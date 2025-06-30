@@ -1,10 +1,13 @@
 module ToneMap.Core.Pigments.Domain.Error where
 
-import Common.Result (AppError(..))
-import Common.ID (ID, getID)
+import ToneMap.Core.App.Domain
+  ( Error(..)
+  , ID
+  , getID
+  )
 
-pigmentNotFound :: ID -> AppError
-pigmentNotFound pid = NotFound ("Pigment '" ++ (getID pid) ++ "' not found.")
+pigmentNotFound :: ID -> Error
+pigmentNotFound pid = ResourceNotFound ("Pigment '" ++ (getID pid) ++ "' not found.")
 
-pigmentAlreadyExists :: ID -> AppError
+pigmentAlreadyExists :: ID -> Error
 pigmentAlreadyExists pid = InvalidInput ("Pigment " ++ (getID pid) ++ " already exists.")

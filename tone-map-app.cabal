@@ -62,12 +62,12 @@ library
                       ToneMap.Core.App,
                       ToneMap.Core.Pigments.Interpreter
     -- Modules included in this library but not exported.
-    other-modules:    ToneMap.Core.App.AppState,
-                      ToneMap.Core.App.Domain,
+    other-modules:    ToneMap.Core.App.Domain,
                       ToneMap.Core.App.Effect,
                       ToneMap.Core.App.Event,
                       ToneMap.Core.App.Interpret,
                       ToneMap.Core.App.Interpreter,
+                      ToneMap.Core.App.Model,
                       
                       ToneMap.Core.Colours.Interpreter,
                       ToneMap.Core.Colours.Event,

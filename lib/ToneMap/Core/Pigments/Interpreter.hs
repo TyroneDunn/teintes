@@ -13,8 +13,22 @@ is to segment into further data types but this has the cost of having to
 manually unwrap each layer - they do not compose into a single type.
 
 Free eDSLs solve this issue at the cost of additional boilerplate.
+
+Update:
+So this previous assumption is not correct.
+The problem that Free eDSLs solve, this the chaining of command results to
+new command inputs. Currently our Effects are singular, and we rely on the
+interpreter of effects to handle app logic like mapping effect results to the
+correct subsequent event. This relies on trust.
+Instead, if the Effect eDSL was modelled using a Free eDSL, then we could
+describe compution in a free manner and have the interpreter recursively
+run the desired effects.
+ADT eDSLs are not entirely useless, for atomic actions they are a suitable
+solution. But for granular, dependent and more description computation
+definitions, Free eDSLs shine.
 -}
 
+-- TODO - Repalce [Effect] with Free script eDSL
 interpret :: AppState -> PigmentsEvent -> (AppState,[Effect])
 interpret state event =
   case event of

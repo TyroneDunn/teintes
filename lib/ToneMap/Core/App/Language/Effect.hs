@@ -1,13 +1,19 @@
 {-# LANGUAGE GADTs, GeneralizedNewtypeDeriving #-}
 module ToneMap.Core.App.Language.Effect where
 
-import ToneMap.Core.App.Language.Event
-import ToneMap.Core.Pigments.Domain (PigmentsMap, Pigment)
-import ToneMap.Core.Pigments.Language.Effect (PigmentsStoreEffect(..))
+import ToneMap.Core.App.Domain
+  ( Error(..)
+  , ID
+  , Result
+  )
+import ToneMap.Core.Pigments.Domain
+  ( PigmentsMap
+  , Pigment
+  )
+import ToneMap.Core.Pigments.Language.Effect
+  ( PigmentsStoreEffect(..) )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
-import Common.ID (ID)
-import Common.Result (AppError(..), Result)
-import Control.Monad.Free (Free(..))
+import Control.Monad.Free ( Free(..) )
 
 -- TODO - define granular Free eDSL with continuation logic and sequencing behaviours
 -- data Effect
@@ -15,7 +21,7 @@ import Control.Monad.Free (Free(..))
 --  | PEf PigmentsEffect
 
 data AppEffect next
-  = ThrowError AppError (() -> next)
+  = ThrowError Error (() -> next)
   | Render String (() -> next)
   | forall a. EvalPigmentsStoreEffect (PigmentsStoreEffect a) (a -> next)
 --  = UnhandledEvent Event
@@ -29,7 +35,7 @@ newtype AppEffectL a = AppEffectL (Free AppEffect a)
   deriving (Functor, Applicative, Monad)
 
 
-throwError :: AppError -> AppEffectL ()
+throwError :: Error -> AppEffectL ()
 throwError err
   = AppEffectL (Free (ThrowError err Pure))
 

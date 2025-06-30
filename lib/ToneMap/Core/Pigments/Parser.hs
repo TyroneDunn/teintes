@@ -1,4 +1,4 @@
-module ToneMap.Core.Pigments.Interpreter where
+module ToneMap.Core.Pigments.Parser where
 
 import ToneMap.Core.App.Event
 import ToneMap.Core.App.Effect
@@ -28,24 +28,24 @@ solution. But for granular, dependent and more description computation
 definitions, Free eDSLs shine.
 -}
 
-interpret :: Model -> PigmentsEvent -> (Model, AppEffectL ())
-interpret state event =
+parse :: Model -> PigmentsEvent -> (Model, AppEffectL ())
+parse state event =
   case event of
-    GetPigmentsRequest    -> interpretGetPigmentsRequest state
-    GetPigmentRequest pid -> interpretGetPigmentRequest state pid
+    GetPigmentsRequest    -> parseGetPigmentsRequest state
+    GetPigmentRequest pid -> parseGetPigmentRequest state pid
 {-  AddPigmentRequest    -> (state,[])
     ModifyPigmentRequest -> (state,[])
     RemovePigmentRequest -> (state,[])
     _ -> (state, [unhandledEvent (PEv event)])  -}
 
-interpretGetPigmentsRequest :: Model -> (Model, AppEffectL ())
-interpretGetPigmentsRequest s = (s, unhandledEvent)
+parseGetPigmentsRequest :: Model -> (Model, AppEffectL ())
+parseGetPigmentsRequest s = (s, unhandledEvent)
 
-interpretGetPigmentRequest :: Model -> ID -> (Model, AppEffectL ())
-interpretGetPigmentRequest s pid = (s, handleGetPigmentScript pid)
+parseGetPigmentRequest :: Model -> ID -> (Model, AppEffectL ())
+parseGetPigmentRequest s pid = (s, mkGetPigmentScript pid)
 
-handleGetPigmentScript :: ID -> AppEffectL ()
-handleGetPigmentScript pid = do
+mkGetPigmentScript :: ID -> AppEffectL ()
+mkGetPigmentScript pid = do
   ep <- loadPigment pid
   case ep of
     Left  err -> throwError err

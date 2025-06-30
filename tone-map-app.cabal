@@ -60,7 +60,7 @@ library
     -- Modules exported by the library.
     exposed-modules:  MyLib,
                       ToneMap.Core.App,
-                      ToneMap.Core.Pigments.Interpreter
+                      
     -- Modules included in this library but not exported.
     other-modules:    ToneMap.Core.App.Domain,
                       ToneMap.Core.App.Effect,
@@ -80,6 +80,7 @@ library
                       ToneMap.Core.Pigments.Domain.Map,
                       ToneMap.Core.Pigments.Domain.Pigment,
                       ToneMap.Core.Pigments.Domain.Store,
+                      ToneMap.Core.Pigments.Parser,
                       ToneMap.Core.Pigments.Language.Effect,
                       ToneMap.Core.Pigments.Language.Event,
                       

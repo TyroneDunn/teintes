@@ -1,21 +1,25 @@
 module ToneMap.Core.Pigments.Domain.Map where
 
+import ToneMap.Core.App.Domain
+  ( ID
+  , Result
+  , success
+  , failure
+  )
 import ToneMap.Core.Pigments.Domain.Pigment (Pigment)
 import ToneMap.Core.Pigments.Domain.Error
   ( pigmentNotFound
   , pigmentAlreadyExists
   )
-import Common.ID (ID)
-import Common.Result (Result, success, failure)
+import Data.Map (Map)
 import qualified Data.Map as M
-  ( Map
-  , lookup
+  ( lookup
   , insert
   , update
   , delete
   )
 
-type PigmentsMap = M.Map ID Pigment
+type PigmentsMap = Map ID Pigment
 
 lookupPigment :: ID -> PigmentsMap -> Result Pigment
 lookupPigment pid ps =

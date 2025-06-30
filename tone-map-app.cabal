@@ -64,7 +64,6 @@ library
     -- Modules included in this library but not exported.
     other-modules:    ToneMap.Core.App.Effect,
                       ToneMap.Core.App.Event,
-                      ToneMap.Core.App.Interpret,
                       ToneMap.Core.App.Interpreter,
                       ToneMap.Core.App.Model,
                       

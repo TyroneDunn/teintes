@@ -62,11 +62,11 @@ library
                       ToneMap.Core.App,
                       
     -- Modules included in this library but not exported.
-    other-modules:    ToneMap.Core.App.Effect,
-                      ToneMap.Core.App.Event,
-                      ToneMap.Core.App.Parser,
-                      ToneMap.Core.App.Model,
-                      
+    other-modules:    ToneMap.Core.App.Model,
+                      ToneMap.Core.App.Language.Effect,
+                      ToneMap.Core.App.Language.Event,
+                      ToneMap.Core.App.Language.Parser,
+                                            
                       ToneMap.Core.Colours.Parser,
                       ToneMap.Core.Colours.Event,
                       

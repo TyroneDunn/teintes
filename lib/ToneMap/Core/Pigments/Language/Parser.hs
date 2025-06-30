@@ -1,7 +1,7 @@
 module ToneMap.Core.Pigments.Language.Parser where
 
-import ToneMap.Core.App.Event
-import ToneMap.Core.App.Effect
+import ToneMap.Core.App.Language.Event
+import ToneMap.Core.App.Language.Effect
 import ToneMap.Core.App.Model
 import ToneMap.Core.Pigments.Language.Event
 import Common.ID (ID)

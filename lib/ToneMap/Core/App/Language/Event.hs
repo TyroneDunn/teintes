@@ -1,4 +1,4 @@
-module ToneMap.Core.App.Event where
+module ToneMap.Core.App.Language.Event where
 
 import ToneMap.Core.Colours.Event (ColoursEvent(..))
 import ToneMap.Core.Mixtures.Event (MixturesEvent(..))

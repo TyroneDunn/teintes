@@ -1,7 +1,7 @@
 {-# LANGUAGE GADTs, GeneralizedNewtypeDeriving #-}
-module ToneMap.Core.App.Effect where
+module ToneMap.Core.App.Language.Effect where
 
-import ToneMap.Core.App.Event
+import ToneMap.Core.App.Language.Event
 import ToneMap.Core.Pigments.Domain (PigmentsMap, Pigment)
 import ToneMap.Core.Pigments.Language.Effect (PigmentsStoreEffect(..))
 import qualified ToneMap.Core.Pigments.Language.Effect as PE

@@ -1,12 +1,11 @@
 module ToneMap.Core.App.Language.Parser where
 
-import ToneMap.Core.App.Language.Event (Event(..))
+import ToneMap.Core.App.Language.Event ( Event(..) )
 import ToneMap.Core.App.Language.Effect
 import ToneMap.Core.App.Model
 import qualified ToneMap.Core.Colours.Parser as CI
 import qualified ToneMap.Core.Mixtures.Parser as MI
 import qualified ToneMap.Core.Pigments.Language.Parser as PP
-import Common.Result (AppError(..))
 
 parse :: Model -> Event -> (Model, AppEffectL ())
 parse state event =

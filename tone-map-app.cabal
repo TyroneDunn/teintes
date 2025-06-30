@@ -64,13 +64,13 @@ library
     -- Modules included in this library but not exported.
     other-modules:    ToneMap.Core.App.Effect,
                       ToneMap.Core.App.Event,
-                      ToneMap.Core.App.Interpreter,
+                      ToneMap.Core.App.Parser,
                       ToneMap.Core.App.Model,
                       
-                      ToneMap.Core.Colours.Interpreter,
+                      ToneMap.Core.Colours.Parser,
                       ToneMap.Core.Colours.Event,
                       
-                      ToneMap.Core.Mixtures.Interpreter,
+                      ToneMap.Core.Mixtures.Parser,
                       ToneMap.Core.Mixtures.Event,
                       
                       ToneMap.Core.Pigments.Domain,

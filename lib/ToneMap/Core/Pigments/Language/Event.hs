@@ -1,7 +1,7 @@
 module ToneMap.Core.Pigments.Language.Event where
 
-import ToneMap.Core.Pigments.Domain (Pigment)
-import Common.ID (ID)
+import ToneMap.Core.App.Domain ( ID )
+import ToneMap.Core.Pigments.Domain ( Pigment )
 
 -- TODO - Improve naming of events
 --          These names reflect repository actions.

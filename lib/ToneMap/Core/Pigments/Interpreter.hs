@@ -28,22 +28,29 @@ solution. But for granular, dependent and more description computation
 definitions, Free eDSLs shine.
 -}
 
--- TODO - Repalce [Effect] with Free script eDSL
-interpret :: Model -> PigmentsEvent -> (Model, [Effect])
+interpret :: Model -> PigmentsEvent -> (Model, AppEffectL ())
 interpret state event =
   case event of
     GetPigmentsRequest    -> interpretGetPigmentsRequest state
     GetPigmentRequest pid -> interpretGetPigmentRequest state pid
 {-  AddPigmentRequest    -> (state,[])
     ModifyPigmentRequest -> (state,[])
-    RemovePigmentRequest -> (state,[])  -}
-    _ -> (state, [unhandledEvent (PEv event)])
+    RemovePigmentRequest -> (state,[])
+    _ -> (state, [unhandledEvent (PEv event)])  -}
 
-interpretGetPigmentsRequest :: Model -> (Model, [Effect])
-interpretGetPigmentsRequest s = (s, [loadPigments])
+interpretGetPigmentsRequest :: Model -> (Model, AppEffectL ())
+interpretGetPigmentsRequest s = (s, unhandledEvent)
 
-interpretGetPigmentRequest :: Model -> ID -> (Model, [Effect])
-interpretGetPigmentRequest s pid = (s, [loadPigment pid])
+interpretGetPigmentRequest :: Model -> ID -> (Model, AppEffectL ())
+interpretGetPigmentRequest s pid = (s, handleGetPigmentScript pid)
+
+handleGetPigmentScript :: ID -> AppEffectL ()
+handleGetPigmentScript pid = do
+  ep <- loadPigment pid
+  case ep of
+    Left  err -> throwError err
+    Right p   -> render (show p)
+
 {- todo -
 validateGetPigmentRequest :: ID -> [ValidationError]
 validateGetPigmentRequest = undefined

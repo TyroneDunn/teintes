@@ -1,11 +1,45 @@
+{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Pigments.Effect where
 
-import ToneMap.Core.Pigments.Domain (Pigment)
+import ToneMap.Core.Pigments.Domain (Pigment, PigmentsMap)
 import Common.ID (ID)
+import Common.Result (Result)
+import Control.Monad.Free (Free(..))
 
-data PigmentsEffect
-  = LoadPigments
-  | LoadPigment ID
-  | SavePigment ID Pigment
-  | EnsureNoDuplicatePigmentForAddPigment ID
+data PigmentsStoreEffect a where
+  LoadPigments
+    :: PigmentsStoreEffect (Result PigmentsMap)
+    
+  LoadPigment
+    :: ID
+    -> PigmentsStoreEffect (Result Pigment)
+    
+  SavePigment
+    :: ID
+    -> Pigment
+    -> PigmentsStoreEffect (Result ())
+  
+  CheckPigmentExists
+    :: ID
+    -> PigmentsStoreEffect (Result Bool)
   -- ...
+
+loadPigments
+  :: PigmentsStoreEffect (Result PigmentsMap)
+loadPigments = LoadPigments
+
+loadPigment
+  :: ID
+  -> PigmentsStoreEffect (Result Pigment)
+loadPigment = LoadPigment
+
+savePigment
+  :: ID
+  -> Pigment
+  -> PigmentsStoreEffect (Result ())
+savePigment = SavePigment
+
+checkPigmentExists
+  :: ID
+  -> PigmentsStoreEffect (Result Bool)
+checkPigmentExists = CheckPigmentExists

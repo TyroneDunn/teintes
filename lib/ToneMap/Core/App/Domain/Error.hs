@@ -1,8 +1,9 @@
-module ToneMap.Core.App.Domain.Error where
+module ToneMap.Core.App.Domain.Error
+  ( Error(..) ) where
 
 data Error
   = ResourceNotFound String
   | InvalidInput String
   | IOError String
   | UnhandledEvent
-  deriving (Read,Show)
+  deriving (Eq,Read,Show)

@@ -1,4 +1,4 @@
-module ToneMap.Core.App.Model where
+module ToneMap.Core.App.Domain.Model where
 
 data Model = Model
   deriving (Show,Read)

@@ -1,10 +1,15 @@
 {-# LANGUAGE GADTs #-}
 module ToneMap.Core.Pigments.Language.Effect where
 
-import ToneMap.Core.Pigments.Domain (Pigment, PigmentsMap)
-import Common.ID (ID)
-import Common.Result (Result)
-import Control.Monad.Free (Free(..))
+import ToneMap.Core.App.Domain
+  ( ID
+  , Result
+  )
+import ToneMap.Core.Pigments.Domain
+  ( Pigment
+  , PigmentsMap
+  )
+import Control.Monad.Free ( Free(..) )
 
 data PigmentsStoreEffect a where
   LoadPigments

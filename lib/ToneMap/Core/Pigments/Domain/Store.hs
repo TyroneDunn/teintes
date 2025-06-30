@@ -1,9 +1,11 @@
 module ToneMap.Core.Pigments.Domain.Store where
 
+import ToneMap.Core.App.Domain
+  ( ID
+  , Result
+  )
 import ToneMap.Core.Pigments.Domain.Pigment (Pigment)
 import ToneMap.Core.Pigments.Domain.Map (PigmentsMap)
-import Common.ID (ID)
-import Common.Result (Result)
 
 data PigmentsStore =
   PigmentsStore

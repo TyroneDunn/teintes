@@ -6,10 +6,13 @@ import qualified ToneMap.Core.Colours.Interpreter as CI
 import qualified ToneMap.Core.Mixtures.Interpreter as MI
 import qualified ToneMap.Core.Pigments.Interpreter as PI
 
-interpret :: Interpret
+import ToneMap.Core.App.Effect (throwError)
+import Common.Result (AppError(..))
+
+interpret :: Interpret ()
 interpret state event =
   case event of
-    AEv _ -> (state, [])  -- TODO - Define app event interpreters
+    AEv _ -> (state, (throwError UnhandledEvent))  -- TODO - Define app event interpreters
     CEv _ -> CI.interpret state event
     MEv _ -> MI.interpret state event
     PEv event' -> PI.interpret state event'

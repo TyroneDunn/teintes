@@ -2,6 +2,6 @@ module ToneMap.Core.App.Interpret where
 
 import ToneMap.Core.App.Event (Event)
 import ToneMap.Core.App.Effect (Effect)
-import ToneMap.Core.App.AppState (AppState)
+import ToneMap.Core.App.Model (Model)
 
-type Interpret = AppState -> Event -> (AppState, [Effect])
+type Interpret = Model -> Event -> (Model, [Effect])

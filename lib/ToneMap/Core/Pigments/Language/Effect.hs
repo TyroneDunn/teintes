@@ -9,7 +9,6 @@ import ToneMap.Core.Pigments.Domain
   ( Pigment
   , PigmentsMap
   )
-import Control.Monad.Free ( Free(..) )
 
 data PigmentsStoreEffect a where
   LoadPigments

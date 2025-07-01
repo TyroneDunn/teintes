@@ -58,8 +58,7 @@ library
     import:           warnings
 
     -- Modules exported by the library.
-    exposed-modules:  MyLib,
-                      ToneMap.Core.App,
+    exposed-modules:  ToneMap.Core.App,
                       
     -- Modules included in this library but not exported.
     other-modules:    ToneMap.Core.App.Domain,
@@ -93,7 +92,8 @@ library
     build-depends:    base ^>=4.17.2.1,
                       containers,
                       free,
-                      either
+                      either,
+                      text
 
     -- Directories containing source files.
     hs-source-dirs:   lib

@@ -1,6 +1,7 @@
 {-# LANGUAGE GADTs, GeneralizedNewtypeDeriving #-}
 module ToneMap.Core.App.Language.Effect where
 
+import ToneMap.Core.App.Domain.Render
 import ToneMap.Core.App.Domain
   ( Error(..)
   , ID
@@ -22,7 +23,7 @@ import Control.Monad.Free ( Free(..) )
 
 data AppEffect next
   = ThrowError Error (() -> next)
-  | Render String (() -> next)
+  | Render RenderRequestData (() -> next)
   | forall a. EvalPigmentsStoreEffect (PigmentsStoreEffect a) (a -> next)
 -- | EvalInputSourceEffect (InputSourceEffect a) (a -> next)
 
@@ -42,11 +43,11 @@ throwError err
 unhandledEvent :: Effect ()
 unhandledEvent = throwError UnhandledEvent
 
-render :: String -> Effect ()
-render s = Effect (Free (Render s Pure))
+render :: RenderRequestData -> Effect ()
+render rd = Effect (Free (Render rd Pure))
 
 renderPigment :: Pigment -> Effect ()
-renderPigment p = Effect (Free (Render "" Pure))
+renderPigment p = Effect (Free (Render (RenderPigment p) Pure))
 
 
 

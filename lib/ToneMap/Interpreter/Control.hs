@@ -7,7 +7,7 @@ module ToneMap.Interpreter.Control
   ) where
 
 import ToneMap.Interpreter.Runtime
-import ToneMap.Interpreter.App.Interpreter
+import ToneMap.Interpreter.Interpreter
 import ToneMap.Core.App.Language.Effect
 import ToneMap.Core.App.Language.Event
 import Control.Concurrent

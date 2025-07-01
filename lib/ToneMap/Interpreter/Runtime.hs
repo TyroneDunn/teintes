@@ -1,7 +1,7 @@
 module ToneMap.CLI.Runtime
   ( Runtime, newRuntime) where
 
-import ToneMap.CLI.Pigments.Worker
+import ToneMap.Interpreter.Pigments.Worker
 import Control.Concurrent ( ThreadId )
 import Control.Concurrent.MVar ( MVar )
 import Control.Concurrent.Chan ( Chan )
@@ -13,7 +13,6 @@ data Runtime = Runtime
 
 newRuntime :: IO Runtime
 newRuntime = do
-  threadIdVar <- newEmptyMVar
   eventChan <- newChan
   let workerRefs = WorkerRefs
                      newEmptyMVar
@@ -21,12 +20,12 @@ newRuntime = do
                      newEmptyMVar
                      newEmptyMVar
                      newEmptyMVar
-  pure (Runtime threadIdVar eventChan workerRefs)
+  pure (Runtime eventChan workerRefs)
 
 data WorkerRefs = WorkerRefs
-  { inputWorker            :: MVar InputWorkerRef
-  , rendererWorker         :: MVar RendererWorkerRef
-  , coloursStoreWorkerRef  :: MVar ColoursStoreWorkerRef
-  , mixturesStoreWorkerRef :: MVar MixturesStoreWorkerRef
-  , pigmentsStoreWorkerRef :: MVar PigmentsStoreWorkerRef
+  { wrInputWorker         :: MVar InputWorkerRef
+  , wrRendererWorker      :: MVar RendererWorkerRef
+  , wrColoursStoreWorker  :: MVar ColoursStoreWorkerRef
+  , wrMixturesStoreWorker :: MVar MixturesStoreWorkerRef
+  , wrPigmentsStoreWorker :: MVar PigmentsStoreWorkerRef
   }

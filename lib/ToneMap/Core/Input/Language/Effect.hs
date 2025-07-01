@@ -1,13 +1,11 @@
-{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Input.Language.Effect where
 
-import ToneMap.Core.App.Domain ( ID, Result )
-import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
+import ToneMap.Core.App.Domain ( Result )
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
 
-data DefineInputSouce next
+data DefineInputSource next
   = DefineInputSource Handle (() -> next)
 
 instance Functor DefineInputSource where
@@ -20,8 +18,8 @@ defineInputSource hdl = Free (DefineInputSource hdl Pure)
 
 
 data ControlInputSource next
-  = StartListening :: Result () -> next
-  | StopListening  :: Result () -> next
+  = StartListening (Result () -> next)
+  | StopListening  (Result () -> next)
 
 instance Functor ControlInputSource where
   fmap g (StartListening next) = StartListening (g . next)
@@ -29,8 +27,8 @@ instance Functor ControlInputSource where
 
 type InputSourceControl a = Free ControlInputSource a
 
-startListening :: InputSourceControl ()
+startListening :: InputSourceControl (Result ())
 startListening = Free (StartListening Pure)
 
-stopListening :: InputSourceControl ()
+stopListening :: InputSourceControl (Result ())
 stopListening = Free (StopListening Pure)

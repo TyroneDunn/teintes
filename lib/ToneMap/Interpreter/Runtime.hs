@@ -7,9 +7,8 @@ import Control.Concurrent.MVar ( MVar )
 import Control.Concurrent.Chan ( Chan )
 
 data Runtime = Runtime
-  { rtMasterIpr  :: MVar ThreadId
-  , rtEventChan  :: Chan () -- TODO - replace unit with app event type
-  , rtWorkerRefs :: WorkerRefs
+  { rtEventChan         :: Chan () -- TODO - replace unit with app event type
+  , rtWorkerRefs        :: WorkerRefs
   }
 
 newRuntime :: IO Runtime

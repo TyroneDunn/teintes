@@ -1,11 +1,14 @@
 module ToneMap.Interpreter.Input.Worker
   ( InputWorker, InputWorkerRequest, newInputWorker ) where
 
-import ToneMap.Interpreter.Runtime ( Runtime )
+import ToneMap.Interpreter.EventChan ( EventChan )
 import ToneMap.Core.App.Domain ( Error )
-import ToneMap.Core.Input.Language.Effect
+import ToneMap.Core.App.Language.Event ( keyPressed )
+import Control.Concurrent ( ThreadId, forkIO, killThread, threadDelay )
+import Control.Concurrent.Chan ( writeChan )
+import Control.Concurrent.MVar ( MVar, newEmptyMVar, tryTakeMVar )
 import Control.Monad.Free ( foldFree )
-import System.IO ( Handle )
+import System.IO ( Handle, hGetChar )
 
 data InputWorker = InputWorker
   { iwThreadId   :: ThreadId
@@ -70,10 +73,11 @@ newKeyPressEventHandler hdl eventChan = do
   threadId <- forkIO (listenLoop hdl eventChan)
   return (KeyPressEventHandler threadId)
   where
+    listenLoop :: Handle -> EventChan -> IO ()
     listenLoop hdl eventChan = do
       c <- hGetChar hdl
-      writeChan eventChan (KeyPressedEvent c)
-      listenLoop
+      writeChan eventChan (keyPressed c)
+      listenLoop hdl eventChan
 
 stopListening kpeh = killThread tid
   where tid = threadId kpeh

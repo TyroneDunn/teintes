@@ -2,4 +2,21 @@ module ToneMap.Core.App.Domain.Model
   ( Model ) where
 
 data Model = Model
+  { statusMessage  :: String
+  , errorMessage   :: String
+  , routeModel     :: RouteModel
+  , inspectorModel :: InspectorModel
+  }
+  deriving (Show,Read)
+
+data RouteModel = Home HomeModel
+  deriving (Show,Read)
+
+data HomeModel = HomeModel
+  deriving (Show,Read)
+
+data InspectorModel = InspectorModel
+  { headline :: String
+  , body     :: String
+  }
   deriving (Show,Read)

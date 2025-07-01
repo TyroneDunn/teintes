@@ -20,7 +20,15 @@ interpretAppEffect
     writeChan eventChan (requestRender (RenderError err))
     pure (next ())
 
+interpretAppEffect
+  (Runtime eventChan _)
+  (Render rd next) = do
+    writeChan eventChan (requestRender rd)
+    pure (next ())
+
 interpretAppEffect runtime
   (EvalPigmentsStoreEffect effect next) = do
     result <- interpretPigmentsStoreEffect runtime effect
     pure (next result)
+
+-- ...

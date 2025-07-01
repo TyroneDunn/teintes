@@ -59,10 +59,13 @@ library
 
     -- Modules exported by the library.
     exposed-modules:  ToneMap.Core.App,
-                      
+                      ToneMap.Core.Input.Language.Effect,
+                      ToneMap.Interpreter.Control,
+
     -- Modules included in this library but not exported.
     other-modules:    ToneMap.Core.App.Domain,
                       ToneMap.Core.App.Domain.Error,
+                      ToneMap.Core.App.Domain.Render,
                       ToneMap.Core.App.Domain.ID,
                       ToneMap.Core.App.Domain.Model,
                       ToneMap.Core.App.Domain.Result,
@@ -84,6 +87,13 @@ library
                       ToneMap.Core.Pigments.Language.Effect,
                       ToneMap.Core.Pigments.Language.Event,
                       ToneMap.Core.Pigments.Language.Parser,
+
+                      ToneMap.Interpreter.EventChan,
+                      ToneMap.Interpreter.Interpreter,
+                      ToneMap.Interpreter.Runtime,
+                      ToneMap.Interpreter.Input.Worker,
+                      ToneMap.Interpreter.Pigments.Interpreter,
+                      
                     
     -- LANGUAGE extensions used by modules in this package.
     -- other-extensions:

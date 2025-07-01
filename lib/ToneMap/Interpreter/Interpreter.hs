@@ -16,8 +16,8 @@ interpretAppEffect :: Runtime -> AppEffect a -> IO a
 
 interpretAppEffect
   (Runtime eventChan _)
-  (ThrowError error next) = do
-    writeChan eventChan (requestRender (RenderError error))
+  (ThrowError err next) = do
+    writeChan eventChan (requestRender (RenderError err))
     pure (next ())
 
 interpretAppEffect runtime

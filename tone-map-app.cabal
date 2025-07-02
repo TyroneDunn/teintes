@@ -59,8 +59,8 @@ library
 
     -- Modules exported by the library.
     exposed-modules:  ToneMap.Core.App,
-                      ToneMap.Core.Input.Language.Effect,
-                      ToneMap.Interpreter.Control,
+                      ToneMap.Core.Output.Domain.CharGrid
+
 
     -- Modules included in this library but not exported.
     other-modules:    ToneMap.Core.App.Domain,
@@ -88,10 +88,16 @@ library
                       ToneMap.Core.Pigments.Language.Event,
                       ToneMap.Core.Pigments.Language.Parser,
 
+                      ToneMap.Core.Output.Language.Effect,
+
+                      ToneMap.Core.Input.Language.Effect,
+                      
+                      ToneMap.Interpreter.Control,
                       ToneMap.Interpreter.EventChan,
                       ToneMap.Interpreter.Interpreter,
                       ToneMap.Interpreter.Runtime,
                       ToneMap.Interpreter.Input.Worker,
+                      ToneMap.Interpreter.CliOutput.Worker,
                       ToneMap.Interpreter.Pigments.Interpreter,
                       
                     
@@ -143,7 +149,7 @@ test-suite tone-map-app-test
     default-language: Haskell2010
 
     -- Modules included in this executable, other than Main.
-    -- other-modules:
+    other-modules:    CharGridSpec,
 
     -- LANGUAGE extensions used by modules in this package.
     -- other-extensions:
@@ -155,9 +161,11 @@ test-suite tone-map-app-test
     hs-source-dirs:   test
 
     -- The entrypoint to the test suite.
-    main-is:          Main.hs
+    main-is:          Spec.hs
 
     -- Test dependencies.
     build-depends:
         base ^>=4.17.2.1,
-        tone-map-app
+        tone-map-app,
+        QuickCheck,
+        hspec

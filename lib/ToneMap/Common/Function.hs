@@ -1,4 +1,4 @@
-module ToneMap.Common.Function ((&))
+module ToneMap.Common.Function ((|>)) where
 
 import Data.Function ((&))
 

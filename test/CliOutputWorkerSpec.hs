@@ -24,6 +24,19 @@ spec = do
         Right (CliOutputWorker _ reqvar) ->
           return ()
 
+  describe "send display request to CliOutputWorker" do
+    it "should return unit" do
+      eventChan <- newChan
+      eWorker   <- newCliOutputWorker stdout eventChan
+      case eWorker of
+        Left _ -> do exitWith (ExitFailure 24)
+                     return ()
+        Right (CliOutputWorker _ reqvar) -> do
+          responseVar <- newEmptyMVar
+          putMVar reqvar (Display [['T']] responseVar) -- fails with empty CharGrid
+          res <- takeMVar responseVar
+          res `shouldBe` ()
+
 {- TODO - Define display correctness test
     it "print to handle" do
       eventChan <- newChan

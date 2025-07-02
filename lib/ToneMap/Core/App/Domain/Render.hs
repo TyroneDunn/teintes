@@ -8,6 +8,7 @@ data RenderRequestData
   = RenderError Error
   | RenderPigment Pigment
   | RenderPigmentsMap PigmentsMap
+  | RenderModel (Maybe Model) Model
 -- | ...
 
 clearInspector :: Model -> Model

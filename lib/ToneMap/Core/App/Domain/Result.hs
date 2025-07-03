@@ -7,6 +7,7 @@ module ToneMap.Core.App.Domain.Result
 import ToneMap.Core.App.Domain.Error ( Error )
 
 -- TODO - Redefine using as unique data type, not type alias
+--        Refer to Validation type definition
 type Result a = Either Error a
 
 failure :: Error -> Result a

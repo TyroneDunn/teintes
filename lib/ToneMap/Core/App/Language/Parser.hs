@@ -17,8 +17,21 @@ parse model event =
     CEv _      -> CI.parse model event
     MEv _      -> MI.parse model event
     PEv event' -> PP.parse model event'
+--  IEv
+--  OEv
 
+{-
+parse :: Event -> (Model, Effect)
+parse = foldFree (parseAppEvent) script
 
+parseAppEvent
+  (parseInputEvent script next)
+    - next :: (Effect -> next) or something.. it should require the prev effects
+-- result: (model, (prevEffect >> someNewEffect))
+
+I think this is doable, only way to say for sure is to get our hands dirty
+-- parseX :: Model -> Effect -> Event -> (model, Effect)
+-}
 parseAppEvent :: Model -> AppEvent -> (Model, Effect ())
 parseAppEvent model event =
   case event of

@@ -54,12 +54,25 @@ runInputControl runtime script
 interpretInputControl :: Runtime -> L.ControlInput a -> IO a
 interpretInputControl
   (Runtime eventChan (WorkerRefs inputWorkerRef _))
-  (L.StartListening next) = do --  <--
+  (L.StartListening next) = do
     mInputWorker <- tryReadMVar inputWorkerRef
     case mInputWorker of
       Just (InputWorker _ requestVar)  -> do
         responseVar <- newEmptyMVar
         putMVar requestVar (StartListening responseVar)
+        result <- takeMVar responseVar
+     -- TODO - put result in event queue
+        pure (next (Right result))
+      Nothing -> pure (next (failure (ResourceNotFound "Input worker not defined.")))
+
+interpretInputControl
+  (Runtime eventChan (WorkerRefs inputWorkerRef _))
+  (L.StopListening next) = do
+    mInputWorker <- tryReadMVar inputWorkerRef
+    case mInputWorker of
+      Just (InputWorker _ requestVar)  -> do
+        responseVar <- newEmptyMVar
+        putMVar requestVar (StopListening responseVar)
         result <- takeMVar responseVar
      -- TODO - put result in event queue
         pure (next (Right result))

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Output.Language.Effect where
 
 import ToneMap.Core.Output.Domain.CharGrid
@@ -21,8 +20,13 @@ defineOutput hdl = Free (DefineOutput hdl Pure)
 data View
   = CliView CharGrid
 
-data OutputControl a where
-  PutView :: View -> OutputControl (Result ())
+data ControlOutput next
+  = PutView View (Result () -> next)
+
+instance Functor ControlOutput where
+  fmap g (PutView view next) = PutView view (g . next)
+
+type OutputControl a = Free ControlOutput a
 
 putView :: View -> OutputControl (Result ())
-putView = PutView
+putView view = Free (PutView view Pure)

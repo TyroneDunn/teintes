@@ -1,5 +1,5 @@
 module ToneMap.Interpreter.Input.Worker
-  ( InputWorker, InputWorkerRequest, newInputWorker ) where
+  ( InputWorker(..), InputWorkerRequest(..), newInputWorker ) where
 
 import ToneMap.Interpreter.EventChan ( EventChan )
 import ToneMap.Core.App.Domain ( Error )

@@ -48,23 +48,24 @@ putOutputWorker workerRefs outputWorker = do
 
 runOutputControl :: Runtime -> OutputControl a -> IO a
 runOutputControl runtime script
-  = interpretOutputControl runtime script
+  = foldFree (interpretOutputControl runtime) script
+--  = interpretOutputControl runtime script
 
-interpretOutputControl :: Runtime -> OutputControl a -> IO a
+interpretOutputControl :: Runtime -> ControlOutput a -> IO a
 interpretOutputControl
   (Runtime eventChan (WorkerRefs _ outputWorkerRef))
-  (PutView (CliView charGrid)) = do
+  (PutView (CliView charGrid) next) = do
     mOutputWorker <- tryReadMVar outputWorkerRef
     case mOutputWorker of
       Just (CliOutputWorker _ requestVar)  -> do
         responseVar <- newEmptyMVar
         putMVar requestVar (Display charGrid responseVar)
         result <- takeMVar responseVar
-        pure (Right result)
-      Nothing -> pure (failure (ResourceNotFound "Output worker not defined."))
+        pure (next ((Right result)))
+      Nothing -> pure (next (failure (ResourceNotFound "Output worker not defined.")))
 
 interpretOutputControl
   (Runtime eventChan (WorkerRefs _ outputWorkerRef))
-  (PutView _)
-    = pure (failure (InvalidInput "Output worker can only handle CliViews."))
+  (PutView _ next)
+    = pure (next (failure (InvalidInput "Output worker can only handle CliViews.")))
    -- TODO - Supply expected and actual view information

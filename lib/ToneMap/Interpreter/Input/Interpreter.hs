@@ -45,8 +45,6 @@ putInputWorker workerRefs inputWorker = do
                   return ()
 
 
--- TODO - Define input source control interpretation
---          ie. start and stop listening
 runInputControl :: Runtime -> L.InputControl a -> IO a
 runInputControl runtime script
   = foldFree (interpretInputControl runtime) script

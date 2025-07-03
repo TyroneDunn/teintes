@@ -1,33 +1,35 @@
 module ToneMap.Interpreter.Input.Interpreter where
 
-import ToneMap.Interpreter.Runtime ( Runtime )
+import ToneMap.Interpreter.Runtime ( Runtime(..), WorkerRefs(..) )
 import ToneMap.Interpreter.Input.Worker ( InputWorker, newInputWorker )
 import ToneMap.Core.Input.Language.Effect
+import Control.Concurrent.MVar ( tryTakeMVar, putMVar )
 import Control.Monad.Free ( foldFree )
 import System.IO ( Handle )
 
-runInputDef :: Runtime -> InputDef a -> IO a
-runInputDef runtime script =
-  foldFree (interpretInputDef runtime) script
+runInputDefinition :: Runtime -> InputDefinition a -> IO a
+runInputDefinition runtime script =
+  foldFree (interpretInputDefinition runtime) script
 
-interpretInputDef :: Runtime -> InputDef a -> IO a
-interpretInputDef
+interpretInputDefinition :: Runtime -> DefineInput a -> IO a
+interpretInputDefinition
   (Runtime eventChan workerRefs)
-  (L.Input handle next) = do
-    eInitInputWorkerResult <- newInputWorker handle eventChan
-    case eInitInputWorkerResult of
+  (DefineInput handle next) = do
+    eInputWorker <- newInputWorker handle eventChan
+    case eInputWorker of
+      Right iw -> do putInputWorker workerRefs iw
+                     return (next ())
       Left err -> do -- TODO - dispatch init iw failure error event to queue
-                     return ()
-      Right iw -> putInputWorker workerRefs iw
-
--- TODO - Define input source control interpretation
---          aka start and stop listening
+                     return (next ())
 
 putInputWorker :: WorkerRefs -> InputWorker -> IO ()
 putInputWorker workerRefs inputWorker = do
-  let WorkerRefs { wrInputWorker = iwVar } = workerRefs
-  miw <- tryTakeMVar iwVar
-  case miw of
-    Nothing -> putMVar iwVar iw
+  let WorkerRefs { wrInputWorker = iwRefVar } = workerRefs
+  mIwRef <- tryTakeMVar iwRefVar
+  case mIwRef of
+    Nothing -> putMVar iwRefVar inputWorker
     Just _  -> do -- TODO - dispatch iw already exists error event to queue
                   return ()
+
+-- TODO - Define input source control interpretation
+--          ie. start and stop listening

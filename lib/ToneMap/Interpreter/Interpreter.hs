@@ -4,7 +4,9 @@ import ToneMap.Core.App.Domain.Render ( RenderRequestData(RenderError) )
 import ToneMap.Core.App.Language.Event ( requestRender )
 import ToneMap.Core.App.Language.Effect ( Effect(..), AppEffect(..) )
 import ToneMap.Interpreter.Runtime ( Runtime(..) )
-import ToneMap.Interpreter.Pigments.Interpreter ( interpretPigmentsStoreEffect )
+import ToneMap.Interpreter.Input.Interpreter ( runInputDefinition )
+import ToneMap.Interpreter.CliOutput.Interpreter ( runOutputDefinition )
+import ToneMap.Interpreter.Pigments.Interpreter ( runPigmentsStoreEffect )
 import Control.Monad.Free ( foldFree )
 import Control.Concurrent.Chan ( writeChan )
 
@@ -26,9 +28,22 @@ interpretAppEffect
     writeChan eventChan (requestRender rd)
     pure (next ())
 
-interpretAppEffect runtime
+interpretAppEffect
+  runtime
+  (EvalInputDefinition effect next) = do
+    result <- runInputDefinition runtime effect
+    pure (next result)
+
+interpretAppEffect
+  runtime
+  (EvalOutputDefinition effect next) = do
+    result <- runOutputDefinition runtime effect
+    pure (next result)
+    
+interpretAppEffect
+  runtime
   (EvalPigmentsStoreEffect effect next) = do
-    result <- interpretPigmentsStoreEffect runtime effect
+    result <- runPigmentsStoreEffect runtime effect
     pure (next result)
 
 -- ...

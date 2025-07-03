@@ -4,7 +4,8 @@ import ToneMap.Core.App.Domain ( ID, Model )
 import ToneMap.Core.App.Language.Effect
 import ToneMap.Core.Pigments.Language.Event
 
-parse :: Model -> PigmentsEvent -> (Model, AppEffectL ())
+
+parse :: Model -> PigmentsEvent -> (Model, Effect ())
 parse state event =
   case event of
     GetPigmentsRequest    -> parseGetPigmentsRequest state
@@ -14,15 +15,15 @@ parse state event =
     RemovePigmentRequest -> (state,[])
     _ -> (state, [unhandledEvent (PEv event)])  -}
 
-parseGetPigmentsRequest :: Model -> (Model, AppEffectL ())
+parseGetPigmentsRequest :: Model -> (Model, Effect ())
 parseGetPigmentsRequest s = (s, unhandledEvent)
 
-parseGetPigmentRequest :: Model -> ID -> (Model, AppEffectL ())
+parseGetPigmentRequest :: Model -> ID -> (Model, Effect ())
 parseGetPigmentRequest s pid = (s, mkGetPigmentScript pid)
 
-mkGetPigmentScript :: ID -> AppEffectL ()
+mkGetPigmentScript :: ID -> Effect ()
 mkGetPigmentScript pid = do
   ep <- loadPigment pid
   case ep of
     Left  err -> throwError err
-    Right p   -> render (show p)
+    Right p   -> renderPigment p

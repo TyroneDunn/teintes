@@ -10,6 +10,7 @@ import ToneMap.Core.Pigments.Domain
   , PigmentsMap
   )
 
+-- TODO - Rename to PigmentStoreControl 
 data PigmentsStoreEffect a where
   LoadPigments
     :: PigmentsStoreEffect (Result PigmentsMap)

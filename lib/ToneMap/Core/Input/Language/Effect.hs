@@ -5,30 +5,30 @@ import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
 
-data DefineInputSource next
-  = DefineInputSource Handle (() -> next)
+data DefineInput next
+  = DefineInput Handle (() -> next)
 
-instance Functor DefineInputSource where
-  fmap g (DefineInputSource hdl next) = DefineInputSource hdl (g . next)
+instance Functor DefineInput where
+  fmap g (DefineInput hdl next) = DefineInput hdl (g . next)
 
-type InputSourceDefinition a = Free DefineInputSource a
+type InputDefinition a = Free DefineInput a
 
-defineInputSource :: Handle -> InputSourceDefinition ()
-defineInputSource hdl = Free (DefineInputSource hdl Pure)
+defineInput :: Handle -> InputDefinition ()
+defineInput hdl = Free (DefineInput hdl Pure)
 
 
-data ControlInputSource next
+data ControlInput next
   = StartListening (Result () -> next)
   | StopListening  (Result () -> next)
 
-instance Functor ControlInputSource where
+instance Functor ControlInput where
   fmap g (StartListening next) = StartListening (g . next)
   fmap g (StopListening  next) = StopListening  (g . next)
 
-type InputSourceControl a = Free ControlInputSource a
+type InputControl a = Free ControlInput a
 
-startListening :: InputSourceControl (Result ())
+startListening :: InputControl (Result ())
 startListening = Free (StartListening Pure)
 
-stopListening :: InputSourceControl (Result ())
+stopListening :: InputControl (Result ())
 stopListening = Free (StopListening Pure)

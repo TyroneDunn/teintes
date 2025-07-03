@@ -3,15 +3,28 @@ module ToneMap.Interpreter.CliOutput.Interpreter where
 import ToneMap.Interpreter.Runtime
   ( Runtime(..), WorkerRefs(..) )
 import ToneMap.Interpreter.CliOutput.Worker
-  ( CliOutputWorker, newCliOutputWorker )
+  ( CliOutputWorker(..)
+  , CliOutputWorkerRequest(..)
+  , newCliOutputWorker
+  )
+import ToneMap.Core.App.Domain
+  ( Error(..)
+  , success
+  , failure
+  )
 import ToneMap.Core.Output.Language.Effect
 import Control.Concurrent.MVar
-  ( tryTakeMVar, putMVar )
+  ( newEmptyMVar
+  , putMVar
+  , tryReadMVar
+  , takeMVar
+  , tryTakeMVar
+  )
 import Control.Monad.Free ( foldFree )
 
 runOutputDefinition :: Runtime -> OutputDefinition a -> IO a
-runOutputDefinition runtime script =
-  foldFree (interpretOutputDefinition runtime) script
+runOutputDefinition runtime script
+  = foldFree (interpretOutputDefinition runtime) script
 
 interpretOutputDefinition :: Runtime -> DefineOutput a -> IO a
 interpretOutputDefinition
@@ -23,9 +36,6 @@ interpretOutputDefinition
       Right iw -> do putOutputWorker workerRefs iw
                      return (next ())
 
--- TODO - Define input source control interpretation
---          aka start and stop listening
-
 putOutputWorker :: WorkerRefs -> CliOutputWorker -> IO ()
 putOutputWorker workerRefs outputWorker = do
   let WorkerRefs { wrOutputWorker = owVar } = workerRefs
@@ -34,3 +44,27 @@ putOutputWorker workerRefs outputWorker = do
     Nothing -> putMVar owVar outputWorker
     Just _  -> do -- TODO - dispatch output worker already exists error event to queue
                   return ()
+
+
+runOutputControl :: Runtime -> OutputControl a -> IO a
+runOutputControl runtime script
+  = interpretOutputControl runtime script
+
+interpretOutputControl :: Runtime -> OutputControl a -> IO a
+interpretOutputControl
+  (Runtime eventChan (WorkerRefs _ outputWorkerRef))
+  (PutView (CliView charGrid)) = do
+    mOutputWorker <- tryReadMVar outputWorkerRef
+    case mOutputWorker of
+      Just (CliOutputWorker _ requestVar)  -> do
+        responseVar <- newEmptyMVar
+        putMVar requestVar (Display charGrid responseVar)
+        result <- takeMVar responseVar
+        pure (Right result)
+      Nothing -> pure (failure (ResourceNotFound "Output worker not defined."))
+
+interpretOutputControl
+  (Runtime eventChan (WorkerRefs _ outputWorkerRef))
+  (PutView _)
+    = pure (failure (InvalidInput "Output worker can only handle CliViews."))
+   -- TODO - Supply expected and actual view information

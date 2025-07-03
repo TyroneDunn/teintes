@@ -1,31 +1,28 @@
+{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Output.Language.Effect where
 
+import ToneMap.Core.Output.Domain.CharGrid
 import ToneMap.Core.App.Domain ( Result )
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
+data DefineOutput next
+  = DefineOutput Handle (() -> next)
 
-data DefineOutputSink next
-  = DefineOutputSink Handle (() -> next)
+instance Functor DefineOutput where
+  fmap g (DefineOutput hdl next) = DefineOutput hdl (g . next)
 
-instance Functor DefineOutputSink where
-  fmap g (DefineOutputSink hdl next) = DefineOutputSink hdl (g . next)
+type OutputDefinition a = Free DefineOutput a
 
-type OutputSinkDefinition a = Free DefineOutputSink a
-
-defineOutputSink :: Handle -> OutputSinkDefinition ()
-defineOutputSink hdl = Free (DefineOutputSink hdl Pure)
+defineOutput :: Handle -> OutputDefinition ()
+defineOutput hdl = Free (DefineOutput hdl Pure)
 
 
-data View = View
+data View
+  = CliView CharGrid
 
-data ControlOutputSink next
-  = PutView View (Result () -> next)
+data OutputControl a where
+  PutView :: View -> OutputControl (Result ())
 
-instance Functor ControlOutputSink where
-  fmap g (PutView view next) = PutView view (g . next)
-
-type OutputSinkControl a = Free ControlOutputSink a
-
-putView :: View -> OutputSinkControl (Result ())
-putView view = Free (PutView view Pure)
+putView :: View -> OutputControl (Result ())
+putView = PutView

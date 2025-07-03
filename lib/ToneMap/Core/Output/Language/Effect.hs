@@ -1,7 +1,7 @@
 module ToneMap.Core.Output.Language.Effect where
 
-import ToneMap.Core.Output.Domain.CharGrid
 import ToneMap.Core.App.Domain ( Result )
+import ToneMap.Core.Output.Domain ( CharGrid, View )
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
@@ -16,9 +16,6 @@ type OutputDefinition a = Free DefineOutput a
 defineOutput :: Handle -> OutputDefinition ()
 defineOutput hdl = Free (DefineOutput hdl Pure)
 
-
-data View
-  = CliView CharGrid
 
 data ControlOutput next
   = PutView View (Result () -> next)

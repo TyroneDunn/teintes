@@ -2,11 +2,11 @@ module ToneMap.Interpreter.Input.Worker
   ( InputWorker(..), InputWorkerRequest(..), newInputWorker ) where
 
 import ToneMap.Interpreter.EventChan ( EventChan )
-import ToneMap.Core.App.Domain ( Error )
-import ToneMap.Core.App.Language.Event ( keyPressed )
+import ToneMap.Core.App.Domain ( Error(..) )
+import ToneMap.Core.App.Language.Event ( keyPressed, putError )
 import Control.Concurrent ( ThreadId, forkIO, killThread, threadDelay )
 import Control.Concurrent.Chan ( writeChan )
-import Control.Concurrent.MVar ( MVar, newEmptyMVar, tryTakeMVar )
+import Control.Concurrent.MVar ( MVar, newEmptyMVar, putMVar, tryReadMVar, tryTakeMVar )
 import Control.Monad.Free ( foldFree )
 import System.IO ( Handle, hGetChar )
 
@@ -48,21 +48,18 @@ runInputWorker hdl requestVar eventChan kpehVar = do
       threadDelay throttle
       cont
     Just (StartListening responseVar) -> do
-   {- TODO
       mEh <- tryReadMVar kpehVar
       case mEh of
-        Nothing -> putMVar kpehVar (newKeyPressEventHandler hdl eventChan)
-        Just _  -> putChan eventChan (Error (AlreadyListening))
-   -}
+        Nothing -> do keyPressEventHandler <- newKeyPressEventHandler hdl eventChan
+                      putMVar kpehVar keyPressEventHandler
+        Just _  -> writeChan eventChan (putError (InvalidInput "Input worker already listening"))
       threadDelay throttle
       cont
     Just (StopListening responseVar) -> do
-   {- TODO
       mEh <- tryTakeMVar kpehVar
       case mEh of
         Just eh -> stopListening eh
-        Nothing -> putChan eventChan (Error (NotListeningToInput))
-   -}
+        Nothing -> writeChan eventChan (putError (InvalidInput "Input worker not listening"))
       threadDelay throttle
       cont
 

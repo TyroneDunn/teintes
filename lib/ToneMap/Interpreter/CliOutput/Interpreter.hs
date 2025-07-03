@@ -12,6 +12,7 @@ import ToneMap.Core.App.Domain
   , success
   , failure
   )
+import ToneMap.Core.Output.Domain ( View( CliView ) )
 import ToneMap.Core.Output.Language.Effect
 import Control.Concurrent.MVar
   ( newEmptyMVar

@@ -20,11 +20,11 @@ import Control.Concurrent.MVar
   )
 import Control.Monad.Free ( foldFree )
 
-runInputDefinition :: Runtime -> L.InputDefinition a -> IO a
+runInputDefinition :: Runtime -> L.InputDefinitionL a -> IO a
 runInputDefinition runtime script
   = foldFree (interpretInputDefinition runtime) script
 
-interpretInputDefinition :: Runtime -> L.DefineInput a -> IO a
+interpretInputDefinition :: Runtime -> L.InputDefinitionF a -> IO a
 interpretInputDefinition
   (Runtime eventChan workerRefs)
   (L.DefineInput handle next) = do
@@ -45,11 +45,11 @@ putInputWorker workerRefs inputWorker = do
                   return ()
 
 
-runInputControl :: Runtime -> L.InputControl a -> IO a
+runInputControl :: Runtime -> L.InputControlL a -> IO a
 runInputControl runtime script
   = foldFree (interpretInputControl runtime) script
 
-interpretInputControl :: Runtime -> L.ControlInput a -> IO a
+interpretInputControl :: Runtime -> L.InputControlF a -> IO a
 interpretInputControl
   (Runtime eventChan (WorkerRefs inputWorkerRef _))
   (L.StartListening next) = do

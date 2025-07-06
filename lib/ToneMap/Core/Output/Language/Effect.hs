@@ -5,15 +5,15 @@ import ToneMap.Core.Output.Domain ( CharGrid, View )
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
-data DefineOutput next
+data OutputDefinitionF next
   = DefineOutput Handle (() -> next)
 
-instance Functor DefineOutput where
+instance Functor OutputDefinitionF where
   fmap g (DefineOutput hdl next) = DefineOutput hdl (g . next)
 
-type OutputDefinition a = Free DefineOutput a
+type OutputDefinitionL a = Free OutputDefinitionF a
 
-defineOutput :: Handle -> OutputDefinition ()
+defineOutput :: Handle -> OutputDefinitionL ()
 defineOutput hdl = Free (DefineOutput hdl Pure)
 
 

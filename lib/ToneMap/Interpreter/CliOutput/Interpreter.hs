@@ -23,11 +23,11 @@ import Control.Concurrent.MVar
   )
 import Control.Monad.Free ( foldFree )
 
-runOutputDefinition :: Runtime -> OutputDefinition a -> IO a
+runOutputDefinition :: Runtime -> OutputDefinitionL a -> IO a
 runOutputDefinition runtime script
   = foldFree (interpretOutputDefinition runtime) script
 
-interpretOutputDefinition :: Runtime -> DefineOutput a -> IO a
+interpretOutputDefinition :: Runtime -> OutputDefinitionF a -> IO a
 interpretOutputDefinition
   (Runtime eventChan workerRefs)
   (DefineOutput handle next) = do

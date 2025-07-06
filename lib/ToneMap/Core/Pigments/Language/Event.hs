@@ -4,18 +4,18 @@ import ToneMap.Core.App.Domain ( Error, ID )
 import ToneMap.Core.Pigments.Domain ( Pigment )
 import Control.Monad.Free ( Free(..) )
 
-data PigmentsStoreControlF next
+data PigmentsStoreEventF next
   = GetPigmentsRequested (() -> next)
   | GetPigmentRequested ID (() -> next)
   | AddPigmentRequested ID Pigment (() -> next)
   | PigmentAdded ID Pigment (() -> next)
   | StorePigmentFailure ID Pigment Error (() -> next)
 
-instance Functor PigmentsStoreControlF where
+instance Functor PigmentsStoreEventF where
   fmap g (GetPigmentsRequested next) = GetPigmentsRequested (g . next)
   fmap g (GetPigmentRequested pid next) = GetPigmentRequested pid (g . next)
   fmap g (AddPigmentRequested pid p next) = AddPigmentRequested pid p (g . next)
   fmap g (PigmentAdded pid p next) = PigmentAdded pid p (g . next)
   fmap g (StorePigmentFailure pid p err next) = StorePigmentFailure pid p err (g . next)
 
-type PigmentsStoreControlL a = Free PigmentsStoreControlF a
+type PigmentsStoreEventL a = Free PigmentsStoreEventF a

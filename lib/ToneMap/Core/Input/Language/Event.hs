@@ -1,6 +1,5 @@
 module ToneMap.Core.Input.Language.Event where
 
-import ToneMap.Core.App.Language.Effect ( Effect )
 import Control.Monad.Free ( Free(..) )
 
 data InputEventF next

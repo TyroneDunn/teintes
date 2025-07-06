@@ -25,7 +25,7 @@ data Interpreter = Interpreter
   }
 
 data InterpreterRequest
-  = forall a. Interpret (Effect a) (InterpretResult a)
+  = forall a. Interpret (EffectL a) (InterpretResult a)
 
 newtype InterpretResult a = InterpretResult (MVar a)
 
@@ -49,7 +49,7 @@ interpreterWorker runtime requestVar = do
       threadDelay throttle
       interpreterWorker runtime requestVar
 
-interpret :: Interpreter -> Effect a -> IO a
+interpret :: Interpreter -> EffectL a -> IO a
 interpret (Interpreter _ requestVar) script = do
   resultVar <- newEmptyMVar
   let interpretResult = InterpretResult resultVar

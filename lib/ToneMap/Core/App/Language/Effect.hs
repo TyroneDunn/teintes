@@ -20,7 +20,7 @@ data EffectF next
   | forall a. EvalInputDefinition (InputDefinitionL a) (a -> next)
   | forall a. EvalInputControl (InputControlL a) (a -> next)
   | forall a. EvalOutputDefinition (OutputDefinitionL a) (a -> next)
-  | forall a. EvalOutputControl (OutputControl a) (a -> next)
+  | forall a. EvalOutputControl (OutputControlL a) (a -> next)
 
 instance Functor EffectF where
   fmap g (ThrowError e next) = ThrowError e (g . next)

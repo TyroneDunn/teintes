@@ -47,12 +47,12 @@ putOutputWorker workerRefs outputWorker = do
                   return ()
 
 
-runOutputControl :: Runtime -> OutputControl a -> IO a
+runOutputControl :: Runtime -> OutputControlL a -> IO a
 runOutputControl runtime script
   = foldFree (interpretOutputControl runtime) script
 --  = interpretOutputControl runtime script
 
-interpretOutputControl :: Runtime -> ControlOutput a -> IO a
+interpretOutputControl :: Runtime -> OutputControlF a -> IO a
 interpretOutputControl
   (Runtime eventChan (WorkerRefs _ outputWorkerRef))
   (PutView (CliView charGrid) next) = do

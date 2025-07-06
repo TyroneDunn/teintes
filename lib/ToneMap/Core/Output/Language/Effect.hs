@@ -17,13 +17,13 @@ defineOutput :: Handle -> OutputDefinitionL ()
 defineOutput hdl = Free (DefineOutput hdl Pure)
 
 
-data ControlOutput next
+data OutputControlF next
   = PutView View (Result () -> next)
 
-instance Functor ControlOutput where
+instance Functor OutputControlF where
   fmap g (PutView view next) = PutView view (g . next)
 
-type OutputControl a = Free ControlOutput a
+type OutputControlL a = Free OutputControlF a
 
-putView :: View -> OutputControl (Result ())
+putView :: View -> OutputControlL (Result ())
 putView view = Free (PutView view Pure)

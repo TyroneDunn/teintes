@@ -9,13 +9,14 @@ import ToneMap.Core.App.Language.Effect
   , unhandledEvent
   )
 import ToneMap.Core.Pigments.Language.Event
+import Control.Monad.Free ( Free(..) )
 
 
-parse :: Model -> PigmentsEvent -> (Model, EffectL ())
-parse model GetPigmentsRequest
+parse :: Model -> PigmentsStoreControlL () -> (Model, EffectL ())
+parse model (Free (GetPigmentsRequested _))
   = parseGetPigmentsRequest model
 
-parse model (GetPigmentRequest pid)
+parse model (Free (GetPigmentRequested pid _))
   = parseGetPigmentRequest model pid
  
 {-  AddPigmentRequest    -> (model,[])

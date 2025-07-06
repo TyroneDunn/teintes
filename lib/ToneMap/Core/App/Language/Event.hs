@@ -10,7 +10,7 @@ import ToneMap.Core.Pigments.Language.Event ( PigmentsEvent )
 import ToneMap.Core.Input.Language.Event ( InputEventL )
 import Control.Monad.Free ( Free(..) )
 
-data AppEvent next
+data EventF next
   = ErrorOccurred Error (() -> next)
   | RequestRender RenderRequestData (() -> next)
   | forall a. ParseInputEvent    (InputEventL ()) (() -> next)
@@ -19,7 +19,7 @@ data AppEvent next
 --  | forall a. ParseMixturesEvent (MixturesEvent a) (a -> next)
 --  | forall a. ParseColoursEvent  (ColourEvent   a) (a -> next)
 
-instance Functor AppEvent where
+instance Functor EventF where
   fmap g (ErrorOccurred      err    next) = ErrorOccurred      err    (g . next)
   fmap g (RequestRender      rd     next) = RequestRender      rd     (g . next)
   fmap g (ParseInputEvent    script next) = ParseInputEvent    script (g . next)
@@ -28,7 +28,7 @@ instance Functor AppEvent where
 --  fmap g (ParseMixturesEvent script next) = ParseMixturesEvent script (g . next)
 --  fmap g (ParsePigmentsEvent script next) = ParsePigmentsEvent script (g . next)
   
-type Event = Free AppEvent
+type Event = Free EventF
 
 
 errorOccurred :: Error -> Event ()

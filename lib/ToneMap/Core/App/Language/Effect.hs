@@ -21,6 +21,7 @@ data EffectF next
   = DispatchEvent (EventL ()) (() -> next)
   | ThrowError Error (() -> next)
   | Render RenderRequestData (() -> next)
+  | TerminateApp (() -> next)
   | forall a. EvalPigmentsStoreEffect (PigmentsStoreEffect a) (a -> next)
   | forall a. EvalInputDefinition (InputDefinitionL a) (a -> next)
   | forall a. EvalInputControl (InputControlL a) (a -> next)
@@ -30,6 +31,7 @@ data EffectF next
 instance Functor EffectF where
   fmap g (ThrowError e next) = ThrowError e (g . next)
   fmap g (Render s next) = Render s (g . next)
+  fmap g (TerminateApp next) = TerminateApp (g . next)
   fmap g (EvalPigmentsStoreEffect script next) = EvalPigmentsStoreEffect script (g . next)
   fmap g (EvalInputDefinition script next)  = EvalInputDefinition script (g . next)
   fmap g (EvalInputControl script next)     = EvalInputControl script (g . next)
@@ -52,6 +54,9 @@ render rd = EffectL (Free (Render rd Pure))
 
 renderPigment :: Pigment -> EffectL ()
 renderPigment p = EffectL (Free (Render (RenderPigment p) Pure))
+
+terminateApp :: EffectL ()
+terminateApp = EffectL (Free (TerminateApp Pure))
 
 throwError :: Error -> EffectL ()
 throwError err

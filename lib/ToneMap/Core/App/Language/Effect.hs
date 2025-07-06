@@ -18,7 +18,7 @@ import ToneMap.Core.Input.Language.Effect
 import ToneMap.Core.Output.Language.Effect
 import Control.Monad.Free ( Free(..) )
 
-data AppEffect next
+data EffectF next
   = ThrowError Error (() -> next)
   | Render RenderRequestData (() -> next)
   | forall a. EvalPigmentsStoreEffect (PigmentsStoreEffect a) (a -> next)
@@ -27,7 +27,7 @@ data AppEffect next
   | forall a. EvalOutputDefinition (OutputDefinition a) (a -> next)
   | forall a. EvalOutputControl (OutputControl a) (a -> next)
 
-instance Functor AppEffect where
+instance Functor EffectF where
   fmap g (ThrowError e next) = ThrowError e (g . next)
   fmap g (Render s next) = Render s (g . next)
   fmap g (EvalPigmentsStoreEffect script next) = EvalPigmentsStoreEffect script (g . next)
@@ -36,7 +36,7 @@ instance Functor AppEffect where
   fmap g (EvalOutputDefinition script next) = EvalOutputDefinition script (g . next)
   fmap g (EvalOutputControl script next)    = EvalOutputControl script (g . next)
   
-newtype Effect a = Effect (Free AppEffect a)
+newtype Effect a = Effect (Free EffectF a)
   deriving (Functor, Applicative, Monad)
 
 

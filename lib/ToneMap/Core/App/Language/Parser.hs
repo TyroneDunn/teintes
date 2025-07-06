@@ -13,7 +13,7 @@ import ToneMap.Core.Input.Language.Event
 import qualified ToneMap.Core.Input.Language.Parser as Input
 import qualified ToneMap.Core.Colours.Parser as CI
 import qualified ToneMap.Core.Mixtures.Parser as MI
-import qualified ToneMap.Core.Pigments.Language.Parser as PP
+import qualified ToneMap.Core.Pigments.Language.Parser as Pigments
 import Control.Monad.Free ( Free(..) )
 
 parse :: Model -> EffectL () -> EventL () -> (Model, EffectL ())
@@ -27,5 +27,9 @@ parse model effects (Free (RequestRender rd next))
   = parse model (effects >> render rd) (next ())
 
 parse model effects (Free (ParseInputEvent script next))
-  = let (model', effects') = Input.parseInputEvent model effects script
+  = let (model', effects') = Input.parse model effects script
+    in  parse model' effects' (next ()) 
+
+parse model effects (Free (ParsePigmentsStoreEvent script next))
+  = let (model', effects') = Pigments.parse model effects script
     in  parse model' effects' (next ()) 

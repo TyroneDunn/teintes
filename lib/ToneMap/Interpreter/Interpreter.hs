@@ -11,7 +11,7 @@ import Control.Monad.Free ( foldFree )
 import Control.Concurrent.Chan ( writeChan )
 
 interpretScript :: Runtime -> EffectL a -> IO a
-interpretScript runtime (Effect script) =
+interpretScript runtime (EffectL script) =
   foldFree (interpretAppEffect runtime) script
 
 interpretAppEffect :: Runtime -> EffectF a -> IO a

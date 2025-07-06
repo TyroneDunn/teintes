@@ -3,14 +3,9 @@ module ToneMap.Core.App.Language.Effect where
 
 import ToneMap.Core.App.Domain.Render
 import ToneMap.Core.App.Domain
-  ( Error(..)
-  , ID
-  , Result
-  )
+  ( Error(..), ID, Result )
 import ToneMap.Core.Pigments.Domain
-  ( PigmentsMap
-  , Pigment
-  )
+  ( PigmentsMap , Pigment )
 import ToneMap.Core.Pigments.Language.Effect
   ( PigmentsStoreEffect(..) )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
@@ -36,14 +31,14 @@ instance Functor EffectF where
   fmap g (EvalOutputDefinition script next) = EvalOutputDefinition script (g . next)
   fmap g (EvalOutputControl script next)    = EvalOutputControl script (g . next)
   
-newtype EffectL a = Effect (Free EffectF a)
+newtype EffectL a = EffectL (Free EffectF a)
   deriving (Functor, Applicative, Monad)
 
 
 -- App Effects
 throwError :: Error -> EffectL ()
 throwError err
-  = Effect (Free (ThrowError err Pure))
+  = EffectL (Free (ThrowError err Pure))
 
 invalidInput :: String -> EffectL ()
 invalidInput msg = throwError (InvalidInput msg)
@@ -52,10 +47,10 @@ unhandledEvent :: EffectL ()
 unhandledEvent = throwError UnhandledEvent
 
 render :: RenderRequestData -> EffectL ()
-render rd = Effect (Free (Render rd Pure))
+render rd = EffectL (Free (Render rd Pure))
 
 renderPigment :: Pigment -> EffectL ()
-renderPigment p = Effect (Free (Render (RenderPigment p) Pure))
+renderPigment p = EffectL (Free (Render (RenderPigment p) Pure))
 
 
 -- Input Effects
@@ -66,12 +61,12 @@ renderPigment p = Effect (Free (Render (RenderPigment p) Pure))
 -- ...
 
 
-evalPigmentsStoreEffect :: PigmentsStoreEffect a -> EffectL a
-evalPigmentsStoreEffect script
-  = Effect (Free (EvalPigmentsStoreEffect script Pure))
-
 
 -- Pigments Store
+evalPigmentsStoreEffect :: PigmentsStoreEffect a -> EffectL a
+evalPigmentsStoreEffect script
+  = EffectL (Free (EvalPigmentsStoreEffect script Pure))
+
 loadPigments :: EffectL (Result PigmentsMap)
 loadPigments = evalPigmentsStoreEffect PE.loadPigments
 

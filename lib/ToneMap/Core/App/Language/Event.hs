@@ -28,11 +28,11 @@ instance Functor EventF where
 --  fmap g (ParseMixturesEvent script next) = ParseMixturesEvent script (g . next)
 --  fmap g (ParsePigmentsEvent script next) = ParsePigmentsEvent script (g . next)
   
-type Event = Free EventF
+type EventL = Free EventF
 
 
-errorOccurred :: Error -> Event ()
+errorOccurred :: Error -> EventL ()
 errorOccurred err = Free (ErrorOccurred err Pure)
 
-requestRender :: RenderRequestData -> Event ()
+requestRender :: RenderRequestData -> EventL ()
 requestRender rd = Free (RequestRender rd Pure)

@@ -37,3 +37,6 @@ errorOccurred err = Free (ErrorOccurred err Pure)
 
 requestRender :: RenderRequestData -> EventL ()
 requestRender rd = Free (RequestRender rd Pure)
+
+terminateAppRequested :: EventL ()
+terminateAppRequested = Free (TerminateAppRequested Pure)

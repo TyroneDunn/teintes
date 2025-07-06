@@ -5,7 +5,7 @@ import ToneMap.Core.App.Domain ( Error, Model )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
 import ToneMap.Core.Colours.Event ( ColoursEvent )
 import ToneMap.Core.Mixtures.Event ( MixturesEvent )
-import ToneMap.Core.Pigments.Language.Event ( PigmentsEvent )
+import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreEventL )
 import ToneMap.Core.Input.Language.Event ( InputEventL )
 import Control.Monad.Free ( Free(..) )
 
@@ -14,9 +14,9 @@ data EventF next
   | RequestRender RenderRequestData (() -> next)
   | forall a. ParseInputEvent    (InputEventL ()) (() -> next)
 --  | forall a. ParseOutputEvent   (OutputEvent   a) (a -> next)
---  | forall a. ParsePigmentsEvent (PigmentsEvent a) (a -> next)
---  | forall a. ParseMixturesEvent (MixturesEvent a) (a -> next)
 --  | forall a. ParseColoursEvent  (ColourEvent   a) (a -> next)
+--  | forall a. ParseMixturesEvent (MixturesEvent a) (a -> next)
+  | forall a. ParsePigmentsStoreEvent (PigmentsStoreEventL ()) (() -> next)
 
 instance Functor EventF where
   fmap g (ErrorOccurred      err    next) = ErrorOccurred      err    (g . next)
@@ -25,7 +25,7 @@ instance Functor EventF where
 --  fmap g (ParseOutputEvent   script next) = ParseOutputEvent   script (g . next)
 --  fmap g (ParseColoursEvent  script next) = ParseColoursEvent  script (g . next)
 --  fmap g (ParseMixturesEvent script next) = ParseMixturesEvent script (g . next)
---  fmap g (ParsePigmentsEvent script next) = ParsePigmentsEvent script (g . next)
+  fmap g (ParsePigmentsStoreEvent script next) = ParsePigmentsStoreEvent script (g . next)
   
 type EventL = Free EventF
 

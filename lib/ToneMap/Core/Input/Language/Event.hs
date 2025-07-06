@@ -9,6 +9,3 @@ instance Functor InputEventF where
   fmap g (KeyPressed c next) = KeyPressed c (g . next)
 
 type InputEventL a = Free InputEventF a
-
-keyPressed :: Char -> InputEventL ()
-keyPressed c = Free (KeyPressed c Pure)

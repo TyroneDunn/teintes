@@ -4,8 +4,11 @@ module ToneMap.Core.App.Language.Effect where
 import ToneMap.Core.App.Domain.Render
 import ToneMap.Core.App.Domain
   ( Error(..), ID, Result )
+import ToneMap.Core.App.Language.Event
 import ToneMap.Core.Pigments.Domain
   ( PigmentsMap , Pigment )
+
+-- import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreControlL )
 import ToneMap.Core.Pigments.Language.Effect
   ( PigmentsStoreEffect(..) )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
@@ -13,8 +16,10 @@ import ToneMap.Core.Input.Language.Effect
 import ToneMap.Core.Output.Language.Effect
 import Control.Monad.Free ( Free(..) )
 
+
 data EffectF next
-  = ThrowError Error (() -> next)
+  = DispatchEvent (EventL ()) (() -> next)
+  | ThrowError Error (() -> next)
   | Render RenderRequestData (() -> next)
   | forall a. EvalPigmentsStoreEffect (PigmentsStoreEffect a) (a -> next)
   | forall a. EvalInputDefinition (InputDefinitionL a) (a -> next)
@@ -36,21 +41,24 @@ newtype EffectL a = EffectL (Free EffectF a)
 
 
 -- App Effects
-throwError :: Error -> EffectL ()
-throwError err
-  = EffectL (Free (ThrowError err Pure))
+dispatchEvent :: EventL () -> EffectL ()
+dispatchEvent event = EffectL (Free (DispatchEvent event Pure))
 
 invalidInput :: String -> EffectL ()
 invalidInput msg = throwError (InvalidInput msg)
-
-unhandledEvent :: EffectL ()
-unhandledEvent = throwError UnhandledEvent
 
 render :: RenderRequestData -> EffectL ()
 render rd = EffectL (Free (Render rd Pure))
 
 renderPigment :: Pigment -> EffectL ()
 renderPigment p = EffectL (Free (Render (RenderPigment p) Pure))
+
+throwError :: Error -> EffectL ()
+throwError err
+  = EffectL (Free (ThrowError err Pure))
+
+unhandledEvent :: EffectL ()
+unhandledEvent = throwError UnhandledEvent
 
 
 -- Input Effects

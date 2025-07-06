@@ -14,12 +14,14 @@ import ToneMap.Core.Pigments.Language.Event
   )
 import Control.Monad.Free ( Free(..) )
 
-parse :: Model -> PigmentsStoreEventL () -> (Model, EffectL ())
-parse model (Free (GetPigmentsRequested _))
-  = parseGetPigmentsRequest model
+parse :: Model -> EffectL () -> PigmentsStoreEventL () -> (Model, EffectL ())
+parse model effects (Free (GetPigmentsRequested _))
+  = let (model', effects') = parseGetPigmentsRequest model
+    in  (model', effects >> effects')
 
-parse model (Free (GetPigmentRequested pid _))
-  = parseGetPigmentRequest model pid
+parse model effects (Free (GetPigmentRequested pid _))
+  = let (model', effects') = parseGetPigmentRequest model pid
+    in  (model', effects >> effects')
  
 {-  AddPigmentRequest    -> (model,[])
     ModifyPigmentRequest -> (model,[])

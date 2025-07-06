@@ -13,21 +13,19 @@ import Control.Monad.Free ( Free(..), foldFree )
 import Control.Monad.Identity
 
 
-parse :: Model -> Effect () -> Event () -> (Model, Effect ())
-parse model acc (Pure _)
-  = (model,acc)
-
-parse model acc (Free (ErrorOccurred err next))
-  = parse model (acc >> throwError err) (next ())
-
-parse model acc (Free (RequestRender rd next))
-  = parse model (acc >> render rd) (next ())
-
-parse model acc (Free (ParseInputEvent script next))
-  = Input.parseInputEvent model acc script
-
-{-  
-parseOutputEvent :: Model -> Effect () -> OutputEvent () -> ParseResult
-parseOutputEvent model prev (Free (SomeOutputEvent x next))
-  = (model, prev)
+{- TODO
+Attempt to descend language continuation using foldFree.
 -}
+parse :: Model -> Effect () -> Event () -> (Model, Effect ())
+parse model effects (Pure _)
+  = (model, effects)
+
+parse model effects (Free (ErrorOccurred err next))
+  = parse model (effects >> throwError err) (next ())
+
+parse model effects (Free (RequestRender rd next))
+  = parse model (effects >> render rd) (next ())
+
+parse model effects (Free (ParseInputEvent script next))
+  = let (model', effects') = Input.parseInputEvent model effects script
+    in  parse model' effects' (next ()) 

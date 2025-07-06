@@ -45,6 +45,9 @@ throwError :: Error -> Effect ()
 throwError err
   = Effect (Free (ThrowError err Pure))
 
+invalidInput :: String -> Effect ()
+invalidInput msg = throwError (InvalidInput msg)
+
 unhandledEvent :: Effect ()
 unhandledEvent = throwError UnhandledEvent
 

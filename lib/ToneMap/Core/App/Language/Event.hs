@@ -12,6 +12,7 @@ import Control.Monad.Free ( Free(..) )
 data EventF next
   = ErrorOccurred Error (() -> next)
   | RequestRender RenderRequestData (() -> next)
+  | TerminateAppRequested (() -> next)
   | forall a. ParseInputEvent    (InputEventL ()) (() -> next)
 --  | forall a. ParseOutputEvent   (OutputEvent   a) (a -> next)
 --  | forall a. ParseColoursEvent  (ColourEvent   a) (a -> next)
@@ -19,9 +20,10 @@ data EventF next
   | forall a. ParsePigmentsStoreEvent (PigmentsStoreEventL ()) (() -> next)
 
 instance Functor EventF where
-  fmap g (ErrorOccurred      err    next) = ErrorOccurred      err    (g . next)
-  fmap g (RequestRender      rd     next) = RequestRender      rd     (g . next)
-  fmap g (ParseInputEvent    script next) = ParseInputEvent    script (g . next)
+  fmap g (ErrorOccurred err next) = ErrorOccurred err (g . next)
+  fmap g (RequestRender rd next) = RequestRender rd (g . next)
+  fmap g (TerminateAppRequested next) = TerminateAppRequested (g . next)
+  fmap g (ParseInputEvent script next) = ParseInputEvent script (g . next)
 --  fmap g (ParseOutputEvent   script next) = ParseOutputEvent   script (g . next)
 --  fmap g (ParseColoursEvent  script next) = ParseColoursEvent  script (g . next)
 --  fmap g (ParseMixturesEvent script next) = ParseMixturesEvent script (g . next)

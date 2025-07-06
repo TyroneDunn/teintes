@@ -3,7 +3,6 @@ module ToneMap.Core.App.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error, Model )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
-import ToneMap.Core.App.Language.Effect ( Effect )
 import ToneMap.Core.Colours.Event ( ColoursEvent )
 import ToneMap.Core.Mixtures.Event ( MixturesEvent )
 import ToneMap.Core.Pigments.Language.Event ( PigmentsEvent )

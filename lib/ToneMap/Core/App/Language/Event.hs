@@ -13,7 +13,7 @@ import Control.Monad.Free ( Free(..) )
 data AppEvent next
   = ErrorOccurred Error (() -> next)
   | RequestRender RenderRequestData (() -> next)
-  | forall a. ParseInputEvent    (InputEventL ()) (a -> next)
+  | forall a. ParseInputEvent    (InputEventL ()) (() -> next)
 --  | forall a. ParseOutputEvent   (OutputEvent   a) (a -> next)
 --  | forall a. ParsePigmentsEvent (PigmentsEvent a) (a -> next)
 --  | forall a. ParseMixturesEvent (MixturesEvent a) (a -> next)

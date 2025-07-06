@@ -9,10 +9,12 @@ import ToneMap.Core.App.Language.Effect
   , unhandledEvent
   )
 import ToneMap.Core.Pigments.Language.Event
+  ( PigmentsStoreEventL(..)
+  , PigmentsStoreEventF(..)
+  )
 import Control.Monad.Free ( Free(..) )
 
-
-parse :: Model -> PigmentsStoreControlL () -> (Model, EffectL ())
+parse :: Model -> PigmentsStoreEventL () -> (Model, EffectL ())
 parse model (Free (GetPigmentsRequested _))
   = parseGetPigmentsRequest model
 

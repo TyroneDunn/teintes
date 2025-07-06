@@ -36,25 +36,25 @@ instance Functor EffectF where
   fmap g (EvalOutputDefinition script next) = EvalOutputDefinition script (g . next)
   fmap g (EvalOutputControl script next)    = EvalOutputControl script (g . next)
   
-newtype Effect a = Effect (Free EffectF a)
+newtype EffectL a = Effect (Free EffectF a)
   deriving (Functor, Applicative, Monad)
 
 
 -- App Effects
-throwError :: Error -> Effect ()
+throwError :: Error -> EffectL ()
 throwError err
   = Effect (Free (ThrowError err Pure))
 
-invalidInput :: String -> Effect ()
+invalidInput :: String -> EffectL ()
 invalidInput msg = throwError (InvalidInput msg)
 
-unhandledEvent :: Effect ()
+unhandledEvent :: EffectL ()
 unhandledEvent = throwError UnhandledEvent
 
-render :: RenderRequestData -> Effect ()
+render :: RenderRequestData -> EffectL ()
 render rd = Effect (Free (Render rd Pure))
 
-renderPigment :: Pigment -> Effect ()
+renderPigment :: Pigment -> EffectL ()
 renderPigment p = Effect (Free (Render (RenderPigment p) Pure))
 
 
@@ -66,16 +66,16 @@ renderPigment p = Effect (Free (Render (RenderPigment p) Pure))
 -- ...
 
 
-evalPigmentsStoreEffect :: PigmentsStoreEffect a -> Effect a
+evalPigmentsStoreEffect :: PigmentsStoreEffect a -> EffectL a
 evalPigmentsStoreEffect script
   = Effect (Free (EvalPigmentsStoreEffect script Pure))
 
 
 -- Pigments Store
-loadPigments :: Effect (Result PigmentsMap)
+loadPigments :: EffectL (Result PigmentsMap)
 loadPigments = evalPigmentsStoreEffect PE.loadPigments
 
-loadPigment :: ID -> Effect (Result Pigment)
+loadPigment :: ID -> EffectL (Result Pigment)
 loadPigment pid = evalPigmentsStoreEffect (PE.loadPigment pid)
 
 -- unhandledEvent :: Event -> Effect

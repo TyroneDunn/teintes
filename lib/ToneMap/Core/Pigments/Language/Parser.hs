@@ -12,14 +12,16 @@ import ToneMap.Core.Pigments.Language.Event
 
 
 parse :: Model -> PigmentsEvent -> (Model, EffectL ())
-parse state event =
-  case event of
-    GetPigmentsRequest    -> parseGetPigmentsRequest state
-    GetPigmentRequest pid -> parseGetPigmentRequest state pid
-{-  AddPigmentRequest    -> (state,[])
-    ModifyPigmentRequest -> (state,[])
-    RemovePigmentRequest -> (state,[])
-    _ -> (state, [unhandledEvent (PEv event)])  -}
+parse model GetPigmentsRequest
+  = parseGetPigmentsRequest model
+
+parse model (GetPigmentRequest pid)
+  = parseGetPigmentRequest model pid
+ 
+{-  AddPigmentRequest    -> (model,[])
+    ModifyPigmentRequest -> (model,[])
+    RemovePigmentRequest -> (model,[])
+    _ -> (model, [unhandledEvent (PEv event)])  -}
 
 parseGetPigmentsRequest :: Model -> (Model, EffectL ())
 parseGetPigmentsRequest s = (s, unhandledEvent)

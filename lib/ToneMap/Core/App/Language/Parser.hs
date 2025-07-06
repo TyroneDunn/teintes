@@ -6,10 +6,10 @@ import ToneMap.Core.App.Language.Event
 import ToneMap.Core.App.Language.Effect
   ( EffectL
   , render
+  , terminateApp
   , throwError
   , unhandledEvent
   )
-import ToneMap.Core.Input.Language.Event
 import qualified ToneMap.Core.Input.Language.Parser as Input
 import qualified ToneMap.Core.Colours.Parser as CI
 import qualified ToneMap.Core.Mixtures.Parser as MI
@@ -25,6 +25,9 @@ parse model effects (Free (ErrorOccurred err next))
 
 parse model effects (Free (RequestRender rd next))
   = parse model (effects >> render rd) (next ())
+
+parse model effects (Free (TerminateAppRequested next))
+  = parse model (effects >> terminateApp) (next ())
 
 parse model effects (Free (ParseInputEvent script next))
   = let (model', effects') = Input.parse model effects script

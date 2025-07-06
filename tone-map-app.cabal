@@ -109,6 +109,7 @@ library
                       containers,
                       free,
                       either,
+                      mtl,
                       text
 
     -- Directories containing source files.

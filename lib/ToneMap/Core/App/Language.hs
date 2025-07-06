@@ -1,7 +1,9 @@
 module ToneMap.Core.App.Language
   ( module ToneMap.Core.App.Language.Effect
   , module ToneMap.Core.App.Language.Event
+  , module ToneMap.Core.App.Language.Parser
   ) where
 
 import ToneMap.Core.App.Language.Effect
 import ToneMap.Core.App.Language.Event
+import ToneMap.Core.App.Language.Parser

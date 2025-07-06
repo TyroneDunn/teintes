@@ -2,7 +2,7 @@ module ToneMap.Core.App.Language.Parser ( parse ) where
 
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Domain.Render
-import ToneMap.Core.App.Language.Event
+import ToneMap.Core.App.Language.Event ( EventF(..), EventL(..) )
 import ToneMap.Core.App.Language.Effect ( Effect(..), render, throwError, unhandledEvent )
 import qualified ToneMap.Core.Input.Language.Parser as Input
 import qualified ToneMap.Core.Colours.Parser as CI
@@ -16,7 +16,7 @@ import Control.Monad.Identity
 {- TODO
 Attempt to descend language continuation using foldFree.
 -}
-parse :: Model -> Effect () -> Event () -> (Model, Effect ())
+parse :: Model -> Effect () -> EventL () -> (Model, Effect ())
 parse model effects (Pure _)
   = (model, effects)
 

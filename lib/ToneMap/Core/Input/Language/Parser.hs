@@ -16,9 +16,6 @@ HandLe key pressed events.
 -}
 parse :: Model -> EffectL () -> InputEventL () -> (Model, EffectL ())
 parse model effects (Free (KeyPressed c _))
-  = (model, effects)
-
-parse model effects (Free (KeyPressed c _))
   | c `elem` "qQ" = (model, effects >> (dispatchEvent terminateAppRequested))
   | otherwise     = (model, effects >> unhandledEvent)
 {-  | c `elem` "dD\BS\DEL" = parse (clearInspector model) (Effect (Pure ())) next

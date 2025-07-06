@@ -10,12 +10,14 @@ import Control.Monad.Free ( Free(..) )
 HandLe key pressed events.
   * Map key presses to app request events.
 -}
-parseInputEvent :: Model -> Effect () -> InputEventL () -> (Model, Effect())
-parseInputEvent model prev (Free (KeyPressed c next))
+parseInputEvent :: Model -> Effect () -> InputEventL () -> (Model, Effect ())
+parseInputEvent model prev (Free (KeyPressed c _))
+  = undefined
+{-
   | c `elem` "qQ"        = undefined -- add quit event
-  | c `elem` "dD\BS\DEL" = (clearInspector model, Effect (Pure ())) -- clearView
-  | otherwise = (model, prev >> unhandledEvent )
-
+  | c `elem` "dD\BS\DEL" = parse (clearInspector model) (Effect (Pure ())) next
+  | otherwise = parse model (prev >> unhandledEvent) next 
+-}
 
 -- TODO - Define
 clearInspector :: Model -> Model

@@ -5,5 +5,5 @@ data Error
   = ResourceNotFound String
   | InvalidInput String
   | IOError String
-  | UnhandledEvent
+  | UnhandledEvent           -- TODO - Add Event Parameter to UnhandledEvent constructor
   deriving (Eq,Read,Show)

@@ -9,13 +9,8 @@ import qualified ToneMap.Core.Colours.Parser as CI
 import qualified ToneMap.Core.Mixtures.Parser as MI
 import qualified ToneMap.Core.Pigments.Language.Parser as PP
 import ToneMap.Core.Input.Language.Event
-import Control.Monad.Free ( Free(..), foldFree )
-import Control.Monad.Identity
+import Control.Monad.Free ( Free(..) )
 
-
-{- TODO
-Attempt to descend language continuation using foldFree.
--}
 parse :: Model -> EffectL () -> EventL () -> (Model, EffectL ())
 parse model effects (Pure _)
   = (model, effects)

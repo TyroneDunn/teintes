@@ -22,8 +22,8 @@ data EffectF next
   = ThrowError Error (() -> next)
   | Render RenderRequestData (() -> next)
   | forall a. EvalPigmentsStoreEffect (PigmentsStoreEffect a) (a -> next)
-  | forall a. EvalInputDefinition (InputDefinition a) (a -> next)
-  | forall a. EvalInputControl (InputControl a) (a -> next)
+  | forall a. EvalInputDefinition (InputDefinitionL a) (a -> next)
+  | forall a. EvalInputControl (InputControlL a) (a -> next)
   | forall a. EvalOutputDefinition (OutputDefinition a) (a -> next)
   | forall a. EvalOutputControl (OutputControl a) (a -> next)
 

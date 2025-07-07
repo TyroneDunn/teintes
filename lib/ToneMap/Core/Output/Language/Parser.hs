@@ -4,9 +4,7 @@ import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts ( assignOutput )
 import ToneMap.Core.Output.Language.Event
-  ( OutputDeclarationL, OutputDeclarationF(..), 
-  -- , OutputApiL, OutputEventL, OutputEventF(..)
-  )
+  ( OutputDeclarationL, OutputDeclarationF(..) )
 import Control.Monad.Free ( Free (..) )
 
 parseOutputDeclaration :: Model -> EffectL () -> OutputDeclarationL () -> (Model, EffectL ())

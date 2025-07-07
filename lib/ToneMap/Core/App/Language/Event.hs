@@ -54,16 +54,13 @@ terminateAppRequest = Free (TerminateAppRequest Pure)
 
 -- Input Events
 input :: Handle -> EventL ()
-input handle
-  = Free (ParseInputDeclaration (Input.input handle) Pure)
+input handle = Free (ParseInputDeclaration (Input.input handle) Pure)
 
 requestStartListening :: EventL ()
-requestStartListening
-  = Free (ParseInputApiEvent Input.startListeningRequest Pure)
+requestStartListening = Free (ParseInputApiEvent Input.startListeningRequest Pure)
 
 requestStopListening :: EventL ()
-requestStopListening
-  = Free (ParseInputApiEvent Input.stopListeningRequest Pure)
+requestStopListening = Free (ParseInputApiEvent Input.stopListeningRequest Pure)
 
 keyPressed :: Char -> EventL ()
 keyPressed c = Free (ParseInputEvent (Input.keyPressed c) Pure)

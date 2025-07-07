@@ -3,7 +3,8 @@ module ToneMap.Interpreter.Input.Worker
 
 import ToneMap.Interpreter.EventChan ( EventChan )
 import ToneMap.Core.App.Domain ( Error(..) )
-import ToneMap.Core.App.Language.Event ( keyPressed, putError )
+-- import ToneMap.Core.App.Language.Event ( keyPressed, putError )
+import ToneMap.Core.App.Language.Event ( errorOccurred )
 import Control.Concurrent ( ThreadId, forkIO, killThread, threadDelay )
 import Control.Concurrent.Chan ( writeChan )
 import Control.Concurrent.MVar ( MVar, newEmptyMVar, putMVar, tryReadMVar, tryTakeMVar )
@@ -52,14 +53,16 @@ runInputWorker hdl requestVar eventChan kpehVar = do
       case mEh of
         Nothing -> do keyPressEventHandler <- newKeyPressEventHandler hdl eventChan
                       putMVar kpehVar keyPressEventHandler
-        Just _  -> writeChan eventChan (putError (InvalidInput "Input worker already listening"))
+        Just _  -> -- writeChan eventChan (errorOccurred (InvalidInput "Input worker already listening"))
+                   return ()
       threadDelay throttle
       cont
     Just (StopListening responseVar) -> do
       mEh <- tryTakeMVar kpehVar
       case mEh of
         Just eh -> stopListening eh
-        Nothing -> writeChan eventChan (putError (InvalidInput "Input worker not listening"))
+        Nothing -> -- writeChan eventChan (errorOccurred (InvalidInput "Input worker not listening"))
+                      return ()
       threadDelay throttle
       cont
 
@@ -73,7 +76,8 @@ newKeyPressEventHandler hdl eventChan = do
     listenLoop :: Handle -> EventChan -> IO ()
     listenLoop hdl eventChan = do
       c <- hGetChar hdl
-      writeChan eventChan (keyPressed c)
+--      writeChan eventChan (keyPressed c)
+      putStrLn $ "[MOCK] - key pressesed: " ++ [c]
       listenLoop hdl eventChan
 
 stopListening kpeh = killThread tid

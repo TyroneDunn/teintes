@@ -1,0 +1,91 @@
+module ToneMap.Core.App.Language.Effect.Scripts where
+
+-- TODO - Move App.Domain.Redner to Domain module interface
+import ToneMap.Core.App.Domain ( Error(..), ID, Result )
+import ToneMap.Core.App.Domain.Render
+import ToneMap.Core.App.Language.Effect
+  ( EffectF (..), EffectL (..) )
+import ToneMap.Core.App.Language.Event ( EventL )
+
+import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment )
+import ToneMap.Core.Pigments.Language.Effect
+  ( PigmentsStoreEffect(..) )
+import qualified ToneMap.Core.Pigments.Language.Effect as PE
+import Control.Monad.Free ( Free(..) )
+
+-- App Effects
+dispatchEvent :: EventL () -> EffectL ()
+dispatchEvent event = EffectL (Free (DispatchEvent event Pure))
+
+doNothing :: EffectL ()
+doNothing = EffectL (Free (DoNothing Pure))
+
+invalidInput :: String -> EffectL ()
+invalidInput msg = throwError (InvalidInput msg)
+
+render :: RenderRequestData -> EffectL ()
+render rd = EffectL (Free (Render rd Pure))
+
+{-
+renderPigment :: Pigment -> EffectL ()
+renderPigment p = EffectL (Free (Render (RenderPigment p) Pure))
+-}
+
+renderPigments :: PigmentsMap -> EffectL ()
+renderPigments ps = EffectL (Free (Render (RenderPigments ps) Pure))
+
+terminateApp :: EffectL ()
+terminateApp = EffectL (Free (TerminateApp Pure))
+
+throwError :: Error -> EffectL ()
+throwError err
+  = EffectL (Free (ThrowError err Pure))
+
+unhandledEvent :: EffectL ()
+unhandledEvent = throwError UnhandledEvent
+
+
+-- Input Effects
+-- ...
+
+
+-- Output Effects
+-- ...
+
+
+
+-- Pigments Store
+evalPigmentsStoreEffect :: PigmentsStoreEffect a -> EffectL a
+evalPigmentsStoreEffect script
+  = EffectL (Free (EvalPigmentsStoreEffect script Pure))
+
+loadPigments :: EffectL (Result PigmentsMap)
+loadPigments = evalPigmentsStoreEffect PE.loadPigments
+
+loadPigment :: ID -> EffectL (Result Pigment)
+loadPigment pid = evalPigmentsStoreEffect (PE.loadPigment pid)
+
+loadPutPigment :: ID -> EffectL ()
+loadPutPigment pid = do
+  ep <- loadPigment pid
+  case ep of
+    Left  err -> throwError err
+    Right p   -> render (RenderPigment p)
+
+loadPutPigments :: EffectL ()
+loadPutPigments = do
+  eps <- loadPigments
+  case eps of
+    Left  err -> throwError err
+    Right ps  -> render (RenderPigments ps)
+
+
+-- unhandledEvent :: Event -> Effect
+-- unhandledEvent = AEf . UnhandledEvent
+
+-- loadPigments :: Effect
+-- loadPigments = PEf LoadPigments
+
+-- loadPigment :: ID -> Effect
+-- loadPigment = PEf . LoadPigment
+-- ...

@@ -5,16 +5,16 @@ import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
 
-data InputDefinitionF next
-  = DefineInput Handle (() -> next)
+data InputAssignmentF next
+  = AssignInput Handle (() -> next)
 
-instance Functor InputDefinitionF where
-  fmap g (DefineInput hdl next) = DefineInput hdl (g . next)
+instance Functor InputAssignmentF where
+  fmap g (AssignInput hdl next) = AssignInput hdl (g . next)
 
-type InputDefinitionL a = Free InputDefinitionF a
+type InputAssignmentL a = Free InputAssignmentF a
 
-defineInput :: Handle -> InputDefinitionL ()
-defineInput hdl = Free (DefineInput hdl Pure)
+assignInput :: Handle -> InputAssignmentL ()
+assignInput hdl = Free (AssignInput hdl Pure)
 
 
 data InputControlF next

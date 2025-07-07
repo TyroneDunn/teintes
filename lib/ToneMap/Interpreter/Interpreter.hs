@@ -5,7 +5,7 @@ import ToneMap.Core.App.Language.Event ( requestRender )
 import ToneMap.Core.App.Language.Effect ( EffectL(..), EffectF(..) )
 import ToneMap.Interpreter.Runtime ( Runtime(..) )
 import ToneMap.Interpreter.Input.Interpreter ( runInputAssignment, runInputControl )
-import ToneMap.Interpreter.CliOutput.Interpreter ( runOutputDefinition, runOutputControl )
+import ToneMap.Interpreter.CliOutput.Interpreter ( runOutputAssignment, runOutputControl )
 import ToneMap.Interpreter.Pigments.Interpreter ( runPigmentsStoreControl )
 import Control.Monad.Free ( foldFree )
 import Control.Concurrent.Chan ( writeChan )
@@ -42,8 +42,8 @@ interpretAppEffect
 
 interpretAppEffect
   runtime
-  (EvalOutputDefinition effect next) = do
-    result <- runOutputDefinition runtime effect
+  (EvalOutputAssignment effect next) = do
+    result <- runOutputAssignment runtime effect
     pure (next result)
 
 interpretAppEffect

@@ -4,9 +4,6 @@ import ToneMap.Core.App.Domain ( Error, ID )
 import ToneMap.Core.Pigments.Domain ( Pigment )
 import Control.Monad.Free ( Free(..) )
 
-{- TODO
-Rename Get to Load
--}
 data PigmentsStoreEventF next
   = LoadPigmentsRequest (() -> next)
   | LoadPigmentRequest ID (() -> next)

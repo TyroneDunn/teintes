@@ -9,6 +9,9 @@ import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreEventL )
 import ToneMap.Core.Input.Language.Event
   ( InputDeclarationL, InputApiL, InputEventL )
 import qualified ToneMap.Core.Input.Language.Event as Input
+import ToneMap.Core.Output.Language.Event
+  ( OutputDeclarationL )
+import qualified ToneMap.Core.Output.Language.Event as Output
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
@@ -19,6 +22,7 @@ data EventF next
   | forall a. ParseInputDeclaration (InputDeclarationL ()) (() -> next)
   | forall a. ParseInputApiEvent (InputApiL ()) (() -> next)
   | forall a. ParseInputEvent    (InputEventL ()) (() -> next)
+  | forall a. ParseOutputDeclaration (OutputDeclarationL ()) (() -> next)
 --  | forall a. ParseColoursEvent  (ColourEvent   a) (a -> next)
 --  | forall a. ParseMixturesEvent (MixturesEvent a) (a -> next)
   | forall a. ParsePigmentsStoreEvent (PigmentsStoreEventL ()) (() -> next)
@@ -49,8 +53,8 @@ terminateAppRequest = Free (TerminateAppRequest Pure)
 
 
 -- Input Events
-requestNewInputSource :: Handle -> EventL ()
-requestNewInputSource handle
+input :: Handle -> EventL ()
+input handle
   = Free (ParseInputDeclaration (Input.newInputSource handle) Pure)
 
 requestStartListening :: EventL ()
@@ -63,3 +67,8 @@ requestStopListening
 
 keyPressed :: Char -> EventL ()
 keyPressed c = Free (ParseInputEvent (Input.keyPressed c) Pure)
+
+
+-- Output Events
+output :: Handle -> EventL ()
+output handle = Free (ParseOutputDeclaration (Output.declareOutput handle) Pure) 

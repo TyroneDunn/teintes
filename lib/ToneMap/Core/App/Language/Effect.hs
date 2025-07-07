@@ -7,7 +7,7 @@ import ToneMap.Core.App.Language.Event ( EventL )
 import ToneMap.Core.Input.Language.Effect
   ( InputAssignmentL, InputControlL )
 import ToneMap.Core.Output.Language.Effect
-  ( OutputDefinitionL, OutputControlL )
+  ( OutputAssignmentL, OutputControlL )
 import ToneMap.Core.Pigments.Language.Effect
   ( PigmentsStoreControlL(..) )
 import Control.Monad.Free ( Free(..) )
@@ -20,7 +20,7 @@ data EffectF next
   | TerminateApp (() -> next)
   | forall a. EvalInputAssignment (InputAssignmentL a) (a -> next)
   | forall a. EvalInputControl (InputControlL a) (a -> next)
-  | forall a. EvalOutputDefinition (OutputDefinitionL a) (a -> next)
+  | forall a. EvalOutputAssignment (OutputAssignmentL a) (a -> next)
   | forall a. EvalOutputControl (OutputControlL a) (a -> next)
   | forall a. EvalPigmentsStoreControl (PigmentsStoreControlL a) (a -> next)
 
@@ -34,7 +34,7 @@ instance Functor EffectF where
   fmap g (EvalPigmentsStoreControl script next) = EvalPigmentsStoreControl script (g . next)
   fmap g (EvalInputAssignment script next) = EvalInputAssignment script (g . next)
   fmap g (EvalInputControl script next) = EvalInputControl script (g . next)
-  fmap g (EvalOutputDefinition script next) = EvalOutputDefinition script (g . next)
+  fmap g (EvalOutputAssignment script next) = EvalOutputAssignment script (g . next)
   fmap g (EvalOutputControl script next) = EvalOutputControl script (g . next)
   
 newtype EffectL a = EffectL (Free EffectF a)

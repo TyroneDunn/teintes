@@ -2,13 +2,9 @@ module ToneMap.Core.App.Language.Parser ( parse ) where
 
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Event ( EventF(..), EventL(..) )
-import ToneMap.Core.App.Language.Effect
-  ( EffectL
-  , render
-  , terminateApp
-  , throwError
-  , unhandledEvent
-  )
+import ToneMap.Core.App.Language.Effect ( EffectL )
+import ToneMap.Core.App.Language.Effect.Scripts
+  ( render, terminateApp, throwError )
 import qualified ToneMap.Core.Input.Language as Input
 import qualified ToneMap.Core.Colours.Parser as CI
 import qualified ToneMap.Core.Mixtures.Language as Mixtures

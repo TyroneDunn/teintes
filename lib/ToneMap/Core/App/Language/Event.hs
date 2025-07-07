@@ -55,7 +55,7 @@ terminateAppRequest = Free (TerminateAppRequest Pure)
 -- Input Events
 input :: Handle -> EventL ()
 input handle
-  = Free (ParseInputDeclaration (Input.newInputSource handle) Pure)
+  = Free (ParseInputDeclaration (Input.input handle) Pure)
 
 requestStartListening :: EventL ()
 requestStartListening

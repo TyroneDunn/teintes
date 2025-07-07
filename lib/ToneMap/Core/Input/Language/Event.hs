@@ -11,7 +11,7 @@ instance Functor InputDeclarationF where
 
 type InputDeclarationL = Free InputDeclarationF
 
-newInputSource handle = Free (DeclareInput handle Pure)
+input handle = Free (DeclareInput handle Pure)
 
 
 data InputApiF next

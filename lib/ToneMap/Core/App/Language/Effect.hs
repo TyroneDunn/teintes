@@ -18,6 +18,7 @@ import Control.Monad.Free ( Free(..) )
 
 data EffectF next
   = DispatchEvent (EventL ()) (() -> next)
+  | DoNothing (() -> next)
   | ThrowError Error (() -> next)
   | Render RenderRequestData (() -> next)
   | TerminateApp (() -> next)
@@ -28,6 +29,8 @@ data EffectF next
   | forall a. EvalOutputControl (OutputControlL a) (a -> next)
 
 instance Functor EffectF where
+  fmap g (DispatchEvent e next) = DispatchEvent e (g . next)
+  fmap g (DoNothing next) = DoNothing (g . next)
   fmap g (ThrowError e next) = ThrowError e (g . next)
   fmap g (Render s next) = Render s (g . next)
   fmap g (TerminateApp next) = TerminateApp (g . next)
@@ -64,6 +67,8 @@ throwError err
 unhandledEvent :: EffectL ()
 unhandledEvent = throwError UnhandledEvent
 
+doNothing :: EffectL ()
+doNothing = EffectL (Free (DoNothing Pure))
 
 -- Input Effects
 -- ...

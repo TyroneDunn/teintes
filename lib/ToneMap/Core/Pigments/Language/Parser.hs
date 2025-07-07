@@ -1,17 +1,11 @@
 module ToneMap.Core.Pigments.Language.Parser where
 
 import ToneMap.Core.App.Domain ( ID, Model )
-import ToneMap.Core.App.Language.Effect
-  ( EffectL
-  , loadPigment
-  , renderPigment
-  , throwError
-  , unhandledEvent
-  )
+import ToneMap.Core.App.Language.Effect ( EffectL )
+import ToneMap.Core.App.Language.Effect.Scripts
+  ( loadPutPigment, loadPutPigments )
 import ToneMap.Core.Pigments.Language.Event
-  ( PigmentsStoreEventL(..)
-  , PigmentsStoreEventF(..)
-  )
+  ( PigmentsStoreEventL(..), PigmentsStoreEventF(..) )
 import Control.Monad.Free ( Free(..) )
 
 parse :: Model -> EffectL () -> PigmentsStoreEventL () -> (Model, EffectL ())
@@ -32,14 +26,5 @@ parse model effects (Free (LoadPigmentsRequest _))
 parseLoadPigmentRequest :: Model -> ID -> (Model, EffectL ())
 parseLoadPigmentRequest model pid = (model, loadPutPigment pid)
 
-loadPutPigment :: ID -> EffectL ()
-loadPutPigment pid = do
-  ep <- loadPigment pid
-  case ep of
-    Left  err -> throwError err
-    Right p   -> renderPigment p
-
-
-
 parseLoadPigmentsRequest :: Model -> (Model, EffectL ())
-parseLoadPigmentsRequest model = (model, unhandledEvent)
+parseLoadPigmentsRequest model = (model, loadPutPigments)

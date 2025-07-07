@@ -9,7 +9,7 @@ import ToneMap.Core.App.Language.Event ( EventL )
 
 import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment )
 import ToneMap.Core.Pigments.Language.Effect
-  ( PigmentsStoreEffect(..) )
+  ( PigmentsStoreControlL(..) )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
 import Control.Monad.Free ( Free(..) )
 
@@ -55,15 +55,15 @@ unhandledEvent = throwError UnhandledEvent
 
 
 -- Pigments Store
-evalPigmentsStoreEffect :: PigmentsStoreEffect a -> EffectL a
-evalPigmentsStoreEffect script
-  = EffectL (Free (EvalPigmentsStoreEffect script Pure))
+evalPigmentsStoreControl :: PigmentsStoreControlL a -> EffectL a
+evalPigmentsStoreControl script
+  = EffectL (Free (EvalPigmentsStoreControl script Pure))
 
 loadPigments :: EffectL (Result PigmentsMap)
-loadPigments = evalPigmentsStoreEffect PE.loadPigments
+loadPigments = evalPigmentsStoreControl (PE.loadPigments)
 
 loadPigment :: ID -> EffectL (Result Pigment)
-loadPigment pid = evalPigmentsStoreEffect (PE.loadPigment pid)
+loadPigment pid = evalPigmentsStoreControl (PE.loadPigment pid)
 
 loadPutPigment :: ID -> EffectL ()
 loadPutPigment pid = do

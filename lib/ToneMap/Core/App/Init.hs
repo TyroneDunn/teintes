@@ -1,10 +1,11 @@
 module ToneMap.Core.App.Init where
 
 import ToneMap.Core.App.Language.Event
-  ( EventL, requestNewInputSource, requestStartListening )
-import System.IO ( stdin )
+  ( EventL, input, output, requestStartListening )
+import System.IO ( stdin, stdout )
 
 initialiseApp :: EventL ()
 initialiseApp = do
-  requestNewInputSource stdin
+  output stdout
+  input stdin
   requestStartListening

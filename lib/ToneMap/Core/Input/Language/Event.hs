@@ -15,20 +15,20 @@ newInputSource handle = Free (DeclareInput handle Pure)
 
 
 data InputApiF next
-  = StartListeningRequested (() -> next)
-  | StopListeningRequested (() -> next)
+  = StartListeningRequest (() -> next)
+  | StopListeningRequest (() -> next)
 
 instance Functor InputApiF where
-  fmap g (StartListeningRequested next) = StartListeningRequested (g . next)
-  fmap g (StopListeningRequested next) = StopListeningRequested (g . next)
+  fmap g (StartListeningRequest next) = StartListeningRequest (g . next)
+  fmap g (StopListeningRequest next) = StopListeningRequest (g . next)
 
 type InputApiL = Free InputApiF
 
 startListeningRequest :: InputApiL ()
-startListeningRequest = Free (StartListeningRequested Pure)
+startListeningRequest = Free (StartListeningRequest Pure)
 
 stopListeningRequest :: InputApiL ()
-stopListeningRequest = Free (StopListeningRequested Pure)
+stopListeningRequest = Free (StopListeningRequest Pure)
 
 
 data InputEventF next = KeyPressed Char (() -> next)

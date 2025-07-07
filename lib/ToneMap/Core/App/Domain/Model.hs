@@ -1,13 +1,14 @@
 module ToneMap.Core.App.Domain.Model
-  ( Model ) where
+  ( Model(..) ) where
 
 data Model = Model
-  { statusMessage  :: String
+{-  { statusMessage  :: String
   , errorMessage   :: String
   , routeModel     :: RouteModel
   , inspectorModel :: InspectorModel
   }
   deriving (Show,Read)
+-}
 
 data RouteModel = Home HomeModel
   deriving (Show,Read)

@@ -40,3 +40,6 @@ requestRender rd = Free (RequestRender rd Pure)
 
 terminateAppRequested :: EventL ()
 terminateAppRequested = Free (TerminateAppRequested Pure)
+
+
+-- Input Events

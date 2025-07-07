@@ -18,7 +18,7 @@ instance Functor PigmentsStoreEventF where
   fmap g (PigmentStored pid p next) = PigmentStored pid p (g . next)
   fmap g (StorePigmentFailure pid p err next) = StorePigmentFailure pid p err (g . next)
 
-type PigmentsStoreEventL a = Free PigmentsStoreEventF a
+type PigmentsStoreEventL = Free PigmentsStoreEventF
 
 requestLoadPigments :: PigmentsStoreEventL ()
 requestLoadPigments = Free (LoadPigmentsRequest Pure)

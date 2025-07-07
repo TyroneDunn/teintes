@@ -20,14 +20,14 @@ import Control.Concurrent.MVar
   )
 import Control.Monad.Free ( foldFree )
 
-runInputDefinition :: Runtime -> L.InputDefinitionL a -> IO a
-runInputDefinition runtime script
-  = foldFree (interpretInputDefinition runtime) script
+runInputAssignment :: Runtime -> L.InputAssignmentL a -> IO a
+runInputAssignment runtime script
+  = foldFree (interpretInputAssignment runtime) script
 
-interpretInputDefinition :: Runtime -> L.InputDefinitionF a -> IO a
-interpretInputDefinition
+interpretInputAssignment :: Runtime -> L.InputAssignmentF a -> IO a
+interpretInputAssignment
   (Runtime eventChan workerRefs)
-  (L.DefineInput handle next) = do
+  (L.AssignInput handle next) = do
     eInputWorker <- newInputWorker handle eventChan
     case eInputWorker of
       Right iw -> do putInputWorker workerRefs iw

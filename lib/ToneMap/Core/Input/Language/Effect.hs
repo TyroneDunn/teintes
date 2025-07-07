@@ -4,7 +4,6 @@ import ToneMap.Core.App.Domain ( Result )
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
-
 data InputAssignmentF next
   = AssignInput Handle (() -> next)
 

@@ -15,11 +15,11 @@ import ToneMap.Core.Pigments.Language.Event
 import Control.Monad.Free ( Free(..) )
 
 parse :: Model -> EffectL () -> PigmentsStoreEventL () -> (Model, EffectL ())
-parse model effects (Free (GetPigmentsRequested _))
+parse model effects (Free (GetPigmentsRequest _))
   = let (model', effects') = parseGetPigmentsRequest model
     in  (model', effects >> effects')
 
-parse model effects (Free (GetPigmentRequested pid _))
+parse model effects (Free (GetPigmentRequest pid _))
   = let (model', effects') = parseGetPigmentRequest model pid
     in  (model', effects >> effects')
  

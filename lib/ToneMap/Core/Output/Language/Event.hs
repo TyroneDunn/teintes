@@ -11,4 +11,5 @@ instance Functor OutputDeclarationF where
 
 type OutputDeclarationL = Free OutputDeclarationF
 
+newOutputSource :: Handle -> OutputDeclarationL ()
 newOutputSource handle = Free (DeclareOutput handle Pure)

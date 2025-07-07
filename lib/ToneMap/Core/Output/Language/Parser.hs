@@ -9,4 +9,4 @@ import Control.Monad.Free ( Free (..) )
 
 parseOutputDeclaration :: Model -> EffectL () -> OutputDeclarationL () -> (Model, EffectL ())
 parseOutputDeclaration model effects (Free (DeclareOutput handle _))
-  = (model, effects >> assignOutput handle )
+  = (model, effects >> assignOutput handle)

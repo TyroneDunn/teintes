@@ -1,16 +1,26 @@
 {-# LANGUAGE GADTs #-}
 module ToneMap.Core.Pigments.Language.Effect where
 
-import ToneMap.Core.App.Domain
-  ( ID
-  , Result
-  )
-import ToneMap.Core.Pigments.Domain
-  ( Pigment
-  , PigmentsMap
-  )
+import ToneMap.Core.App.Domain ( ID, Result )
+import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
+import Control.Monad.Free ( Free(..) )
 
--- TODO - Rename to PigmentStoreControl 
+data PigmentsStoreDeclarationF next
+  = DefinePigmentsStore (() -> next)
+
+instance Functor PigmentsStoreDeclarationF where
+  fmap g (DefinePigmentsStore next) = DefinePigmentsStore (g . next) 
+
+type PigmentsStoreDeclarationL = Free PigmentsStoreDeclarationF
+
+definePigmentsStore :: PigmentsStoreDeclarationL ()
+definePigmentsStore = Free (DefinePigmentsStore Pure)
+
+
+{- TODO
+Rename to PigmentStoreControl
+Define using Free monad
+-}         
 data PigmentsStoreEffect a where
   LoadPigments
     :: PigmentsStoreEffect (Result PigmentsMap)

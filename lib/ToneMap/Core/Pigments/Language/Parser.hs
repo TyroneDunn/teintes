@@ -15,28 +15,31 @@ import ToneMap.Core.Pigments.Language.Event
 import Control.Monad.Free ( Free(..) )
 
 parse :: Model -> EffectL () -> PigmentsStoreEventL () -> (Model, EffectL ())
-parse model effects (Free (LoadPigmentsRequest _))
-  = let (model', effects') = parseLoadPigmentsRequest model
-    in  (model', effects >> effects')
-
 parse model effects (Free (LoadPigmentRequest pid _))
   = let (model', effects') = parseLoadPigmentRequest model pid
     in  (model', effects >> effects')
  
+parse model effects (Free (LoadPigmentsRequest _))
+  = let (model', effects') = parseLoadPigmentsRequest model
+    in  (model', effects >> effects')
+
 {-  AddPigmentRequest    -> (model,[])
     ModifyPigmentRequest -> (model,[])
     RemovePigmentRequest -> (model,[])
     _ -> (model, [unhandledEvent (PEv event)])  -}
 
-parseLoadPigmentsRequest :: Model -> (Model, EffectL ())
-parseLoadPigmentsRequest s = (s, unhandledEvent)
 
 parseLoadPigmentRequest :: Model -> ID -> (Model, EffectL ())
-parseLoadPigmentRequest s pid = (s, mkLoadPigmentScript pid)
+parseLoadPigmentRequest model pid = (model, loadPutPigment pid)
 
-mkLoadPigmentScript :: ID -> EffectL ()
-mkLoadPigmentScript pid = do
+loadPutPigment :: ID -> EffectL ()
+loadPutPigment pid = do
   ep <- loadPigment pid
   case ep of
     Left  err -> throwError err
     Right p   -> renderPigment p
+
+
+
+parseLoadPigmentsRequest :: Model -> (Model, EffectL ())
+parseLoadPigmentsRequest model = (model, unhandledEvent)

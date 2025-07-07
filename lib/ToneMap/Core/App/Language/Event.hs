@@ -41,24 +41,24 @@ type EventL = Free EventF
 errorOccurred :: Error -> EventL ()
 errorOccurred err = Free (ErrorOccurred err Pure)
 
-renderRequest :: RenderRequestData -> EventL ()
-renderRequest rd = Free (RenderRequest rd Pure)
+requestRender :: RenderRequestData -> EventL ()
+requestRender rd = Free (RenderRequest rd Pure)
 
 terminateAppRequest :: EventL ()
 terminateAppRequest = Free (TerminateAppRequest Pure)
 
 
 -- Input Events
-newInputSourceRequest :: Handle -> EventL ()
-newInputSourceRequest handle
+requestNewInputSource :: Handle -> EventL ()
+requestNewInputSource handle
   = Free (ParseInputDeclaration (Input.newInputSource handle) Pure)
 
-startListeningRequest :: EventL ()
-startListeningRequest
+requestStartListening :: EventL ()
+requestStartListening
   = Free (ParseInputApiEvent Input.startListeningRequest Pure)
 
-stopListeningRequest :: EventL ()
-stopListeningRequest
+requestStopListening :: EventL ()
+requestStopListening
   = Free (ParseInputApiEvent Input.stopListeningRequest Pure)
 
 keyPressed :: Char -> EventL ()

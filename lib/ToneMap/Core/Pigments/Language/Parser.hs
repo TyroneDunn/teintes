@@ -16,11 +16,11 @@ import Control.Monad.Free ( Free(..) )
 
 parse :: Model -> EffectL () -> PigmentsStoreEventL () -> (Model, EffectL ())
 parse model effects (Free (LoadPigmentsRequest _))
-  = let (model', effects') = parseGetPigmentsRequest model
+  = let (model', effects') = parseLoadPigmentsRequest model
     in  (model', effects >> effects')
 
 parse model effects (Free (LoadPigmentRequest pid _))
-  = let (model', effects') = parseGetPigmentRequest model pid
+  = let (model', effects') = parseLoadPigmentRequest model pid
     in  (model', effects >> effects')
  
 {-  AddPigmentRequest    -> (model,[])
@@ -28,14 +28,14 @@ parse model effects (Free (LoadPigmentRequest pid _))
     RemovePigmentRequest -> (model,[])
     _ -> (model, [unhandledEvent (PEv event)])  -}
 
-parseGetPigmentsRequest :: Model -> (Model, EffectL ())
-parseGetPigmentsRequest s = (s, unhandledEvent)
+parseLoadPigmentsRequest :: Model -> (Model, EffectL ())
+parseLoadPigmentsRequest s = (s, unhandledEvent)
 
-parseGetPigmentRequest :: Model -> ID -> (Model, EffectL ())
-parseGetPigmentRequest s pid = (s, mkGetPigmentScript pid)
+parseLoadPigmentRequest :: Model -> ID -> (Model, EffectL ())
+parseLoadPigmentRequest s pid = (s, mkLoadPigmentScript pid)
 
-mkGetPigmentScript :: ID -> EffectL ()
-mkGetPigmentScript pid = do
+mkLoadPigmentScript :: ID -> EffectL ()
+mkLoadPigmentScript pid = do
   ep <- loadPigment pid
   case ep of
     Left  err -> throwError err

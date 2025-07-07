@@ -1,7 +1,7 @@
 module ToneMap.Core.App.Init where
 
-import ToneMap.Core.App.Language.Event
-import System.IO 
+import ToneMap.Core.App.Language.Event ( EventL )
+import System.IO ( stdin )
 
 init :: EventL ()
 init = do

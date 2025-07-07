@@ -13,8 +13,8 @@ instance Functor OutputAssignmentF where
 
 type OutputAssignmentL a = Free OutputAssignmentF a
 
-defineOutput :: Handle -> OutputAssignmentL ()
-defineOutput hdl = Free (AssignOutput hdl Pure)
+assignOutput :: Handle -> OutputAssignmentL ()
+assignOutput hdl = Free (AssignOutput hdl Pure)
 
 
 data OutputControlF next

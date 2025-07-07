@@ -48,6 +48,9 @@ newtype EffectL a = EffectL (Free EffectF a)
 dispatchEvent :: EventL () -> EffectL ()
 dispatchEvent event = EffectL (Free (DispatchEvent event Pure))
 
+doNothing :: EffectL ()
+doNothing = EffectL (Free (DoNothing Pure))
+
 invalidInput :: String -> EffectL ()
 invalidInput msg = throwError (InvalidInput msg)
 
@@ -67,8 +70,6 @@ throwError err
 unhandledEvent :: EffectL ()
 unhandledEvent = throwError UnhandledEvent
 
-doNothing :: EffectL ()
-doNothing = EffectL (Free (DoNothing Pure))
 
 -- Input Effects
 -- ...

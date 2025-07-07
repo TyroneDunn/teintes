@@ -17,44 +17,28 @@ definePigmentsStore :: PigmentsStoreDeclarationL ()
 definePigmentsStore = Free (DefinePigmentsStore Pure)
 
 
-{- TODO
-Rename to PigmentStoreControl
-Define using Free monad
--}         
-data PigmentsStoreEffect a where
-  LoadPigments
-    :: PigmentsStoreEffect (Result PigmentsMap)
-    
-  LoadPigment
-    :: ID
-    -> PigmentsStoreEffect (Result Pigment)
-    
-  SavePigment
-    :: ID
-    -> Pigment
-    -> PigmentsStoreEffect (Result ())
-  
-  CheckPigmentExists
-    :: ID
-    -> PigmentsStoreEffect (Result Bool)
-  -- ...
+data PigmentsStoreControlF next
+  = LoadPigments (Result PigmentsMap -> next)
+  | LoadPigment ID (Result Pigment -> next)
+  | StorePigment ID Pigment (Result () -> next)
+  | CheckPigmentExists ID (Result Bool -> next)
 
-loadPigments
-  :: PigmentsStoreEffect (Result PigmentsMap)
-loadPigments = LoadPigments
+instance Functor PigmentsStoreControlF where
+  fmap g (LoadPigments next) = LoadPigments (g . next)
+  fmap g (LoadPigment pid next) = LoadPigment pid (g . next)
+  fmap g (StorePigment pid p next) = StorePigment pid p (g . next)
+  fmap g (CheckPigmentExists pid next) = CheckPigmentExists pid (g . next) 
 
-loadPigment
-  :: ID
-  -> PigmentsStoreEffect (Result Pigment)
-loadPigment = LoadPigment
+type PigmentsStoreControlL = Free PigmentsStoreControlF
 
-savePigment
-  :: ID
-  -> Pigment
-  -> PigmentsStoreEffect (Result ())
-savePigment = SavePigment
+loadPigments :: PigmentsStoreControlL (Result PigmentsMap)
+loadPigments = Free (LoadPigments Pure)
 
-checkPigmentExists
-  :: ID
-  -> PigmentsStoreEffect (Result Bool)
-checkPigmentExists = CheckPigmentExists
+loadPigment :: ID -> PigmentsStoreControlL (Result Pigment)
+loadPigment pid = Free (LoadPigment pid Pure)
+
+storePigment :: ID -> Pigment -> PigmentsStoreControlL (Result ())
+storePigment pid p = Free (StorePigment pid p Pure)
+
+checkPigmentExists :: ID -> PigmentsStoreControlL (Result Bool)
+checkPigmentExists pid = Free (CheckPigmentExists pid Pure)

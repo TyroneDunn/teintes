@@ -24,8 +24,16 @@ parse model effects (Free (RenderRequest rd next))
 parse model effects (Free (TerminateAppRequest next))
   = parse model (effects >> terminateApp) (next ())
 
+parse model effects (Free (ParseInputDeclaration script next))
+  = let (model', effects') = Input.parseInputDeclaration model effects script
+    in  parse model' effects' (next ()) 
+
+parse model effects (Free (ParseInputApiEvent script next))
+  = let (model', effects') = Input.parseInputApi model effects script
+    in  parse model' effects' (next ()) 
+
 parse model effects (Free (ParseInputEvent script next))
-  = let (model', effects') = Input.parse model effects script
+  = let (model', effects') = Input.parseInputEvent model effects script
     in  parse model' effects' (next ()) 
 
 parse model effects (Free (ParsePigmentsStoreEvent script next))

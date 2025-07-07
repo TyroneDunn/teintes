@@ -1,13 +1,13 @@
 {-# LANGUAGE GADTs #-}
-module ToneMap.Interpreter.Control
+module ToneMap.Cli.Control
   ( Interpreter
   , startInterpreter
   , runInterpret
   , stopInterpreter
   ) where
 
-import ToneMap.Interpreter.Runtime
-import qualified ToneMap.Interpreter.Interpreter as I ( interpret )
+import ToneMap.Cli.Runtime
+import qualified ToneMap.Cli.Interpreter as I ( interpret )
 import ToneMap.Core.App.Language.Effect
 import Control.Concurrent
   ( ThreadId

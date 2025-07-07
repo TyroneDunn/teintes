@@ -1,6 +1,6 @@
-module ToneMap.Interpreter.Pigments.Interpreter where
+module ToneMap.Cli.Pigments.Interpreter where
 
-import ToneMap.Interpreter.Runtime ( Runtime )
+import ToneMap.Cli.Runtime ( Runtime )
 import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreControlL )
 
 -- TODO - Define interpreter

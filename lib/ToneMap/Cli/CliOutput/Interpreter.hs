@@ -1,8 +1,8 @@
-module ToneMap.Interpreter.CliOutput.Interpreter where
+module ToneMap.Cli.CliOutput.Interpreter where
 
-import ToneMap.Interpreter.Runtime
+import ToneMap.Cli.Runtime
   ( Runtime(..), WorkerRefs(..) )
-import ToneMap.Interpreter.CliOutput.Worker
+import ToneMap.Cli.CliOutput.Worker
   ( CliOutputWorker(..)
   , CliOutputWorkerRequest(..)
   , newCliOutputWorker

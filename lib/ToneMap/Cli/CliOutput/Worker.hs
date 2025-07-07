@@ -1,6 +1,6 @@
-module ToneMap.Interpreter.CliOutput.Worker where
+module ToneMap.Cli.CliOutput.Worker where
 
-import ToneMap.Interpreter.EventChan ( EventChan )
+import ToneMap.Cli.EventChan ( EventChan )
 import ToneMap.Core.App.Domain ( Error )
 import Control.Concurrent ( ThreadId, forkIO, killThread, threadDelay )
 import Control.Concurrent.Chan ( writeChan )

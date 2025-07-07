@@ -1,10 +1,10 @@
-module ToneMap.Interpreter.Input.Interpreter where
+module ToneMap.Cli.Input.Interpreter where
 
-import ToneMap.Interpreter.Runtime
+import ToneMap.Cli.Runtime
   ( Runtime(..)
   , WorkerRefs(..)
   )
-import ToneMap.Interpreter.Input.Worker
+import ToneMap.Cli.Input.Worker
   ( InputWorker(..)
   , InputWorkerRequest(..)
   , newInputWorker

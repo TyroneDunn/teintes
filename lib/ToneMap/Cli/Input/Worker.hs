@@ -1,7 +1,7 @@
-module ToneMap.Interpreter.Input.Worker
+module ToneMap.Cli.Input.Worker
   ( InputWorker(..), InputWorkerRequest(..), newInputWorker ) where
 
-import ToneMap.Interpreter.EventChan ( EventChan )
+import ToneMap.Cli.EventChan ( EventChan )
 import ToneMap.Core.App.Domain ( Error(..) )
 -- import ToneMap.Core.App.Language.Event ( keyPressed, putError )
 import ToneMap.Core.App.Language.Event ( errorOccurred )

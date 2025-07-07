@@ -1,4 +1,4 @@
-module ToneMap.Interpreter.Pigments.Worker where
+module ToneMap.Cli.Pigments.Worker where
 
 import ToneMap.Core.App.Domain ( ID, Result )
 import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )

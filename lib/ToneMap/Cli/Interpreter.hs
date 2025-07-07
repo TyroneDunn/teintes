@@ -1,12 +1,12 @@
-module ToneMap.Interpreter.Interpreter where
+module ToneMap.Cli.Interpreter where
 
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(RenderError) )
 import ToneMap.Core.App.Language.Event ( requestRender )
 import ToneMap.Core.App.Language.Effect ( EffectL(..), EffectF(..) )
-import ToneMap.Interpreter.Runtime ( Runtime(..) )
-import ToneMap.Interpreter.Input.Interpreter ( runInputAssignment, runInputControl )
-import ToneMap.Interpreter.CliOutput.Interpreter ( runOutputAssignment, runOutputControl )
-import ToneMap.Interpreter.Pigments.Interpreter ( runPigmentsStoreControl )
+import ToneMap.Cli.Runtime ( Runtime(..) )
+import ToneMap.Cli.Input.Interpreter ( runInputAssignment, runInputControl )
+import ToneMap.Cli.CliOutput.Interpreter ( runOutputAssignment, runOutputControl )
+import ToneMap.Cli.Pigments.Interpreter ( runPigmentsStoreControl )
 import Control.Monad.Free ( foldFree )
 import Control.Concurrent.Chan ( writeChan )
 

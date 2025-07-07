@@ -7,12 +7,12 @@ import Data.Text ( Text )
 data RenderRequestData
   = RenderError Error
   | RenderPigment Pigment
-  | RenderPigmentsMap PigmentsMap
+  | RenderPigments PigmentsMap
   | RenderModel (Maybe Model) Model
 -- | ...
 
-clearInspector :: Model -> Model
-clearInspector = undefined
+--clearInspector :: Model -> Model
+--clearInspector = undefined
 
 pageInspector :: Model -> Model
 pageInspector = undefined

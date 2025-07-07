@@ -1,12 +1,12 @@
 module ToneMap.Interpreter.Pigments.Interpreter where
 
 import ToneMap.Interpreter.Runtime ( Runtime )
-import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreEffect )
+import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreControlL )
 
 -- TODO - Define interpreter
-runPigmentsStoreEffect :: Runtime -> PigmentsStoreEffect a -> IO a
-runPigmentsStoreEffect = undefined
+runPigmentsStoreControl :: Runtime -> PigmentsStoreControlL a -> IO a
+runPigmentsStoreControl = undefined
 
 
-interpretPigmentsStoreEffect :: Runtime -> PigmentsStoreEffect a -> IO a
-interpretPigmentsStoreEffect = undefined
+interpretPigmentsStoreControl :: Runtime -> PigmentsStoreControlL a -> IO a
+interpretPigmentsStoreControl = undefined

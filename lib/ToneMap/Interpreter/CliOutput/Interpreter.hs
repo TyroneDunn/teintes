@@ -14,6 +14,11 @@ import ToneMap.Core.App.Domain
   )
 import ToneMap.Core.Output.Domain ( View( CliView ) )
 import ToneMap.Core.Output.Language.Effect
+  ( OutputAssignmentF(..)
+  , OutputAssignmentL
+  , OutputControlF(..)
+  , OutputControlL,
+  )
 import Control.Concurrent.MVar
   ( newEmptyMVar
   , putMVar
@@ -23,14 +28,13 @@ import Control.Concurrent.MVar
   )
 import Control.Monad.Free ( foldFree )
 
-runOutputDefinition :: Runtime -> OutputDefinitionL a -> IO a
-runOutputDefinition runtime script
-  = foldFree (interpretOutputDefinition runtime) script
+runOutputAssignment :: Runtime -> OutputAssignmentL a -> IO a
+runOutputAssignment runtime script = foldFree (interpretOutputAssignment runtime) script
 
-interpretOutputDefinition :: Runtime -> OutputDefinitionF a -> IO a
-interpretOutputDefinition
+interpretOutputAssignment :: Runtime -> OutputAssignmentF a -> IO a
+interpretOutputAssignment
   (Runtime eventChan workerRefs)
-  (DefineOutput handle next) = do
+  (AssignOutput handle next) = do
     eOutputWorker <- newCliOutputWorker handle eventChan
     case eOutputWorker of
       Left err -> do return (next ()) -- TODO - dispatch error event to queue

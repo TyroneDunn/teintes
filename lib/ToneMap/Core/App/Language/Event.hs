@@ -7,6 +7,7 @@ import ToneMap.Core.Colours.Event ( ColoursEvent )
 import ToneMap.Core.Mixtures.Language ( MixturesEvent )
 import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreEventL )
 import ToneMap.Core.Input.Language.Event ( InputEventL )
+import qualified ToneMap.Core.Input.Language.Event as Input
 import Control.Monad.Free ( Free(..) )
 
 data EventF next
@@ -41,5 +42,7 @@ requestRender rd = Free (RequestRender rd Pure)
 terminateAppRequested :: EventL ()
 terminateAppRequested = Free (TerminateAppRequested Pure)
 
-
+keyPressed :: Char -> EventL ()
+keyPressed c = Free (ParseInputEvent (Input.keyPressed c) Pure)
 -- Input Events
+-- keyPresssed

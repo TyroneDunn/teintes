@@ -1,10 +1,9 @@
 {-# LANGUAGE GADTs, GeneralizedNewtypeDeriving #-}
 module ToneMap.Core.App.Language.Effect where
 
-import ToneMap.Core.App.Domain
-  ( Error(..), ID, Result )
-
-import ToneMap.Core.App.Language.Event
+import ToneMap.Core.App.Domain ( Error(..), ID, Result )
+import ToneMap.Core.App.Domain.Render ( RenderRequestData )
+import ToneMap.Core.App.Language.Event ( EventL )
 import ToneMap.Core.Input.Language.Effect
   ( InputAssignmentL, InputControlL )
 import ToneMap.Core.Output.Language.Effect
@@ -12,7 +11,6 @@ import ToneMap.Core.Output.Language.Effect
 import ToneMap.Core.Pigments.Language.Effect
   ( PigmentsStoreControlL(..) )
 import Control.Monad.Free ( Free(..) )
-import ToneMap.Core.App.Domain.Render ( RenderRequestData )
 
 data EffectF next
   = DispatchEvent (EventL ()) (() -> next)

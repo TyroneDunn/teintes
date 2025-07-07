@@ -3,13 +3,10 @@ module ToneMap.Core.App.Language.Effect.Scripts where
 -- TODO - Move App.Domain.Redner to Domain module interface
 import ToneMap.Core.App.Domain ( Error(..), ID, Result )
 import ToneMap.Core.App.Domain.Render
-import ToneMap.Core.App.Language.Effect
-  ( EffectF (..), EffectL (..) )
+import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL (..) )
 import ToneMap.Core.App.Language.Event ( EventL )
-
 import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment )
-import ToneMap.Core.Pigments.Language.Effect
-  ( PigmentsStoreControlL(..) )
+import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreControlL(..) )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
 import Control.Monad.Free ( Free(..) )
 
@@ -26,10 +23,8 @@ invalidInput msg = throwError (InvalidInput msg)
 render :: RenderRequestData -> EffectL ()
 render rd = EffectL (Free (Render rd Pure))
 
-{-
 renderPigment :: Pigment -> EffectL ()
 renderPigment p = EffectL (Free (Render (RenderPigment p) Pure))
--}
 
 renderPigments :: PigmentsMap -> EffectL ()
 renderPigments ps = EffectL (Free (Render (RenderPigments ps) Pure))
@@ -78,14 +73,3 @@ loadPutPigments = do
   case eps of
     Left  err -> throwError err
     Right ps  -> render (RenderPigments ps)
-
-
--- unhandledEvent :: Event -> Effect
--- unhandledEvent = AEf . UnhandledEvent
-
--- loadPigments :: Effect
--- loadPigments = PEf LoadPigments
-
--- loadPigment :: ID -> Effect
--- loadPigment = PEf . LoadPigment
--- ...

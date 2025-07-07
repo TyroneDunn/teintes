@@ -4,11 +4,10 @@ module ToneMap.Core.App.Language.Effect where
 import ToneMap.Core.App.Domain.Render
 import ToneMap.Core.App.Domain
   ( Error(..), ID, Result )
+
 import ToneMap.Core.App.Language.Event
 import ToneMap.Core.Pigments.Domain
   ( PigmentsMap , Pigment )
-
--- import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreControlL )
 import ToneMap.Core.Pigments.Language.Effect
   ( PigmentsStoreEffect(..) )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
@@ -23,7 +22,7 @@ data EffectF next
   | Render RenderRequestData (() -> next)
   | TerminateApp (() -> next)
   | forall a. EvalPigmentsStoreEffect (PigmentsStoreEffect a) (a -> next)
-  | forall a. EvalInputDefinition (InputDefinitionL a) (a -> next)
+  | forall a. EvalInputAssignment (InputAssignmentL a) (a -> next)
   | forall a. EvalInputControl (InputControlL a) (a -> next)
   | forall a. EvalOutputDefinition (OutputDefinitionL a) (a -> next)
   | forall a. EvalOutputControl (OutputControlL a) (a -> next)
@@ -33,10 +32,10 @@ instance Functor EffectF where
   fmap g (Render s next) = Render s (g . next)
   fmap g (TerminateApp next) = TerminateApp (g . next)
   fmap g (EvalPigmentsStoreEffect script next) = EvalPigmentsStoreEffect script (g . next)
-  fmap g (EvalInputDefinition script next)  = EvalInputDefinition script (g . next)
-  fmap g (EvalInputControl script next)     = EvalInputControl script (g . next)
+  fmap g (EvalInputAssignment script next) = EvalInputAssignment script (g . next)
+  fmap g (EvalInputControl script next) = EvalInputControl script (g . next)
   fmap g (EvalOutputDefinition script next) = EvalOutputDefinition script (g . next)
-  fmap g (EvalOutputControl script next)    = EvalOutputControl script (g . next)
+  fmap g (EvalOutputControl script next) = EvalOutputControl script (g . next)
   
 newtype EffectL a = EffectL (Free EffectF a)
   deriving (Functor, Applicative, Monad)

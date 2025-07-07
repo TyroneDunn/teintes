@@ -5,10 +5,13 @@ import ToneMap.Core.App.Domain ( Error(..), ID, Result )
 import ToneMap.Core.App.Domain.Render
 import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL (..) )
 import ToneMap.Core.App.Language.Event ( EventL )
+import ToneMap.Core.Output.Language.Effect
+  ( OutputAssignmentF(..), OutputAssignmentL(..) )
 import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment )
 import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreControlL(..) )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
 import Control.Monad.Free ( Free(..) )
+
 
 -- App Effects
 dispatchEvent :: EventL () -> EffectL ()
@@ -45,6 +48,9 @@ unhandledEvent = throwError UnhandledEvent
 
 
 -- Output Effects
+evalOutputAssignment :: OutputAssignmentL a -> EffectL a
+evalOutputAssignment script
+  = EffectL (Free (EvalOutputAssignment script Pure))
 -- ...
 
 

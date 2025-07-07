@@ -22,10 +22,10 @@ parse model effects (Pure _)
 parse model effects (Free (ErrorOccurred err next))
   = parse model (effects >> throwError err) (next ())
 
-parse model effects (Free (RequestRender rd next))
+parse model effects (Free (RenderRequest rd next))
   = parse model (effects >> render rd) (next ())
 
-parse model effects (Free (TerminateAppRequested next))
+parse model effects (Free (TerminateAppRequest next))
   = parse model (effects >> terminateApp) (next ())
 
 parse model effects (Free (ParseInputEvent script next))

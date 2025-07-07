@@ -2,14 +2,13 @@
 module ToneMap.Interpreter.Control
   ( Interpreter
   , startInterpreter
-  , interpret
+  , runInterpret
   , stopInterpreter
   ) where
 
 import ToneMap.Interpreter.Runtime
-import ToneMap.Interpreter.Interpreter
+import qualified ToneMap.Interpreter.Interpreter as I ( interpret )
 import ToneMap.Core.App.Language.Effect
-import ToneMap.Core.App.Language.Event
 import Control.Concurrent
   ( ThreadId
   , forkIO
@@ -41,7 +40,7 @@ interpreterWorker runtime requestVar = do
   mRequest <- tryTakeMVar requestVar
   case mRequest of
     Just (Interpret script (InterpretResult resultVar)) -> do
-      res <- interpretScript runtime script
+      res <- I.interpret runtime script
       putMVar resultVar res
       threadDelay throttle
       interpreterWorker runtime requestVar
@@ -49,8 +48,8 @@ interpreterWorker runtime requestVar = do
       threadDelay throttle
       interpreterWorker runtime requestVar
 
-interpret :: Interpreter -> EffectL a -> IO a
-interpret (Interpreter _ requestVar) script = do
+runInterpret :: Interpreter -> EffectL a -> IO a
+runInterpret (Interpreter _ requestVar) script = do
   resultVar <- newEmptyMVar
   let interpretResult = InterpretResult resultVar
   putMVar requestVar (Interpret script interpretResult)

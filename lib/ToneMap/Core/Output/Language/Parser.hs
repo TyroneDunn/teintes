@@ -7,6 +7,6 @@ import ToneMap.Core.Output.Language.Event
   ( OutputDeclarationL, OutputDeclarationF(..) )
 import Control.Monad.Free ( Free (..) )
 
-parseOutputDeclaration :: Model -> EffectL () -> OutputDeclarationL () -> (Model, EffectL ())
+parseOutputDeclaration :: Model -> EffectL a -> OutputDeclarationL () -> (Model, EffectL ())
 parseOutputDeclaration model effects (Free (DeclareOutput handle _))
   = (model, effects >> assignOutput handle)

@@ -5,15 +5,15 @@ import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
   ( loadPutPigment, loadPutPigments )
 import ToneMap.Core.Pigments.Language.Event
-  ( PigmentsStoreEventL(..), PigmentsStoreEventF(..) )
+  ( PigmentsStoreApiL, PigmentsStoreApiF(..) )
 import Control.Monad.Free ( Free(..) )
 
-parse :: Model -> EffectL () -> PigmentsStoreEventL () -> (Model, EffectL ())
-parse model effects (Free (LoadPigmentRequest pid _))
+parsePigmentsStoreApi :: Model -> EffectL a -> PigmentsStoreApiL () -> (Model, EffectL ())
+parsePigmentsStoreApi model effects (Free (LoadPigmentRequest pid _))
   = let (model', effects') = parseLoadPigmentRequest model pid
     in  (model', effects >> effects')
  
-parse model effects (Free (LoadPigmentsRequest _))
+parsePigmentsStoreApi model effects (Free (LoadPigmentsRequest _))
   = let (model', effects') = parseLoadPigmentsRequest model
     in  (model', effects >> effects')
 

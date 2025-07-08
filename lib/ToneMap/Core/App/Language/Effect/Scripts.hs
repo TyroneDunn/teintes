@@ -24,8 +24,8 @@ import System.IO ( Handle )
 dispatchEvent :: EventL () -> EffectL ()
 dispatchEvent event = EffectL (Free (DispatchEvent event Pure))
 
-doNothing :: EffectL ()
-doNothing = EffectL (Free (DoNothing Pure))
+empty :: EffectL ()
+empty = EffectL (Free (Empty Pure))
 
 invalidInput :: String -> EffectL ()
 invalidInput msg = throwError (InvalidInput msg)

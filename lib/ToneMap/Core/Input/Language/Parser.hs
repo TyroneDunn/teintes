@@ -15,17 +15,17 @@ import ToneMap.Core.Input.Language.Event
   )
 import Control.Monad.Free ( Free(..) )
 
-parseInputDeclaration :: Model -> EffectL () -> InputDeclarationL () -> (Model, EffectL ())
+parseInputDeclaration :: Model -> EffectL a -> InputDeclarationL () -> (Model, EffectL ())
 parseInputDeclaration model effects (Free (DeclareInput handle _))
   = (model, effects >> assignInput handle)
 
-parseInputApi :: Model -> EffectL () -> InputApiL () -> (Model, EffectL ())
+parseInputApi :: Model -> EffectL a -> InputApiL () -> (Model, EffectL ())
 parseInputApi = undefined
 
 {- TODO
 HandLe all key pressed events.
 -}
-parseInputEvent :: Model -> EffectL () -> InputEventL () -> (Model, EffectL ())
+parseInputEvent :: Model -> EffectL a -> InputEventL () -> (Model, EffectL ())
 parseInputEvent model effects (Free (KeyPressed c _))
   | c `elem` "qQ" = (model, effects >> dispatchEvent terminateAppRequest)
   | otherwise     = (model, effects >> unhandledEvent)

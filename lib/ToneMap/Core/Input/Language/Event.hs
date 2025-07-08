@@ -11,6 +11,7 @@ instance Functor InputDeclarationF where
 
 type InputDeclarationL = Free InputDeclarationF
 
+input :: Handle -> InputDeclarationL ()
 input handle = Free (DeclareInput handle Pure)
 
 

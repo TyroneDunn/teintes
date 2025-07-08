@@ -6,10 +6,18 @@ import Control.Monad.Free ( foldFree )
 interpret :: EffectL a -> IO a
 interpret (EffectL script)
  = foldFree interpretAppF script  -- BUG - foldFree scipt interpretation fails in linker stage
--- = putStrLn ("[DEBUG] - Effect ")
-
 
 interpretAppF :: EffectF a -> IO a
+
+interpretAppF
+  (DispatchEvent ev next) = do
+  putStrLn "[DEBUG] - Effect - Dispatch Event"
+  pure (next ())
+
+interpretAppF
+  (Empty next) = do
+  putStrLn "[DEBUG] - Effect - Empty"
+  pure (next ())
 
 interpretAppF
   (ThrowError err next) = do
@@ -21,11 +29,20 @@ interpretAppF
     putStrLn ("[DEBUG] - Effect - Render")
     pure (next ())
 
-{-
+interpretAppF
+  (TerminateApp next) = do
+  putStrLn "[DEBUG] - Effect - Terminate App"
+  pure (next ())
+
+interpretAppF
+  (Empty next) = do
+  putStrLn "[DEBUG] - Effect - Empty"
+  pure (next ())
+
 interpretAppF
   (EvalInputAssignment effect next) = do
 --    result <- runInputAssignment runtime effect
-    putStrLn ("[DEBUG] - Effect - Eval Input Assignment - ")
+    putStrLn ("[DEBUG] - Effect - Eval Input Assignment")
     pure (next undefined)
 
 interpretAppF
@@ -45,12 +62,9 @@ interpretAppF
 --    result <- runOutputControl runtime effect
     putStrLn ("[DEBUG] - Effect - Eval Output Control")
     pure (next undefined)
-    
+
 interpretAppF
   (EvalPigmentsStoreControl effect next) = do
 --    result <- runPigmentsStoreControl runtime effecta
     putStrLn ("[DEBUG] - Effect - Eval Pigments Store Control")
     pure (next undefined)
--}
-
--- ...

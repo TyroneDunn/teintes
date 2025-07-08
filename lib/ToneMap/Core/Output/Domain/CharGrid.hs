@@ -3,7 +3,7 @@ module ToneMap.Core.Output.Domain.CharGrid
   , empty
   , diff
   , addPosition
-  , rowSize
+  , getRowSize
   , PositionMap
   , charGridToPositionMap
   , indexedCharToPositionedChar
@@ -42,7 +42,7 @@ diff old new =  zipWithNullDefault (concat old) (concat new)
              |> appendIndex
              |> filterDifferingChars
              |> discardOldChar
-             |> addPosition (rowSize new) 
+             |> addPosition (getRowSize new) 
 
 appendIndex :: [a] -> [(Int, a)]
 appendIndex = zip [0..]
@@ -60,15 +60,15 @@ indexedCharToPositionedChar :: Int -> (Int,Char) -> (Pos,Char)
 indexedCharToPositionedChar rowSize (idx,c) =
   ((mod idx rowSize, quot idx rowSize), c)
 
-rowSize :: CharGrid -> Int
-rowSize charGrid = length (charGrid !! 0)
+getRowSize :: CharGrid -> Int
+getRowSize charGrid = length (charGrid !! 0)
 
 
 charGridToPositionMap :: CharGrid -> PositionMap
 charGridToPositionMap charGrid =
      concat charGrid
   |> appendIndex
-  |> addPosition (rowSize charGrid)
+  |> addPosition (getRowSize charGrid)
 
 
 zipWithDefault :: a -> [a] -> [b] -> [(a, b)]

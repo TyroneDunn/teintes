@@ -1,7 +1,7 @@
 {-# LANGUAGE GADTs, GeneralizedNewtypeDeriving #-}
 module ToneMap.Core.App.Language.Effect where
 
-import ToneMap.Core.App.Domain ( Error(..), ID, Result )
+import ToneMap.Core.App.Domain ( Error(..) )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData )
 import ToneMap.Core.App.Language.Event ( EventL )
 import ToneMap.Core.Input.Language.Effect
@@ -9,12 +9,12 @@ import ToneMap.Core.Input.Language.Effect
 import ToneMap.Core.Output.Language.Effect
   ( OutputAssignmentL, OutputControlL )
 import ToneMap.Core.Pigments.Language.Effect
-  ( PigmentsStoreControlL(..) )
+  ( PigmentsStoreControlL )
 import Control.Monad.Free ( Free(..) )
 
 data EffectF next
   = DispatchEvent (EventL ()) (() -> next)
-  | DoNothing (() -> next)
+  | Empty (() -> next)
   | ThrowError Error (() -> next)
   | Render RenderRequestData (() -> next)
   | TerminateApp (() -> next)
@@ -27,7 +27,7 @@ data EffectF next
 
 instance Functor EffectF where
   fmap g (DispatchEvent e next) = DispatchEvent e (g . next)
-  fmap g (DoNothing next) = DoNothing (g . next)
+  fmap g (Empty next) = Empty (g . next)
   fmap g (ThrowError e next) = ThrowError e (g . next)
   fmap g (Render s next) = Render s (g . next)
   fmap g (TerminateApp next) = TerminateApp (g . next)

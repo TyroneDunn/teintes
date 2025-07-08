@@ -5,8 +5,8 @@ import Test.Hspec
 import Test.QuickCheck
 
 import ToneMap.Core.App.Domain ( Error )
-import ToneMap.Interpreter.EventChan
-import ToneMap.Interpreter.CliOutput.Worker
+import ToneMap.Cli.EventChan
+import ToneMap.Cli.CliOutput.Worker
 import Control.Concurrent.MVar
 import Control.Concurrent.Chan
 import System.IO ( stdout )

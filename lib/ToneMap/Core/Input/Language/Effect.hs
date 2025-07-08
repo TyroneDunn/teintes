@@ -10,7 +10,7 @@ data InputAssignmentF next
 instance Functor InputAssignmentF where
   fmap g (AssignInput hdl next) = AssignInput hdl (g . next)
 
-type InputAssignmentL a = Free InputAssignmentF a
+type InputAssignmentL = Free InputAssignmentF
 
 assignInput :: Handle -> InputAssignmentL ()
 assignInput hdl = Free (AssignInput hdl Pure)

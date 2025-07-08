@@ -6,7 +6,7 @@ import ToneMap.Core.App.Domain.Render
 import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL (..) )
 import ToneMap.Core.App.Language.Event ( EventL )
 
-import ToneMap.Core.Input.Language.Effect ( InputAssignmentL )
+import ToneMap.Core.Input.Language.Effect ( InputAssignmentL, InputControlL )
 import qualified ToneMap.Core.Input.Language.Effect as Input
 
 import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
@@ -58,6 +58,15 @@ evalInputAssignment script
 assignInput :: Handle -> EffectL ()
 assignInput handle = evalInputAssignment (Input.assignInput handle)
 
+evalInputControl :: InputControlL a -> EffectL a
+evalInputControl script
+  = EffectL (Free (EvalInputControl script Pure))
+
+startListening :: EffectL (Result ())
+startListening = evalInputControl Input.startListening
+
+stopListening :: EffectL (Result ())
+stopListening = evalInputControl Input.stopListening
 
 -- Output Effects
 evalOutputAssignment :: OutputAssignmentL a -> EffectL a

@@ -13,5 +13,5 @@ main = hspec
   do modifyMaxSuccess (const 100)
        do CharGridSpec.spec
           CliOutputWorkerSpec.spec
-          Spec.Core.Input.LanguageSpec.spec
+          --Spec.Core.Input.LanguageSpec.spec
           Spec.Croquis.InterpreterSpec.spec

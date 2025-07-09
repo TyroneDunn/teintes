@@ -1,5 +1,5 @@
 module ToneMap.Croquis.Input.Interpreter
-  ( interpretInputAssignmentL, runInputControl ) where
+  ( interpretInputAssignmentL, interpretInputControlL ) where
 
 import ToneMap.Core.App.Domain ( success )
 import ToneMap.Core.Input.Language
@@ -18,8 +18,8 @@ interpretInputAssignmentF (AssignInput _ next) = do
   pure (next ())
 
 
-runInputControl :: InputControlL a -> IO a
-runInputControl script = foldFree interpretInputControlF script
+interpretInputControlL :: InputControlL a -> IO a
+interpretInputControlL script = foldFree interpretInputControlF script
 
 interpretInputControlF :: InputControlF a -> IO a
 interpretInputControlF (StartListening next) = do

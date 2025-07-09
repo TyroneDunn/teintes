@@ -1,16 +1,27 @@
 {-# LANGUAGE BlockArguments #-}
 module Spec.Croquis.Input.InterpreterSpec where
 
-import ToneMap.Croquis.Input.Interpreter ( interpretInputAssignmentL )
-import ToneMap.Core.Input.Language ( assignInput )
+import ToneMap.Croquis.Input.Interpreter
+  ( interpretInputAssignmentL
+  , interpretInputControlL
+  )
+import ToneMap.Core.Input.Language
+  ( assignInput, startListening, stopListening )
 import ToneMap.Core.App.Domain ( Model(..) )
 import Test.Hspec
 import System.IO ( stdin )
 
 spec :: Spec
 spec = do
-  describe "Croquis.Input.Interpreter" do
+  describe "interpretInputAssignmentL" do
     it "should log input assignment interpretation" do
       interpretInputAssignmentL (assignInput stdin)
 
--- TODO - Define input control test
+  describe "interpretInputControlL" do
+    it "should log start listening input control interpretation" do
+      interpretInputControlL startListening
+      return ()
+
+    it "should log stop listening input control interpretation" do
+      interpretInputControlL stopListening
+      return ()

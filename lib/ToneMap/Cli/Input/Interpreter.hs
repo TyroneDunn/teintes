@@ -9,7 +9,6 @@ import ToneMap.Cli.Input.Worker
   , InputWorkerRequest(..)
   , newInputWorker
   )
-import ToneMap.Core.App.Domain ( Error(..), failure )
 import qualified ToneMap.Core.Input.Language.Effect as L
 import Control.Concurrent.MVar
   ( newEmptyMVar
@@ -32,7 +31,7 @@ interpretInputAssignment
     case eInputWorker of
       Right iw -> do putInputWorker workerRefs iw
                      return (next ())
-      Left err -> do -- TODO - dispatch init iw failure error event to queue
+      Left _err -> do -- TODO - dispatch init iw failure error event to queue
                      return (next ())
 
 putInputWorker :: WorkerRefs -> InputWorker -> IO ()
@@ -51,7 +50,7 @@ runInputControl runtime script
 
 interpretInputControl :: Runtime -> L.InputControlF a -> IO a
 interpretInputControl
-  (Runtime eventChan (WorkerRefs inputWorkerRef _))
+  (Runtime _eventChan (WorkerRefs inputWorkerRef _))
   (L.StartListening next) = do
     mInputWorker <- tryReadMVar inputWorkerRef
     case mInputWorker of
@@ -60,11 +59,12 @@ interpretInputControl
         putMVar requestVar (StartListening responseVar)
         result <- takeMVar responseVar
      -- TODO - put result in event queue
-        pure (next (Right result))
-      Nothing -> pure (next (failure (ResourceNotFound "Input worker not defined.")))
+        pure (next result)
+      Nothing -> pure (next ())
+              -- pure (next (failure (ResourceNotFound "Input worker not defined.")))
 
 interpretInputControl
-  (Runtime eventChan (WorkerRefs inputWorkerRef _))
+  (Runtime _eventChan (WorkerRefs inputWorkerRef _))
   (L.StopListening next) = do
     mInputWorker <- tryReadMVar inputWorkerRef
     case mInputWorker of
@@ -73,5 +73,6 @@ interpretInputControl
         putMVar requestVar (StopListening responseVar)
         result <- takeMVar responseVar
      -- TODO - put result in event queue
-        pure (next (Right result))
-      Nothing -> pure (next (failure (ResourceNotFound "Input worker not defined.")))
+        pure (next result)
+      Nothing -> pure (next ())
+              -- pure (next (failure (ResourceNotFound "Input worker not defined."))) -- replace with event error handling

@@ -1,14 +1,12 @@
 module ToneMap.Cli.Input.Worker
-  ( InputWorker(..), InputWorkerRequest(..), newInputWorker ) where
+  ( InputWorker(..)
+  , InputWorkerRequest(..)
+  , newInputWorker ) where
 
 import ToneMap.Cli.EventChan ( EventChan )
 import ToneMap.Core.App.Domain ( Error(..) )
--- import ToneMap.Core.App.Language.Event ( keyPressed, putError )
-import ToneMap.Core.App.Language.Event ( errorOccurred )
 import Control.Concurrent ( ThreadId, forkIO, killThread, threadDelay )
-import Control.Concurrent.Chan ( writeChan )
 import Control.Concurrent.MVar ( MVar, newEmptyMVar, putMVar, tryReadMVar, tryTakeMVar )
-import Control.Monad.Free ( foldFree )
 import System.IO ( Handle, hGetChar )
 
 data InputWorker = InputWorker
@@ -53,8 +51,9 @@ runInputWorker hdl requestVar eventChan kpehVar = do
       case mEh of
         Nothing -> do keyPressEventHandler <- newKeyPressEventHandler hdl eventChan
                       putMVar kpehVar keyPressEventHandler
+                      putMVar responseVar ()
         Just _  -> -- writeChan eventChan (errorOccurred (InvalidInput "Input worker already listening"))
-                   return ()
+                      putMVar responseVar ()
       threadDelay throttle
       cont
     Just (StopListening responseVar) -> do

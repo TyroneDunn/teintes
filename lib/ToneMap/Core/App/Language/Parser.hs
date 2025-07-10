@@ -4,15 +4,14 @@ import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Event ( EventF(..), EventL )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
-  ( empty, render, terminateApp, throwError )
-import ToneMap.Core.Input.Language (  )
+  ( render, terminateApp, throwError )
 import qualified ToneMap.Core.Input.Language as Input
 -- import qualified ToneMap.Core.Output.Language as Output
--- import qualified ToneMap.Core.Colours.Parser as CI
+-- import qualified ToneMap.Core.Colours.Parser as Colours
 -- import qualified ToneMap.Core.Mixtures.Language as Mixtures
 -- import qualified ToneMap.Core.Pigments.Language as Pigments
 import Control.Monad.Free ( foldFree )
-import Control.Monad.State
+import Control.Monad.State ( State, get, put )
 
 {- Note
 I feel I should be using the next function in order to return a Free type
@@ -47,7 +46,6 @@ parseEventF (ParseInputDeclaration inputDeclL next) = do
   return (next result)
 
 {-
-  | forall a. ParseInputDeclaration  (InputDeclarationL a) (a -> next)
   | forall a. ParseInputApiEvent     (InputApiL a) (a -> next)
   | forall a. ParseInputEvent        (InputEventL a) (a -> next)
   | forall a. ParseOutputDeclaration (OutputDeclarationL a) (a -> next)

@@ -24,8 +24,10 @@ data EventF next
   | forall a. ParseInputApiEvent     (InputApiL a) (a -> next)
   | forall a. ParseInputEvent        (InputEventL a) (a -> next)
   | forall a. ParseOutputDeclaration (OutputDeclarationL a) (a -> next)
---  | forall a. ParseColoursEvent  (ColourEvent   a) (a -> next)
---  | forall a. ParseMixturesEvent (MixturesEvent a) (a -> next)
+--  | forall a. ParseColoursStoreDeclaration  (ColoursStoreDeclaration a) (a -> next)
+--  | forall a. ParseColoursStoreApiEvent  (ColoursStoreApiEvent a) (a -> next)
+--  | forall a. ParseMixturesStoreDeclaration (MixturesStoreDeclaration a) (a -> next)
+--  | forall a. ParseMixturesStoreEvent (MixturesStoreApiEvent a) (a -> next)
   | forall a. ParsePigmentsStoreDeclaration (PigmentsStoreDeclarationL a) (a -> next)
   | forall a. ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
 

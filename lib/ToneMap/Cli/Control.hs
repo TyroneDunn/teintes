@@ -59,7 +59,7 @@ runInterpret (Interpreter _ requestVar) script = do
 stopInterpreter :: Interpreter -> Runtime -> IO ()
 stopInterpreter
   (Interpreter interpreterThreadId _)
-  runtime
+  _runtime
   = do
       killThread interpreterThreadId
       -- TODO - Stop all runtime worker threads

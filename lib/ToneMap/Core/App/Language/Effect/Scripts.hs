@@ -62,10 +62,10 @@ evalInputControl :: InputControlL a -> EffectL a
 evalInputControl script
   = EffectL (Free (EvalInputControl script Pure))
 
-startListening :: EffectL (Result ())
+startListening :: EffectL ()
 startListening = evalInputControl Input.startListening
 
-stopListening :: EffectL (Result ())
+stopListening :: EffectL ()
 stopListening = evalInputControl Input.stopListening
 
 -- Output Effects

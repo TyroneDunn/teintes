@@ -9,7 +9,7 @@ import qualified ToneMap.Core.Input.Language as Input
 import qualified ToneMap.Core.Output.Language as Output
 -- import qualified ToneMap.Core.Colours.Parser as Colours
 -- import qualified ToneMap.Core.Mixtures.Language as Mixtures
--- import qualified ToneMap.Core.Pigments.Language as Pigments
+import qualified ToneMap.Core.Pigments.Language as Pigments
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
@@ -48,14 +48,15 @@ parseEventF (ParseOutputDeclaration outputDeclL next) = do
   result <- Output.parseOutputDeclarationL outputDeclL
   return (next result)
 
+parseEventF (ParsePigmentsStoreDeclaration script next) = do
+  result <- Pigments.parsePigmentsStoreDeclarationL script
+  return (next result)  
+
+parseEventF (ParsePigmentsStoreApiEvent script next) = do
+  result <- Pigments.parsePigmentsStoreApiL script
+  return (next result)  
+
 {- ParseColoursEvent  (ColourEvent   a) (a -> next)
    ParseMixturesEvent (MixturesEvent a) (a -> next)
    ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
--}
-
-{-
-
-parse model effects (Free (ParsePigmentsStoreApiEvent script next))
-  = let (model', effects') = Pigments.parsePigmentsStoreApi model effects script
-    in  parse model' effects' (next ()) 
 -}

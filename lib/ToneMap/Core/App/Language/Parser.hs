@@ -54,9 +54,6 @@ parseEventF (ParseOutputDeclaration outputDeclL next) = do
 -}
 
 {-
-parse model effects (Free (ParseOutputDeclaration script next))
-  = let (model', effects') = Output.parseOutputDeclaration model effects script
-    in  parse model' effects' (next ()) 
 
 parse model effects (Free (ParsePigmentsStoreApiEvent script next))
   = let (model', effects') = Pigments.parsePigmentsStoreApi model effects script

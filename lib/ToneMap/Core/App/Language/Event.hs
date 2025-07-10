@@ -10,6 +10,9 @@ import ToneMap.Core.Input.Language.Event ( InputDeclarationL, InputApiL, InputEv
 import qualified ToneMap.Core.Input.Language.Event as Input
 import ToneMap.Core.Output.Language.Event ( OutputDeclarationL )
 import qualified ToneMap.Core.Output.Language.Event as Output
+import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreDeclarationL, PigmentsStoreApiL )
+import qualified ToneMap.Core.Pigments.Language.Event as Pigments
+
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
@@ -23,6 +26,7 @@ data EventF next
   | forall a. ParseOutputDeclaration (OutputDeclarationL a) (a -> next)
 --  | forall a. ParseColoursEvent  (ColourEvent   a) (a -> next)
 --  | forall a. ParseMixturesEvent (MixturesEvent a) (a -> next)
+  | forall a. ParsePigmentsStoreDeclaration (PigmentsStoreDeclarationL a) (a -> next)
   | forall a. ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
 
 instance Functor EventF where
@@ -35,6 +39,7 @@ instance Functor EventF where
   fmap g (ParseOutputDeclaration script next) = ParseOutputDeclaration script (g . next)
 --  fmap g (ParseColoursEvent  script next) = ParseColoursEvent  script (g . next)
 --  fmap g (ParseMixturesEvent script next) = ParseMixturesEvent script (g . next)
+  fmap g (ParsePigmentsStoreDeclaration script next) = ParsePigmentsStoreDeclaration script (g . next)
   fmap g (ParsePigmentsStoreApiEvent script next) = ParsePigmentsStoreApiEvent script (g . next)
   
 type EventL = Free EventF
@@ -50,6 +55,9 @@ parseInputEvent script = Free (ParseInputEvent script Pure)
 
 parseOutputDecl :: OutputDeclarationL () -> EventL ()
 parseOutputDecl script = Free (ParseOutputDeclaration script Pure)
+
+parsePigmentsStoreApiEvent :: PigmentsStoreApiL () -> EventL ()
+parsePigmentsStoreApiEvent script = Free (ParsePigmentsStoreApiEvent script Pure)
 
 
 

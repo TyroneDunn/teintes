@@ -5,9 +5,15 @@ import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts ( assignOutput )
 import ToneMap.Core.Output.Language.Event
   ( OutputDeclarationF(..)
-  , OutputDeclarationL     )
-import Control.Monad.Free ( Free (..) )
+  , OutputDeclarationL )
+import Control.Monad.Free ( foldFree )
+import Control.Monad.State ( State, get, put )
 
-parseOutputDeclaration :: Model -> EffectL a -> OutputDeclarationL () -> (Model, EffectL ())
-parseOutputDeclaration model effects (Free (DeclareOutput handle _))
-  = (model, effects >> assignOutput handle)
+parseOutputDeclarationL :: OutputDeclarationL a -> State (Model, EffectL ()) a
+parseOutputDeclarationL script = foldFree parseOutputDeclarationF script
+
+parseOutputDeclarationF :: OutputDeclarationF a -> State (Model, EffectL ()) a
+parseOutputDeclarationF (DeclareOutput handle next) = do
+  (model, effects) <- get
+  put (model, effects >> assignOutput handle)
+  return (next ())

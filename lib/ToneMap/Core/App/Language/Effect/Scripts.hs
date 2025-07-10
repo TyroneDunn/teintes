@@ -1,7 +1,7 @@
 module ToneMap.Core.App.Language.Effect.Scripts where
 
 -- TODO - Move App.Domain.Redner to Domain module interface
-import ToneMap.Core.App.Domain ( Error(..), ID, Result )
+import ToneMap.Core.App.Domain ( Error(..), ID, Result, StoreSchema )
 import ToneMap.Core.App.Domain.Render
 import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL(..) )
 import ToneMap.Core.App.Language.Event ( EventL )
@@ -13,14 +13,14 @@ import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
 import qualified ToneMap.Core.Output.Language.Effect as Output
 
 import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment )
-import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreControlL )
+import ToneMap.Core.Pigments.Language.Effect
+  ( PigmentsStoreInitialisationL, PigmentsStoreControlL )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
 
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
-
--- App Effects
+-- App
 dispatchEvent :: EventL () -> EffectL ()
 dispatchEvent event = EffectL (Free (DispatchEvent event Pure))
 
@@ -50,7 +50,7 @@ unhandledEvent :: EffectL ()
 unhandledEvent = throwError UnhandledEvent
 
 
--- Input Effects
+-- Input
 evalInputAssignment :: InputAssignmentL a -> EffectL a
 evalInputAssignment script
   = EffectL (Free (EvalInputAssignment script Pure))
@@ -68,7 +68,8 @@ startListening = evalInputControl Input.startListening
 stopListening :: EffectL ()
 stopListening = evalInputControl Input.stopListening
 
--- Output Effects
+
+-- Output
 evalOutputAssignment :: OutputAssignmentL a -> EffectL a
 evalOutputAssignment script
   = EffectL (Free (EvalOutputAssignment script Pure))
@@ -78,6 +79,13 @@ assignOutput handle = evalOutputAssignment (Output.assignOutput handle)
 
 
 -- Pigments Store
+evalPigmentsStoreInitialisation :: PigmentsStoreInitialisationL a -> EffectL a
+evalPigmentsStoreInitialisation script
+  = EffectL (Free (EvalPigmentsStoreInitialisation script Pure))
+
+initPigmentsStore :: StoreSchema -> EffectL ()
+initPigmentsStore schema = evalPigmentsStoreInitialisation (PE.initPigmentsStore schema)
+
 evalPigmentsStoreControl :: PigmentsStoreControlL a -> EffectL a
 evalPigmentsStoreControl script
   = EffectL (Free (EvalPigmentsStoreControl script Pure))
@@ -87,6 +95,11 @@ loadPigments = evalPigmentsStoreControl (PE.loadPigments)
 
 loadPigment :: ID -> EffectL (Result Pigment)
 loadPigment pid = evalPigmentsStoreControl (PE.loadPigment pid)
+
+storePigment :: ID -> Pigment -> EffectL ()
+storePigment pid pigment = do
+  evalPigmentsStoreControl (PE.storePigment pid pigment)
+
 
 loadPutPigment :: ID -> EffectL ()
 loadPutPigment pid = do

@@ -1,6 +1,5 @@
 module ToneMap.Core.Input.Language.Effect where
 
-import ToneMap.Core.App.Domain ( Result )
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
@@ -17,8 +16,8 @@ assignInput hdl = Free (AssignInput hdl Pure)
 
 
 data InputControlF next
-  = StartListening (Result () -> next)
-  | StopListening  (Result () -> next)
+  = StartListening (() -> next)
+  | StopListening  (() -> next)
 
 instance Functor InputControlF where
   fmap g (StartListening next) = StartListening (g . next)
@@ -26,8 +25,8 @@ instance Functor InputControlF where
 
 type InputControlL a = Free InputControlF a
 
-startListening :: InputControlL (Result ())
+startListening :: InputControlL ()
 startListening = Free (StartListening Pure)
 
-stopListening :: InputControlL (Result ())
+stopListening :: InputControlL ()
 stopListening = Free (StopListening Pure)

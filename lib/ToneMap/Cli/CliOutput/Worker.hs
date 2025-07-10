@@ -2,11 +2,9 @@ module ToneMap.Cli.CliOutput.Worker where
 
 import ToneMap.Cli.EventChan ( EventChan )
 import ToneMap.Core.App.Domain ( Error )
-import Control.Concurrent ( ThreadId, forkIO, killThread, threadDelay )
-import Control.Concurrent.Chan ( writeChan )
+import Control.Concurrent ( ThreadId, forkIO, threadDelay )
 import Control.Concurrent.MVar ( MVar, newEmptyMVar, tryTakeMVar, putMVar )
-import Control.Monad.Free ( foldFree )
-import System.IO ( Handle, hGetChar, hFlush )
+import System.IO ( Handle )
 
 import ToneMap.Core.Output.Domain.Pos ( Pos )
 import ToneMap.Core.Output.Domain.CharGrid ( CharGrid, empty, diff )

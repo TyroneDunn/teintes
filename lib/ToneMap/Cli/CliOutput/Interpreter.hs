@@ -9,7 +9,6 @@ import ToneMap.Cli.CliOutput.Worker
   )
 import ToneMap.Core.App.Domain
   ( Error(..)
-  , success
   , failure
   )
 import ToneMap.Core.Output.Domain ( View( CliView ) )
@@ -37,7 +36,7 @@ interpretOutputAssignment
   (AssignOutput handle next) = do
     eOutputWorker <- newCliOutputWorker handle eventChan
     case eOutputWorker of
-      Left err -> do return (next ()) -- TODO - dispatch error event to queue
+      Left _err -> do return (next ()) -- TODO - dispatch error event to queue
       Right iw -> do putOutputWorker workerRefs iw
                      return (next ())
 
@@ -58,7 +57,7 @@ runOutputControl runtime script
 
 interpretOutputControl :: Runtime -> OutputControlF a -> IO a
 interpretOutputControl
-  (Runtime eventChan (WorkerRefs _ outputWorkerRef))
+  (Runtime _eventChan (WorkerRefs _ outputWorkerRef))
   (PutView (CliView charGrid) next) = do
     mOutputWorker <- tryReadMVar outputWorkerRef
     case mOutputWorker of
@@ -68,9 +67,3 @@ interpretOutputControl
         result <- takeMVar responseVar
         pure (next ((Right result)))
       Nothing -> pure (next (failure (ResourceNotFound "Output worker not defined.")))
-
-interpretOutputControl
-  (Runtime eventChan (WorkerRefs _ outputWorkerRef))
-  (PutView _ next)
-    = pure (next (failure (InvalidInput "Output worker can only handle CliViews.")))
-   -- TODO - Supply expected and actual view information

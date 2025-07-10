@@ -48,8 +48,7 @@ parseEventF (ParseOutputDeclaration outputDeclL next) = do
   result <- Output.parseOutputDeclarationL outputDeclL
   return (next result)
 
-{- ParseOutputDeclaration (OutputDeclarationL a) (a -> next)
-   ParseColoursEvent  (ColourEvent   a) (a -> next)
+{- ParseColoursEvent  (ColourEvent   a) (a -> next)
    ParseMixturesEvent (MixturesEvent a) (a -> next)
    ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
 -}

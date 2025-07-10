@@ -6,7 +6,7 @@ import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
   ( render, terminateApp, throwError )
 import qualified ToneMap.Core.Input.Language as Input
--- import qualified ToneMap.Core.Output.Language as Output
+import qualified ToneMap.Core.Output.Language as Output
 -- import qualified ToneMap.Core.Colours.Parser as Colours
 -- import qualified ToneMap.Core.Mixtures.Language as Mixtures
 -- import qualified ToneMap.Core.Pigments.Language as Pigments
@@ -42,6 +42,10 @@ parseEventF (ParseInputApiEvent inputApiL next) = do
 
 parseEventF (ParseInputEvent inputEventL next) = do
   result <- Input.parseInputEventL inputEventL
+  return (next result)
+
+parseEventF (ParseOutputDeclaration outputDeclL next) = do
+  result <- Output.parseOutputDeclarationL outputDeclL
   return (next result)
 
 {- ParseOutputDeclaration (OutputDeclarationL a) (a -> next)

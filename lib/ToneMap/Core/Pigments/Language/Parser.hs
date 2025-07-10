@@ -1,15 +1,15 @@
 module ToneMap.Core.Pigments.Language.Parser where
 
-import ToneMap.Core.App.Domain ( ID, Model )
+import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
-  ( loadPutPigment, loadPutPigments )
+  ( initPigmentsStore, loadPutPigment, loadPutPigments, storePigment )
 import ToneMap.Core.Pigments.Language.Event
   ( PigmentsStoreDeclarationL
   , PigmentsStoreDeclarationF(..)
   , PigmentsStoreApiL
   , PigmentsStoreApiF(..) )
-import Control.Monad.Free ( Free(..), foldFree )
+import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
 parsePigmentsStoreDeclarationL :: PigmentsStoreDeclarationL a -> State (Model, EffectL ()) a
@@ -18,7 +18,7 @@ parsePigmentsStoreDeclarationL = foldFree parsePigmentsStoreDeclarationF
 parsePigmentsStoreDeclarationF :: PigmentsStoreDeclarationF a -> State (Model, EffectL ()) a
 parsePigmentsStoreDeclarationF (DeclareStore schema next) = do
   (model, effects) <- get
-  put (model, effects ) -- TODO - append init pigment store effect
+  put (model, effects >> initPigmentsStore schema)
   return (next ())
 
 
@@ -34,6 +34,11 @@ parsePigmentsStoreApiF (LoadPigmentRequest pid next) = do
 parsePigmentsStoreApiF (LoadPigmentsRequest next) = do
   (model, effects) <- get
   put (model, effects >> loadPutPigments)
+  return (next ())
+ 
+parsePigmentsStoreApiF (StorePigmentRequest pid pigment next) = do
+  (model, effects) <- get
+  put (model, effects >> storePigment pid pigment)
   return (next ())
 
 -- TODO - Define pigments store api event parsers 

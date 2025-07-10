@@ -1,15 +1,20 @@
 module ToneMap.Croquis.Interpreter where
 
-import ToneMap.Core.App.Language.Effect ( EffectL(..), EffectF(..) )
-import ToneMap.Croquis.Input.Interpreter ( interpretInputAssignmentL, runInputControl )
+import ToneMap.Core.App.Language.Effect
+  ( EffectL(..), EffectF(..) )
+import ToneMap.Croquis.Input.Interpreter
+  ( interpretInputAssignmentL, interpretInputControlL )
 import Control.Monad.Free ( foldFree )
 
+{- FIX
+Nested language interpreters cause compilation error. Fails during linker stage.
+-}
 interpret :: EffectL a -> IO a
 interpret (EffectL script)
  = foldFree interpretAppF script
 
 interpretAppF :: EffectF a -> IO a
-interpretAppF (DispatchEvent ev next) = do
+interpretAppF (DispatchEvent _event next) = do
   putStrLn "[DEBUG] - Effect - Dispatch Event"
   pure (next ())
 
@@ -17,16 +22,16 @@ interpretAppF (Empty next) = do
   putStrLn "[DEBUG] - Effect - Empty"
   pure (next ())
 
-interpretAppF (ThrowError err next) = do
-  putStrLn ("[DEBUG] - Effect - Throw Error - " ++ show err)
-  pure (next ())
-
-interpretAppF (Render rd next) = do
+interpretAppF (Render _rdata next) = do
   putStrLn ("[DEBUG] - Effect - Render")
   pure (next ())
 
 interpretAppF (TerminateApp next) = do
   putStrLn "[DEBUG] - Effect - Terminate App"
+  pure (next ())
+
+interpretAppF (ThrowError err next) = do
+  putStrLn ("[DEBUG] - Effect - Throw Error - " ++ show err)
   pure (next ())
 
 interpretAppF (EvalInputAssignment effect next) = do
@@ -35,21 +40,21 @@ interpretAppF (EvalInputAssignment effect next) = do
   pure (next result)
 
 interpretAppF (EvalInputControl effect next) = do
--- result <- runInputControl runtime effect                 --       foldFree interpretation fails at linker stage 
+  result <- interpretInputControlL effect
   putStrLn ("[DEBUG] - Effect - Eval Input Control")
-  pure (next undefined)
+  pure (next result)
 
-interpretAppF (EvalOutputAssignment effect next) = do
--- result <- runOutputAssignment runtime effect             --       foldFree interpretation fails at linker stage 
+interpretAppF (EvalOutputAssignment _effect next) = do
+-- result <- interpretOutputAssignmentL effect
   putStrLn ("[DEBUG] - Effect - Eval Output Assignment")
   pure (next undefined)
 
-interpretAppF (EvalOutputControl effect next) = do
--- result <- runOutputControl runtime effect                --       foldFree interpretation fails at linker stage 
+interpretAppF (EvalOutputControl _effect next) = do
+-- result <- interpretOutputControlL effect
   putStrLn ("[DEBUG] - Effect - Eval Output Control")
   pure (next undefined)
 
-interpretAppF (EvalPigmentsStoreControl effect next) = do
--- result <- runPigmentsStoreControl runtime effect         --       foldFree interpretation fails at linker stage 
+interpretAppF (EvalPigmentsStoreControl _effect next) = do
+-- result <- interpretPigmentsStoreControlL effect
   putStrLn ("[DEBUG] - Effect - Eval Pigments Store Control")
   pure (next undefined)

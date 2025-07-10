@@ -4,13 +4,13 @@ import ToneMap.Core.App.Domain.Model ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL(..) )
 import ToneMap.Core.App.Language.Effect.Scripts
   ( assignInput
-  , empty
   , dispatchEvent
   , startListening
   , stopListening
   , unhandledEvent
   )
-import ToneMap.Core.App.Language.Event ( terminateAppRequest, EventF(..) )
+import ToneMap.Core.App.Language.Event
+  ( requestTerminateApp )
 import ToneMap.Core.Input.Language.Event
   ( InputDeclarationF(..)
   , InputDeclarationL
@@ -19,24 +19,45 @@ import ToneMap.Core.Input.Language.Event
   , InputEventF(..)
   , InputEventL
   )
-import Control.Monad.Free ( Free(..) )
+import Control.Monad.Free ( Free(..), foldFree )
+import Control.Monad.State ( State(..), modify, get, put )
 
-parseInputDeclaration :: Model -> EffectL a -> InputDeclarationL () -> (Model, EffectL ())
-parseInputDeclaration model effects (Free (DeclareInput handle _)) =
-  (model, effects >> assignInput handle)
+parseInputDeclarationL :: InputDeclarationL a -> State (Model, EffectL ()) a
+parseInputDeclarationL = foldFree parseInputDeclarationF
 
-
-parseInputApi :: Model -> EffectL a -> InputApiL () -> (Model, EffectL ())
-parseInputApi model effects (Free (StartListeningRequest _)) =
-  (model, effects >> startListening >> empty)
-
-parseInputApi model effects (Free (StopListeningRequest _)) =
-  (model, effects >> stopListening >> empty)
+parseInputDeclarationF :: InputDeclarationF a -> State (Model, EffectL ()) a
+parseInputDeclarationF (DeclareInput handle next) = do
+  (model, effects) <- get
+  put (model, effects >> assignInput handle)
+  return (next ())
 
 
--- TODO - HandLe all key pressed events
-parseInputEvent :: Model -> EffectL a -> InputEventL () -> (Model, EffectL ())
-parseInputEvent model effects (Free (KeyPressed c _))
-  | c `elem` "qQ" = (model, effects >> dispatchEvent terminateAppRequest)
-  | otherwise     = (model, effects >> unhandledEvent)
---  | c `elem` "dD\BS\DEL" = parse (clearInspector model) (Effect (Pure ())) next
+parseInputApiL :: InputApiL a -> State (Model, EffectL ()) a
+parseInputApiL = foldFree parseInputApiF
+
+parseInputApiF :: InputApiF a -> State (Model, EffectL ()) a
+parseInputApiF (StartListeningRequest next) = do
+  (model, effects) <- get
+  put (model, effects >> startListening)
+  return (next ())
+  
+parseInputApiF (StopListeningRequest next) = do
+  (model, effects) <- get
+  put (model, effects >> stopListening)
+  return (next ())
+
+
+parseInputEventL :: InputEventL a -> State (Model, EffectL ()) a
+parseInputEventL = foldFree parseInputEventF
+
+parseInputEventF :: InputEventF a -> State (Model, EffectL ()) a
+parseInputEventF (KeyPressed c next)
+  | c `elem` "qQ" = do
+      (model, effects) <- get
+      put (model, effects >> dispatchEvent requestTerminateApp)
+      return (next ())
+  | otherwise     = do
+      (model, effects) <- get
+      put (model, effects >> unhandledEvent)
+      return (next ())
+      --  | c `elem` "dD\BS\DEL" = parse (clearInspector model) (Effect (Pure ())) next

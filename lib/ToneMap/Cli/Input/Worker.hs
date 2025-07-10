@@ -59,25 +59,28 @@ runInputWorker hdl requestVar eventChan kpehVar = do
     Just (StopListening responseVar) -> do
       mEh <- tryTakeMVar kpehVar
       case mEh of
-        Just eh -> stopListening eh
-        Nothing -> -- writeChan eventChan (errorOccurred (InvalidInput "Input worker not listening"))
-                      return ()
+        Just eh -> do stopListening eh
+                      putMVar responseVar ()
+        Nothing -> do -- writeChan eventChan (errorOccurred (InvalidInput "Input worker not listening"))
+                      putMVar responseVar ()
       threadDelay throttle
       cont
 
 data KeyPressEventHandler = KeyPressEventHandler
-  { threadId :: ThreadId }
+  { kpehId :: ThreadId }
 
+newKeyPressEventHandler :: Handle -> EventChan -> IO KeyPressEventHandler
 newKeyPressEventHandler hdl eventChan = do
   threadId <- forkIO (listenLoop hdl eventChan)
   return (KeyPressEventHandler threadId)
   where
     listenLoop :: Handle -> EventChan -> IO ()
-    listenLoop hdl eventChan = do
-      c <- hGetChar hdl
+    listenLoop lHdl lEventChan = do
+      c <- hGetChar lHdl
 --      writeChan eventChan (keyPressed c)
       putStrLn $ "[MOCK] - key pressesed: " ++ [c]
-      listenLoop hdl eventChan
+      listenLoop hdl lEventChan
 
+stopListening :: KeyPressEventHandler -> IO ()
 stopListening kpeh = killThread tid
-  where tid = threadId kpeh
+  where tid = kpehId kpeh

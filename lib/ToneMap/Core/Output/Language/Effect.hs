@@ -1,7 +1,7 @@
 module ToneMap.Core.Output.Language.Effect where
 
 import ToneMap.Core.App.Domain ( Result )
-import ToneMap.Core.Output.Domain ( CharGrid, View )
+import ToneMap.Core.Output.Domain ( View )
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 

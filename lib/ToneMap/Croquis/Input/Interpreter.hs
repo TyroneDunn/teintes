@@ -1,7 +1,6 @@
 module ToneMap.Croquis.Input.Interpreter
   ( interpretInputAssignmentL, interpretInputControlL ) where
 
-import ToneMap.Core.App.Domain ( success )
 import ToneMap.Core.Input.Language
   ( InputAssignmentF(..)
   , InputAssignmentL

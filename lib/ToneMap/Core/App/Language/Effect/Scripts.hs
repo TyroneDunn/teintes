@@ -3,7 +3,7 @@ module ToneMap.Core.App.Language.Effect.Scripts where
 -- TODO - Move App.Domain.Redner to Domain module interface
 import ToneMap.Core.App.Domain ( Error(..), ID, Result )
 import ToneMap.Core.App.Domain.Render
-import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL (..) )
+import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL(..) )
 import ToneMap.Core.App.Language.Event ( EventL )
 
 import ToneMap.Core.Input.Language.Effect ( InputAssignmentL, InputControlL )
@@ -13,7 +13,7 @@ import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
 import qualified ToneMap.Core.Output.Language.Effect as Output
 
 import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment )
-import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreControlL(..) )
+import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreControlL )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
 
 import Control.Monad.Free ( Free(..) )

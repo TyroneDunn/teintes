@@ -19,8 +19,8 @@ import ToneMap.Core.Input.Language.Event
   , InputEventF(..)
   , InputEventL
   )
-import Control.Monad.Free ( Free(..), foldFree )
-import Control.Monad.State ( State(..), modify, get, put )
+import Control.Monad.Free ( foldFree )
+import Control.Monad.State ( State, get, put )
 
 parseInputDeclarationL :: InputDeclarationL a -> State (Model, EffectL ()) a
 parseInputDeclarationL = foldFree parseInputDeclarationF

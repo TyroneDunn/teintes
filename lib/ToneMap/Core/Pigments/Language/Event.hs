@@ -36,7 +36,7 @@ data PigmentsStoreEventF next
   
 instance Functor PigmentsStoreEventF where
   fmap g (PigmentLoaded pid p next) = PigmentLoaded pid p (g . next)
-  fmap g (LoadPigmentFailure pid error next) = LoadPigmentFailure pid error (g . next)
+  fmap g (LoadPigmentFailure pid err next) = LoadPigmentFailure pid err (g . next)
   fmap g (PigmentStored pid p next) = PigmentStored pid p (g . next)
   fmap g (StorePigmentFailure pid p err next) = StorePigmentFailure pid p err (g . next)
 

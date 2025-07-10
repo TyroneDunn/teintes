@@ -1,10 +1,20 @@
 module ToneMap.Core.Pigments.Language.Event where
 
-import ToneMap.Core.App.Domain ( Error, ID )
+import ToneMap.Core.App.Domain ( Error, ID, StoreSchema(..) )
 import ToneMap.Core.Pigments.Domain ( Pigment )
 import Control.Monad.Free ( Free(..) )
 
--- TODO - Define PigmentsStoreDeclarationF
+data PigmentsStoreDeclarationF next
+  = DeclareStore StoreSchema (() -> next)
+
+instance Functor PigmentsStoreDeclarationF where
+  fmap g (DeclareStore schema next) = DeclareStore schema (g . next)
+
+type PigmentsStoreDeclarationL = Free PigmentsStoreDeclarationF
+
+declarePigmentsFileStore :: FilePath -> PigmentsStoreDeclarationL ()
+declarePigmentsFileStore filePath = Free (DeclareStore (FileStoreSchema filePath) Pure)
+
 
 data PigmentsStoreApiF next
   = LoadPigmentsRequest (() -> next)

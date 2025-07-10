@@ -5,26 +5,39 @@ import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
   ( loadPutPigment, loadPutPigments )
 import ToneMap.Core.Pigments.Language.Event
-  ( PigmentsStoreApiL, PigmentsStoreApiF(..) )
-import Control.Monad.Free ( Free(..) )
+  ( PigmentsStoreDeclarationL
+  , PigmentsStoreDeclarationF(..)
+  , PigmentsStoreApiL
+  , PigmentsStoreApiF(..) )
+import Control.Monad.Free ( Free(..), foldFree )
+import Control.Monad.State ( State, get, put )
 
-parsePigmentsStoreApi :: Model -> EffectL a -> PigmentsStoreApiL () -> (Model, EffectL ())
-parsePigmentsStoreApi model effects (Free (LoadPigmentRequest pid _))
-  = let (model', effects') = parseLoadPigmentRequest model pid
-    in  (model', effects >> effects')
+parsePigmentsStoreDeclarationL :: PigmentsStoreDeclarationL a -> State (Model, EffectL ()) a
+parsePigmentsStoreDeclarationL = foldFree parsePigmentsStoreDeclarationF
+
+parsePigmentsStoreDeclarationF :: PigmentsStoreDeclarationF a -> State (Model, EffectL ()) a
+parsePigmentsStoreDeclarationF (DeclareStore schema next) = do
+  (model, effects) <- get
+  put (model, effects ) -- TODO - append init pigment store effect
+  return (next ())
+
+
+parsePigmentsStoreApiL :: PigmentsStoreApiL a -> State (Model, EffectL ()) a
+parsePigmentsStoreApiL = foldFree parsePigmentsStoreApiF
+
+parsePigmentsStoreApiF :: PigmentsStoreApiF a -> State (Model, EffectL ()) a
+parsePigmentsStoreApiF (LoadPigmentRequest pid next) = do
+  (model, effects) <- get
+  put (model, effects >> loadPutPigment pid)
+  return (next ())
  
-parsePigmentsStoreApi model effects (Free (LoadPigmentsRequest _))
-  = let (model', effects') = parseLoadPigmentsRequest model
-    in  (model', effects >> effects')
+parsePigmentsStoreApiF (LoadPigmentsRequest next) = do
+  (model, effects) <- get
+  put (model, effects >> loadPutPigments)
+  return (next ())
 
+-- TODO - Define pigments store api event parsers 
 {-  AddPigmentRequest    -> (model,[])
     ModifyPigmentRequest -> (model,[])
     RemovePigmentRequest -> (model,[])
     _ -> (model, [unhandledEvent (PEv event)])  -}
-
-
-parseLoadPigmentRequest :: Model -> ID -> (Model, EffectL ())
-parseLoadPigmentRequest model pid = (model, loadPutPigment pid)
-
-parseLoadPigmentsRequest :: Model -> (Model, EffectL ())
-parseLoadPigmentsRequest model = (model, loadPutPigments)

@@ -5,16 +5,16 @@ import ToneMap.Core.App.Domain ( ID, Result )
 import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
 import Control.Monad.Free ( Free(..) )
 
-data PigmentsStoreDeclarationF next
-  = DefinePigmentsStore (() -> next)
+data PigmentsStoreInitialisationF next
+  = InitialisePigmentsStore (() -> next)
 
-instance Functor PigmentsStoreDeclarationF where
-  fmap g (DefinePigmentsStore next) = DefinePigmentsStore (g . next) 
+instance Functor PigmentsStoreInitialisationF where
+  fmap g (InitialisePigmentsStore next) = InitialisePigmentsStore (g . next) 
 
-type PigmentsStoreDeclarationL = Free PigmentsStoreDeclarationF
+type PigmentsStoreInitialisationL = Free PigmentsStoreInitialisationF
 
-definePigmentsStore :: PigmentsStoreDeclarationL ()
-definePigmentsStore = Free (DefinePigmentsStore Pure)
+initPigmentsStore :: PigmentsStoreInitialisationL ()
+initPigmentsStore = Free (InitialisePigmentsStore Pure)
 
 
 data PigmentsStoreControlF next

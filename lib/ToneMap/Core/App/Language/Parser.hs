@@ -13,15 +13,6 @@ import qualified ToneMap.Core.Input.Language as Input
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
-{- Note
-I feel I should be using the next function in order to return a Free type
-and continue free folding...
-I don't exactly want scripts to explicitly know their Effect results and
-so I hesitatant to add effects to the result of events.
-
-TODO - Determine a folding method on scripts
--}
-
 parseEventL :: EventL a -> State (Model, EffectL ()) a
 parseEventL = foldFree parseEventF 
 
@@ -45,24 +36,21 @@ parseEventF (ParseInputDeclaration inputDeclL next) = do
   result <- Input.parseInputDeclarationL inputDeclL
   return (next result)
 
-{-
-  | forall a. ParseInputApiEvent     (InputApiL a) (a -> next)
-  | forall a. ParseInputEvent        (InputEventL a) (a -> next)
-  | forall a. ParseOutputDeclaration (OutputDeclarationL a) (a -> next)
---  | forall a. ParseColoursEvent  (ColourEvent   a) (a -> next)
---  | forall a. ParseMixturesEvent (MixturesEvent a) (a -> next)
-  | forall a. ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
+parseEventF (ParseInputApiEvent inputApiL next) = do
+  result <- Input.parseInputApiL inputApiL
+  return (next result)
+
+parseEventF (ParseInputEvent inputEventL next) = do
+  result <- Input.parseInputEventL inputEventL
+  return (next result)
+
+{- ParseOutputDeclaration (OutputDeclarationL a) (a -> next)
+   ParseColoursEvent  (ColourEvent   a) (a -> next)
+   ParseMixturesEvent (MixturesEvent a) (a -> next)
+   ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
 -}
 
 {-
-parse model effects (Free (ParseInputApiEvent script next))
-  = let (model', effects') = Input.parseInputApi model effects script
-    in  parse model' effects' (next ()) 
-
-parse model effects (Free (ParseInputEvent script next))
-  = let (model', effects') = Input.parseInputEvent model effects script
-    in  parse model' effects' (next ()) 
-
 parse model effects (Free (ParseOutputDeclaration script next))
   = let (model', effects') = Output.parseOutputDeclaration model effects script
     in  parse model' effects' (next ()) 

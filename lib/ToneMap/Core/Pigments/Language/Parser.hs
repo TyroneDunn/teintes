@@ -8,7 +8,9 @@ import ToneMap.Core.Pigments.Language.Event
   ( PigmentsStoreDeclarationL
   , PigmentsStoreDeclarationF(..)
   , PigmentsStoreApiL
-  , PigmentsStoreApiF(..) )
+  , PigmentsStoreApiF(..)
+  , PigmentsStoreEventL
+  , PigmentsStoreEventF(..) )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
@@ -46,3 +48,19 @@ parsePigmentsStoreApiF (StorePigmentRequest pid pigment next) = do
     ModifyPigmentRequest -> (model,[])
     RemovePigmentRequest -> (model,[])
     _ -> (model, [unhandledEvent (PEv event)])  -}
+
+parsePigmentsStoreEventL :: PigmentsStoreEventL a -> State (Model, EffectL ()) a
+parsePigmentsStoreEventL = foldFree parsePigmentsStoreEventF
+
+parsePigmentsStoreEventF :: PigmentsStoreEventF a -> State (Model, EffectL ()) a
+parsePigmentsStoreEventF (PigmentLoaded pid pigment next) = do
+  return (next ())
+
+parsePigmentsStoreEventF (LoadPigmentFailure pid err next) = do
+  return (next ())
+
+parsePigmentsStoreEventF (PigmentStored pid pigment next) = do
+  return (next ())
+
+parsePigmentsStoreEventF (StorePigmentFailure pid pigment error next) = do
+  return (next ())

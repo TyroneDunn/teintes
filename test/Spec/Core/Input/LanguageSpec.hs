@@ -24,10 +24,8 @@ spec = do
       return ()
 
   describe "interpretParseInputDeclarationResult" do
-    it "should interpret the parse input declaration result" do
+    it "should interpret the input declaration parse result" do
       let inputDecl = input stdin
           (_, effects') = execState (parseInputDeclarationL inputDecl) (Model, empty)
       interpret effects'
---    effects' `shouldBe` (empty >> assignInput stdin)  -- Note: this wont work, there
-                                                        --  is no equality for scripts.
       return ()

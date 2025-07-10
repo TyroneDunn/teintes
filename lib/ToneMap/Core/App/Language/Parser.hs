@@ -11,7 +11,7 @@ import qualified ToneMap.Core.Input.Language as Input
 -- import qualified ToneMap.Core.Colours.Parser as CI
 -- import qualified ToneMap.Core.Mixtures.Language as Mixtures
 -- import qualified ToneMap.Core.Pigments.Language as Pigments
-import Control.Monad.Free ( Free(..), foldFree )
+import Control.Monad.Free ( foldFree )
 import Control.Monad.State
 
 {- Note

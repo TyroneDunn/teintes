@@ -3,15 +3,20 @@ module ToneMap.Core.App.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
--- import ToneMap.Core.Colours.Event ( ColoursEvent )
--- import ToneMap.Core.Mixtures.Language ( MixturesEvent )
-import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreApiL )
-import ToneMap.Core.Input.Language.Event ( InputDeclarationL, InputApiL, InputEventL )
-import qualified ToneMap.Core.Input.Language.Event as Input
+import ToneMap.Core.Colours.Event
+  ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
+import ToneMap.Core.Mixtures.Language
+  ( MixturesStoreDeclarationL, MixturesStoreApiL, MixturesStoreEventL )
+import ToneMap.Core.Pigments.Language.Event
+  ( PigmentsStoreDeclarationL, PigmentsStoreApiL, PigmentsStoreEventL )
+import ToneMap.Core.Input.Language.Event
+  ( InputDeclarationL, InputApiL, InputEventL )
 import ToneMap.Core.Output.Language.Event ( OutputDeclarationL )
-import qualified ToneMap.Core.Output.Language.Event as Output
-import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreDeclarationL, PigmentsStoreApiL )
+import qualified ToneMap.Core.Colours.Language.Event as Colours
+import qualified ToneMap.Core.Mixtures.Language.Event as Mixtures
 import qualified ToneMap.Core.Pigments.Language.Event as Pigments
+import qualified ToneMap.Core.Input.Language.Event as Input
+import qualified ToneMap.Core.Output.Language.Event as Output
 
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
@@ -30,6 +35,7 @@ data EventF next
 --  | forall a. ParseMixturesStoreEvent (MixturesStoreApiEvent a) (a -> next)
   | forall a. ParsePigmentsStoreDeclaration (PigmentsStoreDeclarationL a) (a -> next)
   | forall a. ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
+  | forall a. ParsePigmentsStoreEvent (PigmentsStoreEventL a) (a -> next)
 
 instance Functor EventF where
   fmap g (ErrorOccurred err next)             = ErrorOccurred err (g . next)
@@ -43,6 +49,7 @@ instance Functor EventF where
 --  fmap g (ParseMixturesEvent script next) = ParseMixturesEvent script (g . next)
   fmap g (ParsePigmentsStoreDeclaration script next) = ParsePigmentsStoreDeclaration script (g . next)
   fmap g (ParsePigmentsStoreApiEvent script next) = ParsePigmentsStoreApiEvent script (g . next)
+  fmap g (ParsePigmentsStoreEvent script next) = ParsePigmentsStoreEvent script (g . next)
   
 type EventL = Free EventF
 
@@ -58,9 +65,14 @@ parseInputEvent script = Free (ParseInputEvent script Pure)
 parseOutputDecl :: OutputDeclarationL () -> EventL ()
 parseOutputDecl script = Free (ParseOutputDeclaration script Pure)
 
+parsePigmentsStoreDecl :: PigmentsStoreDeclarationL () -> EventL ()
+parsePigmentsStoreDecl script = Free (ParsePigmentsStoreDeclaration script Pure)
+
 parsePigmentsStoreApiEvent :: PigmentsStoreApiL () -> EventL ()
 parsePigmentsStoreApiEvent script = Free (ParsePigmentsStoreApiEvent script Pure)
 
+parsePigmentsStoreEvent :: PigmentsStoreEventL () -> EventL ()
+parsePigmentsStoreEvent script = Free (ParsePigmentsStoreEvent script Pure)
 
 
 

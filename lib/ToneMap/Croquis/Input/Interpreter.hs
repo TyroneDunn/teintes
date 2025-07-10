@@ -24,8 +24,8 @@ interpretInputControlL script = foldFree interpretInputControlF script
 interpretInputControlF :: InputControlF a -> IO a
 interpretInputControlF (StartListening next) = do
   putStrLn "[DEBUG] - InputControlEffect - Start Listening"
-  pure (next (success ()))
+  pure (next ())
 
 interpretInputControlF (StopListening next) = do
   putStrLn "[DEBUG] - InputControlEffect - Stop Listening"
-  pure (next (success ()))
+  pure (next ())

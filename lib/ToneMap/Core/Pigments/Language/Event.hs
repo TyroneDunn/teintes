@@ -10,15 +10,11 @@ data PigmentsStoreApiF next
   = LoadPigmentsRequest (() -> next)
   | LoadPigmentRequest ID (() -> next)
   | StorePigmentRequest ID Pigment (() -> next)
-  | PigmentStored ID Pigment (() -> next)
-  | StorePigmentFailure ID Pigment Error (() -> next)
 
 instance Functor PigmentsStoreApiF where
   fmap g (LoadPigmentsRequest next) = LoadPigmentsRequest (g . next)
   fmap g (LoadPigmentRequest pid next) = LoadPigmentRequest pid (g . next)
   fmap g (StorePigmentRequest pid p next) = StorePigmentRequest pid p (g . next)
-  fmap g (PigmentStored pid p next) = PigmentStored pid p (g . next)
-  fmap g (StorePigmentFailure pid p err next) = StorePigmentFailure pid p err (g . next)
 
 type PigmentsStoreApiL = Free PigmentsStoreApiF
 
@@ -30,3 +26,30 @@ requestLoadPigment pid = Free (LoadPigmentRequest pid Pure)
 
 requestStorePigment :: ID -> Pigment -> PigmentsStoreApiL ()
 requestStorePigment pid p = Free (StorePigmentRequest pid p Pure)
+
+
+data PigmentsStoreEventF next
+  = PigmentLoaded ID Pigment (() -> next)
+  | LoadPigmentFailure ID Error (() -> next)
+  | PigmentStored ID Pigment (() -> next)
+  | StorePigmentFailure ID Pigment Error (() -> next)
+  
+instance Functor PigmentsStoreEventF where
+  fmap g (PigmentLoaded pid p next) = PigmentLoaded pid p (g . next)
+  fmap g (LoadPigmentFailure pid error next) = LoadPigmentFailure pid error (g . next)
+  fmap g (PigmentStored pid p next) = PigmentStored pid p (g . next)
+  fmap g (StorePigmentFailure pid p err next) = StorePigmentFailure pid p err (g . next)
+
+type PigmentsStoreEventL = Free PigmentsStoreEventF
+
+pigmentLoaded :: ID -> Pigment -> PigmentsStoreEventL ()
+pigmentLoaded pid p = Free (PigmentLoaded pid p Pure)
+
+loadPigmentFailure :: ID -> Error -> PigmentsStoreEventL ()
+loadPigmentFailure pid err = Free (LoadPigmentFailure pid err Pure)
+
+pigmentStored :: ID -> Pigment -> PigmentsStoreEventL ()
+pigmentStored pid p = Free (PigmentStored pid p Pure) 
+
+storePigmentFailure :: ID -> Pigment -> Error -> PigmentsStoreEventL ()
+storePigmentFailure pid p err = Free (StorePigmentFailure pid p err Pure)

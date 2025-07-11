@@ -7,7 +7,7 @@ module ToneMap.Cli.Control
   ) where
 
 import ToneMap.Cli.Runtime
-import qualified ToneMap.Cli.Interpreter as I ( interpret )
+import qualified ToneMap.Cli.Interpreter as I ( interpretEffectL )
 import ToneMap.Core.App.Language.Effect
 import Control.Concurrent
   ( ThreadId
@@ -40,7 +40,7 @@ interpreterWorker runtime requestVar = do
   mRequest <- tryTakeMVar requestVar
   case mRequest of
     Just (Interpret script (InterpretResult resultVar)) -> do
-      res <- I.interpret runtime script
+      res <- I.interpretEffectL runtime script
       putMVar resultVar res
       threadDelay throttle
       interpreterWorker runtime requestVar

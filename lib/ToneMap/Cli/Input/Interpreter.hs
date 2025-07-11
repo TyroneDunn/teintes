@@ -1,30 +1,17 @@
 module ToneMap.Cli.Input.Interpreter where
 
-import ToneMap.Cli.Runtime
-  ( Runtime(..)
-  , WorkerRefs(..)
-  )
-import ToneMap.Cli.Input.Worker
-  ( InputWorker(..)
-  , InputWorkerRequest(..)
-  , newInputWorker
-  )
+import ToneMap.Cli.Runtime ( Runtime(..), WorkerRefs(..) )
+import ToneMap.Cli.Input.Worker ( InputWorker(..), InputWorkerRequest(..), newInputWorker )
 import qualified ToneMap.Core.Input.Language.Effect as L
-import Control.Concurrent.MVar
-  ( newEmptyMVar
-  , putMVar
-  , tryReadMVar
-  , takeMVar
-  , tryTakeMVar
-  )
+import Control.Concurrent.MVar ( newEmptyMVar, putMVar, tryReadMVar, takeMVar, tryTakeMVar )
 import Control.Monad.Free ( foldFree )
 
-runInputAssignment :: Runtime -> L.InputAssignmentL a -> IO a
-runInputAssignment runtime script
-  = foldFree (interpretInputAssignment runtime) script
+interpretInputAssignmentL :: Runtime -> L.InputAssignmentL a -> IO a
+interpretInputAssignmentL runtime script
+  = foldFree (interpretInputAssignmentF runtime) script
 
-interpretInputAssignment :: Runtime -> L.InputAssignmentF a -> IO a
-interpretInputAssignment
+interpretInputAssignmentF :: Runtime -> L.InputAssignmentF a -> IO a
+interpretInputAssignmentF
   (Runtime eventChan workerRefs)
   (L.AssignInput handle next) = do
     eInputWorker <- newInputWorker handle eventChan
@@ -44,12 +31,12 @@ putInputWorker workerRefs inputWorker = do
                   return ()
 
 
-runInputControl :: Runtime -> L.InputControlL a -> IO a
-runInputControl runtime script
-  = foldFree (interpretInputControl runtime) script
+interpretInputControlL :: Runtime -> L.InputControlL a -> IO a
+interpretInputControlL runtime script
+  = foldFree (interpretInputControlF runtime) script
 
-interpretInputControl :: Runtime -> L.InputControlF a -> IO a
-interpretInputControl
+interpretInputControlF :: Runtime -> L.InputControlF a -> IO a
+interpretInputControlF
   (Runtime _eventChan (WorkerRefs inputWorkerRef _))
   (L.StartListening next) = do
     mInputWorker <- tryReadMVar inputWorkerRef
@@ -63,7 +50,7 @@ interpretInputControl
       Nothing -> pure (next ())
               -- pure (next (failure (ResourceNotFound "Input worker not defined.")))
 
-interpretInputControl
+interpretInputControlF
   (Runtime _eventChan (WorkerRefs inputWorkerRef _))
   (L.StopListening next) = do
     mInputWorker <- tryReadMVar inputWorkerRef

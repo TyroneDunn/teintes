@@ -3,8 +3,7 @@ module ToneMap.Core.App.Language.Parser ( parseEventL ) where
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Event ( EventF(..), EventL )
 import ToneMap.Core.App.Language.Effect ( EffectL )
-import ToneMap.Core.App.Language.Effect.Scripts
-  ( render, terminateApp, throwError )
+import ToneMap.Core.App.Language.Effect.Scripts ( render, terminateApp, throwError )
 import qualified ToneMap.Core.Input.Language as Input
 import qualified ToneMap.Core.Output.Language as Output
 -- import qualified ToneMap.Core.Colours.Parser as Colours
@@ -32,6 +31,7 @@ parseEventF (TerminateAppRequest next) = do
   put (model, effects >> terminateApp)
   return (next ())
 
+
 parseEventF (ParseInputDeclaration inputDeclL next) = do
   result <- Input.parseInputDeclarationL inputDeclL
   return (next result)
@@ -44,9 +44,11 @@ parseEventF (ParseInputEvent inputEventL next) = do
   result <- Input.parseInputEventL inputEventL
   return (next result)
 
+
 parseEventF (ParseOutputDeclaration outputDeclL next) = do
   result <- Output.parseOutputDeclarationL outputDeclL
   return (next result)
+
 
 parseEventF (ParsePigmentsStoreDeclaration script next) = do
   result <- Pigments.parsePigmentsStoreDeclarationL script

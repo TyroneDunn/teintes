@@ -1,6 +1,6 @@
 module ToneMap.Core.Input.Language.Parser where
 
-import ToneMap.Core.App.Domain.Model ( Model )
+import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL(..) )
 import ToneMap.Core.App.Language.Effect.Scripts
   ( assignInput
@@ -9,8 +9,7 @@ import ToneMap.Core.App.Language.Effect.Scripts
   , stopListening
   , unhandledEvent
   )
-import ToneMap.Core.App.Language.Event
-  ( requestTerminateApp )
+import ToneMap.Core.App.Language.Event ( requestTerminateApp )
 import ToneMap.Core.Input.Language.Event
   ( InputDeclarationF(..)
   , InputDeclarationL
@@ -60,4 +59,3 @@ parseInputEventF (KeyPressed c next)
       (model, effects) <- get
       put (model, effects >> unhandledEvent)
       return (next ())
-      --  | c `elem` "dD\BS\DEL" = parse (clearInspector model) (Effect (Pure ())) next

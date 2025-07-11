@@ -3,17 +3,17 @@ module ToneMap.Core.App.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
-import ToneMap.Core.Colours.Event
-  ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
-import ToneMap.Core.Mixtures.Language
-  ( MixturesStoreDeclarationL, MixturesStoreApiL, MixturesStoreEventL )
+--import ToneMap.Core.Colours.Event
+--  ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
+--import ToneMap.Core.Mixtures.Language
+--  ( MixturesStoreDeclarationL, MixturesStoreApiL, MixturesStoreEventL )
 import ToneMap.Core.Pigments.Language.Event
   ( PigmentsStoreDeclarationL, PigmentsStoreApiL, PigmentsStoreEventL )
 import ToneMap.Core.Input.Language.Event
   ( InputDeclarationL, InputApiL, InputEventL )
 import ToneMap.Core.Output.Language.Event ( OutputDeclarationL )
-import qualified ToneMap.Core.Colours.Language.Event as Colours
-import qualified ToneMap.Core.Mixtures.Language.Event as Mixtures
+--import qualified ToneMap.Core.Colours.Language.Event as Colours
+--import qualified ToneMap.Core.Mixtures.Language.Event as Mixtures
 import qualified ToneMap.Core.Pigments.Language.Event as Pigments
 import qualified ToneMap.Core.Input.Language.Event as Input
 import qualified ToneMap.Core.Output.Language.Event as Output

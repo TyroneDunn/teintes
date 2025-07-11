@@ -22,29 +22,29 @@ import System.IO ( Handle )
 
 -- App
 dispatchEvent :: EventL () -> EffectL ()
-dispatchEvent event = EffectL (Free (DispatchEvent event Pure))
+dispatchEvent event = Free (DispatchEvent event Pure)
 
 empty :: EffectL ()
-empty = EffectL (Free (Empty Pure))
+empty = Free (Empty Pure)
 
 invalidInput :: String -> EffectL ()
 invalidInput msg = throwError (InvalidInput msg)
 
 render :: RenderRequestData -> EffectL ()
-render rd = EffectL (Free (Render rd Pure))
+render rd = Free (Render rd Pure)
 
 renderPigment :: Pigment -> EffectL ()
-renderPigment p = EffectL (Free (Render (RenderPigment p) Pure))
+renderPigment p = Free (Render (RenderPigment p) Pure)
 
 renderPigments :: PigmentsMap -> EffectL ()
-renderPigments ps = EffectL (Free (Render (RenderPigments ps) Pure))
+renderPigments ps = Free (Render (RenderPigments ps) Pure)
 
 terminateApp :: EffectL ()
-terminateApp = EffectL (Free (TerminateApp Pure))
+terminateApp = Free (TerminateApp Pure)
 
 throwError :: Error -> EffectL ()
 throwError err
-  = EffectL (Free (ThrowError err Pure))
+  = Free (ThrowError err Pure)
 
 unhandledEvent :: EffectL ()
 unhandledEvent = throwError UnhandledEvent
@@ -53,14 +53,14 @@ unhandledEvent = throwError UnhandledEvent
 -- Input
 evalInputAssignment :: InputAssignmentL a -> EffectL a
 evalInputAssignment script
-  = EffectL (Free (EvalInputAssignment script Pure))
+  = Free (EvalInputAssignment script Pure)
 
 assignInput :: Handle -> EffectL ()
 assignInput handle = evalInputAssignment (Input.assignInput handle)
 
 evalInputControl :: InputControlL a -> EffectL a
 evalInputControl script
-  = EffectL (Free (EvalInputControl script Pure))
+  = Free (EvalInputControl script Pure)
 
 startListening :: EffectL ()
 startListening = evalInputControl Input.startListening
@@ -72,7 +72,7 @@ stopListening = evalInputControl Input.stopListening
 -- Output
 evalOutputAssignment :: OutputAssignmentL a -> EffectL a
 evalOutputAssignment script
-  = EffectL (Free (EvalOutputAssignment script Pure))
+  = Free (EvalOutputAssignment script Pure)
 
 assignOutput :: Handle -> EffectL ()
 assignOutput handle = evalOutputAssignment (Output.assignOutput handle)
@@ -81,14 +81,14 @@ assignOutput handle = evalOutputAssignment (Output.assignOutput handle)
 -- Pigments Store
 evalPigmentsStoreInitialisation :: PigmentsStoreInitialisationL a -> EffectL a
 evalPigmentsStoreInitialisation script
-  = EffectL (Free (EvalPigmentsStoreInitialisation script Pure))
+  = Free (EvalPigmentsStoreInitialisation script Pure)
 
 initPigmentsStore :: StoreSchema -> EffectL ()
 initPigmentsStore schema = evalPigmentsStoreInitialisation (PE.initPigmentsStore schema)
 
 evalPigmentsStoreControl :: PigmentsStoreControlL a -> EffectL a
 evalPigmentsStoreControl script
-  = EffectL (Free (EvalPigmentsStoreControl script Pure))
+  = Free (EvalPigmentsStoreControl script Pure)
 
 loadPigments :: EffectL (Result PigmentsMap)
 loadPigments = evalPigmentsStoreControl (PE.loadPigments)
@@ -96,21 +96,28 @@ loadPigments = evalPigmentsStoreControl (PE.loadPigments)
 loadPigment :: ID -> EffectL (Result Pigment)
 loadPigment pid = evalPigmentsStoreControl (PE.loadPigment pid)
 
-storePigment :: ID -> Pigment -> EffectL ()
+storePigment :: ID -> Pigment -> EffectL (Result ())
 storePigment pid pigment = do
   evalPigmentsStoreControl (PE.storePigment pid pigment)
 
 
-loadPutPigment :: ID -> EffectL ()
-loadPutPigment pid = do
+displayPigment :: ID -> EffectL ()
+displayPigment pid = do
   ep <- loadPigment pid
   case ep of
     Left  err -> throwError err
     Right p   -> render (RenderPigment p)
 
-loadPutPigments :: EffectL ()
-loadPutPigments = do
+displayPigments :: EffectL ()
+displayPigments = do
   eps <- loadPigments
   case eps of
     Left  err -> throwError err
     Right ps  -> render (RenderPigments ps)
+
+savePigment :: ID -> Pigment -> EffectL ()
+savePigment pid p = do
+  eresult <- storePigment pid p 
+  case eresul of
+    Left  err -> throwError err
+    Right suc  -> render (RenderPigments ps)

@@ -1,7 +1,7 @@
 module ToneMap.Core.Pigments.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error, ID, StoreSchema(..) )
-import ToneMap.Core.Pigments.Domain ( Pigment )
+import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
 import Control.Monad.Free ( Free(..) )
 
 data PigmentsStoreDeclarationF next

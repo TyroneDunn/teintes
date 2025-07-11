@@ -1,13 +1,14 @@
 module ToneMap.Core.Pigments.Domain.Error where
 
-import ToneMap.Core.App.Domain
-  ( Error(..)
-  , ID
-  , getID
-  )
+type Message = String
 
-pigmentNotFound :: ID -> Error
-pigmentNotFound pid = ResourceNotFound ("Pigment '" ++ (getID pid) ++ "' not found.")
+data PigmentsError
+  = PigmentNotFound Message
+  | PigmentAlreadyExists Message
+  deriving (Eq,Show,Read)
 
-pigmentAlreadyExists :: ID -> Error
-pigmentAlreadyExists pid = InvalidInput ("Pigment " ++ (getID pid) ++ " already exists.")
+pigmentNotFound :: Message -> PigmentsError
+pigmentNotFound = PigmentNotFound
+
+pigmentAlreadyExists :: Message -> PigmentsError
+pigmentAlreadyExists = PigmentAlreadyExists

@@ -1,39 +1,12 @@
 module ToneMap.Core.Pigments.Domain
-  ( Pigment(..)
-  , PigmentsStore(..)
-  , GetPigments
-  , GetPigment
-  , AddPigment
-  , ModifyPigment
-  , RemovePigment
-  , PigmentExists
-  , PigmentsMap
-  , lookupPigment
-  , insertPigment
-  , updatePigment
-  , deletePigment
-  , pigmentNotFound
-  , pigmentAlreadyExists
-  ) where
+  ( module ToneMap.Core.Pigments.Domain.Pigment
+  , module ToneMap.Core.Pigments.Domain.Store
+  , module ToneMap.Core.Pigments.Domain.Error
+  , module ToneMap.Core.Pigments.Domain.Map
+  , module ToneMap.Core.Pigments.Domain.Render ) where
 
-import ToneMap.Core.Pigments.Domain.Pigment (Pigment(..))
+import ToneMap.Core.Pigments.Domain.Pigment
 import ToneMap.Core.Pigments.Domain.Store
-  ( PigmentsStore(..)
-  , GetPigments
-  , GetPigment
-  , AddPigment
-  , ModifyPigment
-  , RemovePigment
-  , PigmentExists
-  )
-import ToneMap.Core.Pigments.Domain.Map
-  ( PigmentsMap
-  , lookupPigment
-  , insertPigment
-  , updatePigment
-  , deletePigment
-  )
 import ToneMap.Core.Pigments.Domain.Error
-  ( pigmentNotFound
-  , pigmentAlreadyExists
-  )
+import ToneMap.Core.Pigments.Domain.Map
+import ToneMap.Core.Pigments.Domain.Render

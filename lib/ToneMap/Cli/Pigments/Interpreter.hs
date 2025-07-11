@@ -3,10 +3,10 @@ module ToneMap.Cli.Pigments.Interpreter where
 import ToneMap.Cli.Runtime ( Runtime )
 import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreControlL )
 
--- TODO - Define interpreter
-runPigmentsStoreControl :: Runtime -> PigmentsStoreControlL a -> IO a
-runPigmentsStoreControl = undefined
+interpretPigmentsStoreControlL :: Runtime -> PigmentsStoreControlL a -> IO a
+interpretPigmentsStoreControlL runtime script
+  = foldFree (interpretPigmentsStoreControlF runtime) script
 
 
-interpretPigmentsStoreControl :: Runtime -> PigmentsStoreControlL a -> IO a
-interpretPigmentsStoreControl = undefined
+interpretPigmentsStoreControlF :: Runtime -> PigmentsStoreControlL a -> IO a
+interpretPigmentsStoreControlF runtime _script = undefined

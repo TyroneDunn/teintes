@@ -3,17 +3,11 @@ module ToneMap.Core.Pigments.Language.Parser where
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
-  ( initPigmentsStore
-  , displayPigment
-  , displayPigments
-  , savePigment )
+  ( initPigmentsStore, displayPigment, displayPigments, savePigment )
 import ToneMap.Core.Pigments.Language.Event
-  ( PigmentsStoreDeclarationL
-  , PigmentsStoreDeclarationF(..)
-  , PigmentsStoreApiL
-  , PigmentsStoreApiF(..)
-  , PigmentsStoreEventL
-  , PigmentsStoreEventF(..) )
+  ( PigmentsStoreDeclarationL, PigmentsStoreDeclarationF(..)
+  , PigmentsStoreApiL, PigmentsStoreApiF(..)
+  , PigmentsStoreEventL, PigmentsStoreEventF(..) )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
@@ -27,6 +21,10 @@ parsePigmentsStoreDeclarationF (DeclareStore schema next) = do
   return (next ())
 
 
+-- TODO - Define pigments store api event parsers 
+{-  ModifyPigmentRequest -> (model,[])
+    RemovePigmentRequest -> (model,[])
+    _ -> (model, [unhandledEvent (PEv event)])  -}
 parsePigmentsStoreApiL :: PigmentsStoreApiL a -> State (Model, EffectL ()) a
 parsePigmentsStoreApiL = foldFree parsePigmentsStoreApiF
 
@@ -46,11 +44,8 @@ parsePigmentsStoreApiF (StorePigmentRequest pid pigment next) = do
   put (model, effects >> savePigment pid pigment)
   return (next ())
 
--- TODO - Define pigments store api event parsers 
-{-  ModifyPigmentRequest -> (model,[])
-    RemovePigmentRequest -> (model,[])
-    _ -> (model, [unhandledEvent (PEv event)])  -}
 
+-- TODO - Define pigments store event parsers
 parsePigmentsStoreEventL :: PigmentsStoreEventL a -> State (Model, EffectL ()) a
 parsePigmentsStoreEventL = foldFree parsePigmentsStoreEventF
 

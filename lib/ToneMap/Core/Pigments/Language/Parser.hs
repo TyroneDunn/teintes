@@ -3,7 +3,10 @@ module ToneMap.Core.Pigments.Language.Parser where
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
-  ( initPigmentsStore, loadPutPigment, loadPutPigments, storePigment )
+  ( initPigmentsStore
+  , displayPigment
+  , displayPigments
+  , savePigment )
 import ToneMap.Core.Pigments.Language.Event
   ( PigmentsStoreDeclarationL
   , PigmentsStoreDeclarationF(..)
@@ -30,22 +33,21 @@ parsePigmentsStoreApiL = foldFree parsePigmentsStoreApiF
 parsePigmentsStoreApiF :: PigmentsStoreApiF a -> State (Model, EffectL ()) a
 parsePigmentsStoreApiF (LoadPigmentRequest pid next) = do
   (model, effects) <- get
-  put (model, effects >> loadPutPigment pid)
+  put (model, effects >> displayPigment pid)
   return (next ())
  
 parsePigmentsStoreApiF (LoadPigmentsRequest next) = do
   (model, effects) <- get
-  put (model, effects >> loadPutPigments)
+  put (model, effects >> displayPigments)
   return (next ())
  
 parsePigmentsStoreApiF (StorePigmentRequest pid pigment next) = do
   (model, effects) <- get
-  put (model, effects >> storePigment pid pigment)
+  put (model, effects >> savePigment pid pigment)
   return (next ())
 
 -- TODO - Define pigments store api event parsers 
-{-  AddPigmentRequest    -> (model,[])
-    ModifyPigmentRequest -> (model,[])
+{-  ModifyPigmentRequest -> (model,[])
     RemovePigmentRequest -> (model,[])
     _ -> (model, [unhandledEvent (PEv event)])  -}
 
@@ -57,6 +59,12 @@ parsePigmentsStoreEventF (PigmentLoaded pid pigment next) = do
   return (next ())
 
 parsePigmentsStoreEventF (LoadPigmentFailure pid err next) = do
+  return (next ())
+
+parsePigmentsStoreEventF (PigmentsLoaded pigments next) = do
+  return (next ())
+
+parsePigmentsStoreEventF (LoadPigmentsFailure err next) = do
   return (next ())
 
 parsePigmentsStoreEventF (PigmentStored pid pigment next) = do

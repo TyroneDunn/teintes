@@ -8,7 +8,6 @@ import ToneMap.Croquis.Output.Interpreter
   ( interpretOutputAssignmentL, interpretOutputControlL )
 import ToneMap.Croquis.Pigments.Interpreter
   ( interpretPigmentsStoreInitialisationL, interpretPigmentsStoreControlL )
-
 import Control.Monad.Free ( foldFree )
 
 {- FIX
@@ -20,10 +19,6 @@ interpretEffectL = foldFree interpretEffectF
 interpretEffectF :: EffectF a -> IO a
 interpretEffectF (DispatchEvent _event next) = do
   putStrLn "[DEBUG] - Effect - Dispatch Event"
-  pure (next ())
-
-interpretEffectF (Empty next) = do
-  putStrLn "[DEBUG] - Effect - Empty"
   pure (next ())
 
 interpretEffectF (Render _rdata next) = do

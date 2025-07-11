@@ -1,12 +1,13 @@
 {-# LANGUAGE GADTs #-}
 module ToneMap.Core.App.Language.Event where
 
-import ToneMap.Core.App.Domain ( Error )
+import ToneMap.Core.App.Domain ( Error, ID )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
 --import ToneMap.Core.Colours.Event
 --  ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
 --import ToneMap.Core.Mixtures.Language
 --  ( MixturesStoreDeclarationL, MixturesStoreApiL, MixturesStoreEventL )
+import ToneMap.Core.Pigments.Domain ( Pigment )
 import ToneMap.Core.Pigments.Language.Event
   ( PigmentsStoreDeclarationL, PigmentsStoreApiL, PigmentsStoreEventL )
 import ToneMap.Core.Input.Language.Event
@@ -53,6 +54,8 @@ instance Functor EventF where
   
 type EventL = Free EventF
 
+
+-- Scripts
 parseInputDecl :: InputDeclarationL () -> EventL ()
 parseInputDecl script = Free (ParseInputDeclaration script Pure)
 
@@ -104,3 +107,17 @@ keyPressed c = parseInputEvent (Input.keyPressed c)
 -- Output Events
 output :: Handle -> EventL ()
 output handle = parseOutputDecl (Output.declareOutput handle)
+
+
+-- Pigments Events
+declarePigmentsFileStore :: FilePath -> EventL ()
+declarePigmentsFileStore fp = parsePigmentsStoreDecl (Pigments.declarePigmentsFileStore fp)
+
+requestLoadPigments :: EventL ()
+requestLoadPigments = parsePigmentsStoreApiEvent Pigments.requestLoadPigments
+
+requestLoadPigment :: ID -> EventL ()
+requestLoadPigment pid = parsePigmentsStoreApiEvent (Pigments.requestLoadPigment pid)
+
+requestStorePigment :: ID -> Pigment -> EventL ()
+requestStorePigment pid p = parsePigmentsStoreApiEvent (Pigments.requestStorePigment pid p)

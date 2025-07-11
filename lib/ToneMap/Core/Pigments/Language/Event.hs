@@ -41,12 +41,16 @@ requestStorePigment pid p = Free (StorePigmentRequest pid p Pure)
 data PigmentsStoreEventF next
   = PigmentLoaded ID Pigment (() -> next)
   | LoadPigmentFailure ID Error (() -> next)
+  | PigmentsLoaded PigmentsMap (() -> next)
+  | LoadPigmentsFailure Error (() -> next)
   | PigmentStored ID Pigment (() -> next)
   | StorePigmentFailure ID Pigment Error (() -> next)
   
 instance Functor PigmentsStoreEventF where
   fmap g (PigmentLoaded pid p next) = PigmentLoaded pid p (g . next)
   fmap g (LoadPigmentFailure pid err next) = LoadPigmentFailure pid err (g . next)
+  fmap g (PigmentsLoaded ps next) = PigmentsLoaded ps (g . next)
+  fmap g (LoadPigmentsFailure err next) = LoadPigmentsFailure err (g . next)
   fmap g (PigmentStored pid p next) = PigmentStored pid p (g . next)
   fmap g (StorePigmentFailure pid p err next) = StorePigmentFailure pid p err (g . next)
 
@@ -57,6 +61,12 @@ pigmentLoaded pid p = Free (PigmentLoaded pid p Pure)
 
 loadPigmentFailure :: ID -> Error -> PigmentsStoreEventL ()
 loadPigmentFailure pid err = Free (LoadPigmentFailure pid err Pure)
+
+pigmentsLoaded :: PigmentsMap -> PigmentsStoreEventL ()
+pigmentsLoaded ps = Free (PigmentsLoaded ps Pure)
+
+loadPigmentsFailure :: Error -> PigmentsStoreEventL ()
+loadPigmentsFailure err = Free (LoadPigmentsFailure err Pure)
 
 pigmentStored :: ID -> Pigment -> PigmentsStoreEventL ()
 pigmentStored pid p = Free (PigmentStored pid p Pure) 

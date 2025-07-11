@@ -1,22 +1,15 @@
 module ToneMap.Core.App.Language.Effect.Scripts where
 
--- TODO - Move App.Domain.Redner to Domain module interface
-import ToneMap.Core.App.Domain ( Error(..), ID, Result, StoreSchema )
-import ToneMap.Core.App.Domain.Render
-import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL(..) )
+import ToneMap.Core.App.Domain ( Error(..), ID, RenderRequestData(..), Result, StoreSchema )
+import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL )
 import ToneMap.Core.App.Language.Event ( EventL )
-
 import ToneMap.Core.Input.Language.Effect ( InputAssignmentL, InputControlL )
 import qualified ToneMap.Core.Input.Language.Effect as Input
-
 import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
 import qualified ToneMap.Core.Output.Language.Effect as Output
-
-import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment )
-import ToneMap.Core.Pigments.Language.Effect
-  ( PigmentsStoreInitialisationL, PigmentsStoreControlL )
+import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment, PigmentsRenderRequestData(..) ) 
+import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreInitialisationL, PigmentsStoreControlL )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
-
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
@@ -24,20 +17,8 @@ import System.IO ( Handle )
 dispatchEvent :: EventL () -> EffectL ()
 dispatchEvent event = Free (DispatchEvent event Pure)
 
-empty :: EffectL ()
-empty = Free (Empty Pure)
-
 invalidInput :: String -> EffectL ()
 invalidInput msg = throwError (InvalidInput msg)
-
-render :: RenderRequestData -> EffectL ()
-render rd = Free (Render rd Pure)
-
-renderPigment :: Pigment -> EffectL ()
-renderPigment p = Free (Render (RenderPigment p) Pure)
-
-renderPigments :: PigmentsMap -> EffectL ()
-renderPigments ps = Free (Render (RenderPigments ps) Pure)
 
 terminateApp :: EffectL ()
 terminateApp = Free (TerminateApp Pure)
@@ -48,6 +29,18 @@ throwError err
 
 unhandledEvent :: EffectL ()
 unhandledEvent = throwError UnhandledEvent
+
+
+-- Render
+render :: RenderRequestData -> EffectL ()
+render rd = Free (Render rd Pure)
+
+renderPigment :: Pigment -> EffectL ()
+renderPigment p = render (RenderPigmentsData (RequestPigmentRender p))
+
+renderPigments :: PigmentsMap -> EffectL ()
+renderPigments ps = render (RenderPigmentsData (RequestPigmentsRender ps))
+
 
 
 -- Input
@@ -97,27 +90,28 @@ loadPigment :: ID -> EffectL (Result Pigment)
 loadPigment pid = evalPigmentsStoreControl (PE.loadPigment pid)
 
 storePigment :: ID -> Pigment -> EffectL (Result ())
-storePigment pid pigment = do
-  evalPigmentsStoreControl (PE.storePigment pid pigment)
-
+storePigment pid pigment = evalPigmentsStoreControl (PE.storePigment pid pigment)
 
 displayPigment :: ID -> EffectL ()
 displayPigment pid = do
   ep <- loadPigment pid
   case ep of
     Left  err -> throwError err
-    Right p   -> render (RenderPigment p)
+    Right p   -> renderPigment p
 
 displayPigments :: EffectL ()
 displayPigments = do
   eps <- loadPigments
   case eps of
     Left  err -> throwError err
-    Right ps  -> render (RenderPigments ps)
+    Right ps  -> renderPigments ps
 
 savePigment :: ID -> Pigment -> EffectL ()
 savePigment pid p = do
   eresult <- storePigment pid p 
-  case eresul of
-    Left  err -> throwError err
-    Right suc  -> render (RenderPigments ps)
+  case eresult of
+    Left err -> throwError err
+    Right _  -> renderPigment p
+
+-- ...
+-- modify pigment, removePigment

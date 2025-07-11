@@ -64,24 +64,28 @@ library
                       ToneMap.Core.App.Domain.Model,
                       ToneMap.Core.App.Language,
                       ToneMap.Core.App.Language.Effect.Scripts,
+                      ToneMap.Core.Output.Domain,
                       ToneMap.Core.Output.Domain.CharGrid,
-
+                      ToneMap.Core.Output.Language,
                       ToneMap.Core.Input.Language,
 
-                      ToneMap.Cli.EventChan,
-                      ToneMap.Cli.CliOutput.Worker,
-                      ToneMap.Cli.Interpreter,
-                      ToneMap.Cli.Runtime,
-                      ToneMap.Cli.Control,
+                      --ToneMap.Cli.EventChan,
+                      --ToneMap.Cli.CliOutput.Worker,
+                      --ToneMap.Cli.Interpreter,
+                      --ToneMap.Cli.Runtime,
+                      --ToneMap.Cli.Control,
                       
-                      ToneMap.Croquis.Interpreter,                  
+                      ToneMap.Croquis.Interpreter,
+                      ToneMap.Croquis.Input.Interpreter,
+                      ToneMap.Croquis.Output.Interpreter,
+                      ToneMap.Croquis.Pigments.Interpreter,
 
     -- Modules included in this library but not exported.
-    other-modules:    
-                      ToneMap.Core.App.Domain.Error,
-                      ToneMap.Core.App.Domain.Render,
+    other-modules:    ToneMap.Core.App.Domain.Error,
                       ToneMap.Core.App.Domain.ID,
+                      ToneMap.Core.App.Domain.Render,
                       ToneMap.Core.App.Domain.Result,
+                      ToneMap.Core.App.Domain.Store,
                       ToneMap.Core.App.Language.Effect,
                       ToneMap.Core.App.Language.Event,
                       ToneMap.Core.App.Language.Parser,
@@ -90,14 +94,12 @@ library
                       ToneMap.Core.Input.Language.Event,
                       ToneMap.Core.Input.Language.Parser,
 
-                      ToneMap.Core.Output.Domain,
                       ToneMap.Core.Output.Domain.Pos,
                       ToneMap.Core.Output.Domain.View,
-                      ToneMap.Core.Output.Language,
+                      
                       ToneMap.Core.Output.Language.Effect,
                       ToneMap.Core.Output.Language.Event,
                       ToneMap.Core.Output.Language.Parser,
-
                       ToneMap.Core.Colours.Parser,
                       ToneMap.Core.Colours.Event,
                       
@@ -108,16 +110,17 @@ library
                       ToneMap.Core.Pigments.Domain.Error,
                       ToneMap.Core.Pigments.Domain.Map,
                       ToneMap.Core.Pigments.Domain.Pigment,
+                      ToneMap.Core.Pigments.Domain.Render,
                       ToneMap.Core.Pigments.Domain.Store,
                       ToneMap.Core.Pigments.Language,
                       ToneMap.Core.Pigments.Language.Effect,
                       ToneMap.Core.Pigments.Language.Event,
                       ToneMap.Core.Pigments.Language.Parser,
 
-                      ToneMap.Cli.Input.Interpreter,
-                      ToneMap.Cli.Input.Worker,
-                      ToneMap.Cli.CliOutput.Interpreter,
-                      ToneMap.Cli.Pigments.Interpreter,
+                      --ToneMap.Cli.Input.Interpreter,
+                      --ToneMap.Cli.Input.Worker,
+                      --ToneMap.Cli.CliOutput.Interpreter,
+                      --ToneMap.Cli.Pigments.Interpreter,
 
                       ToneMap.Common.Function,
                     
@@ -171,9 +174,10 @@ test-suite tone-map-app-test
 
     -- Modules included in this executable, other than Main.
     other-modules:    CharGridSpec,
-                      CliOutputWorkerSpec,
+                      --CliOutputWorkerSpec,
                       Spec.Core.Input.LanguageSpec,
                       Spec.Croquis.InterpreterSpec,
+                      Spec.Croquis.Input.InterpreterSpec,
 
     -- LANGUAGE extensions used by modules in this package.
     -- other-extensions:
@@ -191,5 +195,7 @@ test-suite tone-map-app-test
     build-depends:
         base ^>=4.17.2.1,
         tone-map-app,
+        free,
         QuickCheck,
-        hspec
+        hspec,
+        mtl,

@@ -20,7 +20,7 @@ initPigmentsStore schema = Free (InitialisePigmentsStore schema Pure)
 data PigmentsStoreControlF next
   = LoadPigments (Result PigmentsMap -> next)
   | LoadPigment ID (Result Pigment -> next)
-  | StorePigment ID Pigment (() -> next)
+  | StorePigment ID Pigment (Result () -> next)
   | CheckPigmentExists ID (Result Bool -> next)
 
 instance Functor PigmentsStoreControlF where
@@ -37,7 +37,7 @@ loadPigments = Free (LoadPigments Pure)
 loadPigment :: ID -> PigmentsStoreControlL (Result Pigment)
 loadPigment pid = Free (LoadPigment pid Pure)
 
-storePigment :: ID -> Pigment -> PigmentsStoreControlL ()
+storePigment :: ID -> Pigment -> PigmentsStoreControlL (Result ())
 storePigment pid p = Free (StorePigment pid p Pure)
 
 checkPigmentExists :: ID -> PigmentsStoreControlL (Result Bool)

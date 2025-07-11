@@ -10,18 +10,18 @@ import ToneMap.Core.Output.Language
 import Control.Monad.Free ( foldFree )
 
 interpretOutputAssignmentL :: OutputAssignmentL a -> IO a
-interpretOutputAssignmentL script = foldFree interpretOutputAssignmentF script
+interpretOutputAssignmentL = foldFree interpretOutputAssignmentF
 
 interpretOutputAssignmentF :: OutputAssignmentF a -> IO a
-interpretOutputAssignmentF (AssignOutput _ next) = do
-  putStrLn "[DEBUG] - OutputAssignmentEffect - Assign Output"
+interpretOutputAssignmentF (AssignOutput _hdl next) = do
+  putStrLn "[DEBUG] - Effect - Output Assignment - Assign Output"
   pure (next ())
 
 
 interpretOutputControlL :: OutputControlL a -> IO a
-interpretOutputControlL script = foldFree interpretOutputControlF script
+interpretOutputControlL = foldFree interpretOutputControlF
 
 interpretOutputControlF :: OutputControlF a -> IO a
-interpretOutputControlF (PutView _ next) = do
-  putStrLn "[DEBUG] - OutputControlEffect - Put View"
+interpretOutputControlF (PutView _view next) = do
+  putStrLn "[DEBUG] - Effect - Output Control - Put View"
   pure (next (success ()))

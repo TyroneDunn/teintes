@@ -1,25 +1,21 @@
-module Core.Colours.Domain.Map where
+module ToneMap.Core.Colours.Domain.Map where
 
-import Core.Colours.Domain.Colour (Colour)
-import Core.Colours.Domain.Error
-  ( colourNotFound
-  , colourAlreadyExists
-  )
-import Common.ID (ID)
-import Common.Result
-  ( Result
+import ToneMap.Core.Colours.Domain.Colour ( Colour )
+import ToneMap.Core.Colours.Domain.Error
+  ( colourNotFound, colourAlreadyExists )
+import ToneMap.Core.App.Domain
+  ( ID
+  , Result
   , success
-  , failure
-  )
+  , failure )
+import Data.Map ( Map )
 import qualified Data.Map as M
-  ( Map
-  , lookup
+  ( lookup
   , insert
   , update
-  , delete
-  )
+  , delete )
 
-type ColoursMap = M.Map ID Colour
+type ColoursMap = Map ID Colour
 
 lookupColour :: ID -> ColoursMap -> Result Colour
 lookupColour id cs =

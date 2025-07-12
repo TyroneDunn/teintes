@@ -1,36 +1,36 @@
 module ToneMap.Core.App.Language.Event.Scripts where
 
-import ToneMap.Core.App.Domain ( ID, RenderRequestData(..) )
-import ToneMap.Core.App.Language ( EventL )
---import ToneMap.Core.App.Domain.Render (  )
+import ToneMap.Core.App.Domain ( Error, ID, RenderRequestData(..) )
+import ToneMap.Core.App.Language.Event ( EventL, EventF(..) )
+import ToneMap.Core.Pigments.Domain ( Pigment )
 import qualified ToneMap.Core.Pigments.Language.Event as Pigments
 import qualified ToneMap.Core.Input.Language.Event as Input
 import qualified ToneMap.Core.Output.Language.Event as Output
+import Control.Monad.Free ( Free(..) )
+import System.IO ( Handle, stdin, stdout )
 
 
-
--- Scripts
-parseInputDecl :: InputDeclarationL () -> EventL ()
+-- Language
+parseInputDecl :: Input.InputDeclarationL () -> EventL ()
 parseInputDecl script = Free (ParseInputDeclaration script Pure)
 
-parseInputApi :: InputApiL () -> EventL ()
+parseInputApi :: Input.InputApiL () -> EventL ()
 parseInputApi script = Free (ParseInputApiEvent script Pure)
 
-parseInputEvent :: InputEventL () -> EventL ()
+parseInputEvent :: Input.InputEventL () -> EventL ()
 parseInputEvent script = Free (ParseInputEvent script Pure)
 
-parseOutputDecl :: OutputDeclarationL () -> EventL ()
+parseOutputDecl :: Output.OutputDeclarationL () -> EventL ()
 parseOutputDecl script = Free (ParseOutputDeclaration script Pure)
 
-parsePigmentsStoreDecl :: PigmentsStoreDeclarationL () -> EventL ()
+parsePigmentsStoreDecl :: Pigments.PigmentsStoreDeclarationL () -> EventL ()
 parsePigmentsStoreDecl script = Free (ParsePigmentsStoreDeclaration script Pure)
 
-parsePigmentsStoreApiEvent :: PigmentsStoreApiL () -> EventL ()
+parsePigmentsStoreApiEvent :: Pigments.PigmentsStoreApiL () -> EventL ()
 parsePigmentsStoreApiEvent script = Free (ParsePigmentsStoreApiEvent script Pure)
 
-parsePigmentsStoreEvent :: PigmentsStoreEventL () -> EventL ()
+parsePigmentsStoreEvent :: Pigments.PigmentsStoreEventL () -> EventL ()
 parsePigmentsStoreEvent script = Free (ParsePigmentsStoreEvent script Pure)
-
 
 
 -- App Events
@@ -42,6 +42,16 @@ requestRender rd = Free (RenderRequest rd Pure)
 
 requestTerminateApp :: EventL ()
 requestTerminateApp = Free (TerminateAppRequest Pure)
+
+provideStdInitSequence :: EventL ()
+provideStdInitSequence = do
+  provideStdIO
+  requestStartListening
+
+provideStdIO :: EventL ()
+provideStdIO = do
+  input stdin
+  output stdout
 
 
 -- Input Events

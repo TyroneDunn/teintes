@@ -1,23 +1,22 @@
 {-# LANGUAGE BlockArguments #-}
 module Spec.Croquis.InterpreterSpec where
 
-import ToneMap.Croquis.Interpreter ( interpret )
-import ToneMap.Core.App.Language ( requestTerminateApp )
-import ToneMap.Core.App.Init ( initialiseApp )
-import ToneMap.Core.App.Language.Effect.Scripts ( empty )
 import ToneMap.Core.App.Domain ( Model(..) )
-import ToneMap.Core.App.Init ( initialiseApp )
+import ToneMap.Core.App.Init ( provideInitSequence )
 import ToneMap.Core.App.Language ( parseEventL )
-import Test.Hspec
+import ToneMap.Core.App.Language.Event.Scripts ( requestTerminateApp )
+import ToneMap.Croquis.Interpreter ( interpretEffectL )
+import Control.Monad.Free ( Free( Pure ) )
 import Control.Monad.State ( execState )
+import Test.Hspec ( Spec, describe, it )
 
 spec :: Spec
 spec = do
-  describe "Croquis/Interpreter" do
+  describe "interpretEffectL" do
     it "should log simple script interpretation" do
-      let (_, effects') = execState (parseEventL requestTerminateApp) (Model, empty)
-      interpret effects'
+      let (_, effects) = execState (parseEventL requestTerminateApp) (Model, Pure ())
+      interpretEffectL effects
 
-    it "should log initialise app script interpretation" do
-      let (_, effects') = execState (parseEventL initialiseApp) (Model, empty)
-      interpret effects'
+    it "should log provide init sequence script interpretation" do
+      let (_, effects) = execState (parseEventL provideInitSequence) (Model, Pure ())
+      interpretEffectL effects

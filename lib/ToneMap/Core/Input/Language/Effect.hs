@@ -23,7 +23,7 @@ instance Functor InputControlF where
   fmap g (StartListening next) = StartListening (g . next)
   fmap g (StopListening  next) = StopListening  (g . next)
 
-type InputControlL a = Free InputControlF a
+type InputControlL = Free InputControlF
 
 startListening :: InputControlL ()
 startListening = Free (StartListening Pure)

@@ -71,9 +71,10 @@ parseEventF (ParseMixturesStoreApiEvent script next) = do
   result <- Mixtures.parseMixturesStoreApiL script
   return (next result)  
 
+parseEventF (ParseMixturesStoreEvent script next) = do
+  result <- Mixtures.parseMixturesStoreEventL script
+  return (next result)  
+
 {- TODO - Define
    ParseColoursStoreEvent  (ColourEvent   a) (a -> next)
-   ParseMixturesStoreEvent (MixturesEvent a) (a -> next)
-
-Note: Pigment Parsers may be the cause of linker error
 -}

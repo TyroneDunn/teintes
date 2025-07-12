@@ -7,17 +7,16 @@ import ToneMap.Core.App.Language.Effect.Scripts
   , dispatchEvent
   , startListening
   , stopListening
-  , unhandledEvent
-  )
-import ToneMap.Core.App.Language.Event.Scripts ( requestTerminateApp )
+  , unhandledEvent )
+import ToneMap.Core.App.Language.Event.Scripts
+  ( requestTerminateApp )
 import ToneMap.Core.Input.Language.Event
   ( InputDeclarationF(..)
   , InputDeclarationL
   , InputApiF(..)
   , InputApiL
   , InputEventF(..)
-  , InputEventL
-  )
+  , InputEventL )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 

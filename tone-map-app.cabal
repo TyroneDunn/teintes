@@ -108,6 +108,13 @@ library
                       ToneMap.Core.Colours.Parser,
                       ToneMap.Core.Colours.Event,
                       
+
+                      ToneMap.Core.Mixtures.Domain,
+                      ToneMap.Core.Mixtures.Domain.Error,
+                      ToneMap.Core.Mixtures.Domain.Map,
+                      ToneMap.Core.Mixtures.Domain.Mixture,
+                      ToneMap.Core.Mixtures.Domain.Store,
+                      ToneMap.Core.Mixtures.Language,
                       ToneMap.Core.Mixtures.Language.Parser,
                       ToneMap.Core.Mixtures.Language.Event,
                       

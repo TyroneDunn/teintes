@@ -105,9 +105,14 @@ library
                       ToneMap.Core.Output.Language.Event,
                       ToneMap.Core.Output.Language.Parser,
 
-                      ToneMap.Core.Colours.Parser,
-                      ToneMap.Core.Colours.Event,
-                      
+                      ToneMap.Core.Colours.Domain,
+                      ToneMap.Core.Colours.Domain.Colour,
+                      ToneMap.Core.Colours.Domain.Error,
+                      ToneMap.Core.Colours.Domain.Map,
+                      ToneMap.Core.Colours.Domain.Store,
+                      ToneMap.Core.Colours.Language,
+                      ToneMap.Core.Colours.Language.Event,
+                      ToneMap.Core.Colours.Language.Parser,
 
                       ToneMap.Core.Mixtures.Domain,
                       ToneMap.Core.Mixtures.Domain.Error,
@@ -115,8 +120,8 @@ library
                       ToneMap.Core.Mixtures.Domain.Mixture,
                       ToneMap.Core.Mixtures.Domain.Store,
                       ToneMap.Core.Mixtures.Language,
-                      ToneMap.Core.Mixtures.Language.Parser,
                       ToneMap.Core.Mixtures.Language.Event,
+                      ToneMap.Core.Mixtures.Language.Parser,
                       
                       ToneMap.Core.Pigments.Domain.Error,
                       ToneMap.Core.Pigments.Domain.Map,

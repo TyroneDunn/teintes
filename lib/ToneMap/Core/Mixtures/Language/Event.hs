@@ -35,3 +35,22 @@ requestLoadMixture mid = Free (LoadMixtureRequest mid Pure)
 
 requestStoreMixture :: ID -> Mixture -> MixturesStoreApiL ()
 requestStoreMixture mid m = Free (StoreMixtureRequest mid m Pure)
+
+
+data MixturesStoreEventF next
+  = MixturesLoaded MixturesMap (() -> next)
+  | LoadMixturesFailure Error (() -> next)
+  | MixtureLoaded ID Mixture (() -> next)
+  | LoadMixtureFailure ID Error (() -> next)
+  | MixtureStored ID Mixture (() -> next)
+  | StoreMixtureFailure ID Mixture Error (() -> next)
+
+instance Functor MixturesStoreEventF where
+  fmap g (MixturesLoaded ms next) = MixturesLoaded ms (g . next)
+  fmap g (LoadMixturesFailure err next) = LoadMixturesFailure err (g . next)
+  fmap g (MixtureLoaded mid m next) = MixtureLoaded mid m (g . next)
+  fmap g (LoadMixtureFailure mid err next) = LoadMixtureFailure mid err (g . next)
+  fmap g (MixtureStored mid m next) = MixtureStored mid m (g . next)
+  fmap g (StoreMixtureFailure mid m err next) = StoreMixtureFailure mid m err (g . next)
+
+type MixturesStoreEventL = Free MixturesStoreEventF

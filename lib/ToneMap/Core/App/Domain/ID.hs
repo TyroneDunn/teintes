@@ -1,15 +1,10 @@
 module ToneMap.Core.App.Domain.ID
-  ( ID
-  , mkID
-  , getID
-  ) where
+  ( ID, mkID, getID ) where
 
-import ToneMap.Core.App.Domain.Error
-  ( Error(..) )
+import ToneMap.Core.App.Domain.Error ( Error(..) )
 import Data.Either.Validation
-  ( Validation( Success, Failure )
-  , validationToEither
-  )
+  ( Validation(..)
+  , validationToEither )
 
 newtype ID = ID String
   deriving (Ord,Eq)

@@ -9,6 +9,7 @@ import ToneMap.Core.Pigments.Language
   , parsePigmentsStoreEventL
   , declarePigmentsFileStore
   , requestLoadPigments
+  , requestLoadPigment
   , pigmentLoaded )
 import ToneMap.Croquis.Interpreter ( interpretEffectL )
 import Control.Monad.Free ( Free(..) )
@@ -32,6 +33,17 @@ spec = do
       return ()
 
   describe "parsePigmentsStoreApiL" do
+    it "should parse request load pigment pigments store api event without exceptions" do
+      let epid = mkID "stub"
+      case epid of
+        Left _ -> return () -- TODO - Fail test
+        Right pid -> do
+          let pigmentsStoreApi = requestLoadPigment pid
+              (model, _) = execState
+                             (parsePigmentsStoreApiL pigmentsStoreApi)
+                             (Model, Pure ())
+          model `shouldBe` Model
+
     it "should parse pigments store api event without exceptions" do
       let pigmentsStoreApi = requestLoadPigments
           (model, _) = execState

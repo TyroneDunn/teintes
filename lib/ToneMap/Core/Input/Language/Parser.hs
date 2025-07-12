@@ -1,7 +1,7 @@
 module ToneMap.Core.Input.Language.Parser where
 
 import ToneMap.Core.App.Domain ( Model )
-import ToneMap.Core.App.Language.Effect ( EffectL(..) )
+import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
   ( assignInput
   , dispatchEvent
@@ -9,7 +9,7 @@ import ToneMap.Core.App.Language.Effect.Scripts
   , stopListening
   , unhandledEvent
   )
-import ToneMap.Core.App.Language.Event ( requestTerminateApp )
+import ToneMap.Core.App.Language.Event.Scripts ( requestTerminateApp )
 import ToneMap.Core.Input.Language.Event
   ( InputDeclarationF(..)
   , InputDeclarationL

@@ -59,11 +59,14 @@ library
 
     -- Modules exported by the library.
     exposed-modules:  ToneMap.Core.App,
-                      ToneMap.Core.App.Init,
                       ToneMap.Core.App.Domain,
                       ToneMap.Core.App.Domain.Model,
+                      ToneMap.Core.App.EventChan,
                       ToneMap.Core.App.Language,
+                      ToneMap.Core.App.Language.Event.Scripts,
                       ToneMap.Core.App.Language.Effect.Scripts,
+                      ToneMap.Core.App.Update,
+
                       ToneMap.Core.Output.Domain,
                       ToneMap.Core.Output.Domain.CharGrid,
                       ToneMap.Core.Output.Language,
@@ -98,16 +101,15 @@ library
 
                       ToneMap.Core.Output.Domain.Pos,
                       ToneMap.Core.Output.Domain.View,
-                      
                       ToneMap.Core.Output.Language.Effect,
                       ToneMap.Core.Output.Language.Event,
                       ToneMap.Core.Output.Language.Parser,
+
                       ToneMap.Core.Colours.Parser,
                       ToneMap.Core.Colours.Event,
                       
                       ToneMap.Core.Mixtures.Language.Parser,
                       ToneMap.Core.Mixtures.Language.Event,
-                      
                       
                       ToneMap.Core.Pigments.Domain.Error,
                       ToneMap.Core.Pigments.Domain.Map,
@@ -126,6 +128,9 @@ library
                       ToneMap.Common.Function,
                     
     -- LANGUAGE extensions used by modules in this package.
+    default-extensions: BlockArguments,
+                        LambdaCase
+
     -- other-extensions:
 
     -- Other library packages from which modules are imported.
@@ -158,7 +163,9 @@ executable tone-map-app
     -- Other library packages from which modules are imported.
     build-depends:
         base ^>=4.17.2.1,
-        tone-map-app
+        tone-map-app,
+        free,
+        mtl,
 
     -- Directories containing source files.
     hs-source-dirs:   app
@@ -181,6 +188,9 @@ test-suite tone-map-app-test
                       Spec.Croquis.Input.InterpreterSpec,
 
     -- LANGUAGE extensions used by modules in this package.
+    default-extensions: BlockArguments,
+                        LambdaCase
+
     -- other-extensions:
 
     -- The interface type and version of the test suite.

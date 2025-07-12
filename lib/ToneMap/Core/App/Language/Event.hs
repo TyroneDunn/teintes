@@ -4,10 +4,7 @@ module ToneMap.Core.App.Language.Event where
 import ToneMap.Core.App.Domain ( Error, ID )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
 --import ToneMap.Core.Colours.LanguageEvent ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
-import ToneMap.Core.Mixtures.Language.Event
-  ( MixturesStoreDeclarationL, MixturesStoreApiL
---  , MixturesStoreEventL
-  )
+import ToneMap.Core.Mixtures.Language.Event ( MixturesStoreDeclarationL, MixturesStoreApiL, MixturesStoreEventL )
 import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreDeclarationL, PigmentsStoreApiL, PigmentsStoreEventL )
 import ToneMap.Core.Input.Language.Event ( InputDeclarationL, InputApiL, InputEventL )
 import ToneMap.Core.Output.Language.Event ( OutputDeclarationL )
@@ -25,6 +22,7 @@ data EventF next
 --  | forall a. ParseColoursStoreApiEvent  (ColoursStoreApiEvent a) (a -> next)
   | forall a. ParseMixturesStoreDeclaration (MixturesStoreDeclarationL a) (a -> next)
   | forall a. ParseMixturesStoreApiEvent (MixturesStoreApiL a) (a -> next)
+  | forall a. ParseMixturesStoreEvent (MixturesStoreEventL a) (a -> next)
 --  | forall a. ParseMixturesStoreApiEvent (MixturesStoreApiEvent a) (a -> next)
 --  | forall a. ParseMixturesStoreEvent (MixturesStoreEvent a) (a -> next)
   | forall a. ParsePigmentsStoreDeclaration (PigmentsStoreDeclarationL a) (a -> next)
@@ -43,6 +41,7 @@ instance Functor EventF where
 --  fmap g (ParseMixturesEvent script next) = ParseMixturesEvent script (g . next)
   fmap g (ParseMixturesStoreDeclaration script next) = ParseMixturesStoreDeclaration script (g . next)
   fmap g (ParseMixturesStoreApiEvent script next) = ParseMixturesStoreApiEvent script (g . next)
+  fmap g (ParseMixturesStoreEvent script next) = ParseMixturesStoreEvent script (g . next)
   fmap g (ParsePigmentsStoreDeclaration script next) = ParsePigmentsStoreDeclaration script (g . next)
   fmap g (ParsePigmentsStoreApiEvent script next) = ParsePigmentsStoreApiEvent script (g . next)
   fmap g (ParsePigmentsStoreEvent script next) = ParsePigmentsStoreEvent script (g . next)

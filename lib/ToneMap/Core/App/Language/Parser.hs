@@ -1,12 +1,12 @@
 module ToneMap.Core.App.Language.Parser ( parseEventL ) where
 
 import ToneMap.Core.App.Domain ( Model )
-import ToneMap.Core.App.Language.Event ( EventF(..), EventL )
+import ToneMap.Core.App.Language.Event ( EventL, EventF(..) )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts ( render, terminateApp, throwError )
 import qualified ToneMap.Core.Input.Language as Input
 import qualified ToneMap.Core.Output.Language as Output
--- import qualified ToneMap.Core.Colours.Parser as Colours
+import qualified ToneMap.Core.Colours.Language as Colours
 import qualified ToneMap.Core.Mixtures.Language as Mixtures
 import qualified ToneMap.Core.Pigments.Language as Pigments
 import Control.Monad.Free ( foldFree )
@@ -45,22 +45,25 @@ parseEventF (ParseInputEvent inputEventL next) = do
   return (next result)
 
 
+
 parseEventF (ParseOutputDeclaration outputDeclL next) = do
   result <- Output.parseOutputDeclarationL outputDeclL
   return (next result)
 
 
-parseEventF (ParsePigmentsStoreDeclaration script next) = do
-  result <- Pigments.parsePigmentsStoreDeclarationL script
+
+parseEventF (ParseColoursStoreDeclaration script next) = do
+  result <- Colours.parseColoursStoreDeclarationL script
   return (next result)  
 
-parseEventF (ParsePigmentsStoreApiEvent script next) = do
-  result <- Pigments.parsePigmentsStoreApiL script
+parseEventF (ParseColoursStoreApiEvent script next) = do
+  result <- Colours.parseColoursStoreApiL script
   return (next result)  
 
-parseEventF (ParsePigmentsStoreEvent script next) = do
-  result <- Pigments.parsePigmentsStoreEventL script
+parseEventF (ParseColoursStoreEvent script next) = do
+  result <- Colours.parseColoursStoreEventL script
   return (next result)  
+
 
 
 parseEventF (ParseMixturesStoreDeclaration script next) = do
@@ -75,6 +78,16 @@ parseEventF (ParseMixturesStoreEvent script next) = do
   result <- Mixtures.parseMixturesStoreEventL script
   return (next result)  
 
-{- TODO - Define
-   ParseColoursStoreEvent  (ColourEvent   a) (a -> next)
--}
+
+
+parseEventF (ParsePigmentsStoreDeclaration script next) = do
+  result <- Pigments.parsePigmentsStoreDeclarationL script
+  return (next result)  
+
+parseEventF (ParsePigmentsStoreApiEvent script next) = do
+  result <- Pigments.parsePigmentsStoreApiL script
+  return (next result)  
+
+parseEventF (ParsePigmentsStoreEvent script next) = do
+  result <- Pigments.parsePigmentsStoreEventL script
+  return (next result)  

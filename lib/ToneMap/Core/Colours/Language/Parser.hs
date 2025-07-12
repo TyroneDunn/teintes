@@ -1,7 +1,7 @@
 module ToneMap.Core.Colours.Language.Parser where
 
 import ToneMap.Core.App.Domain ( Model )
-import ToneMap.Core.App.Language ( EffectL )
+import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.Colours.Language.Event
   ( ColoursStoreDeclarationL
   , ColoursStoreDeclarationF(..)

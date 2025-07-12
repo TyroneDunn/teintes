@@ -1,11 +1,10 @@
 module ToneMap.Core.Mixtures.Language.Event where
 
-import ToneMap.Core.App.Domain ( Error, ID, StoreSchema(..) )
-import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
+import ToneMap.Core.App.Domain ( Error, ID, Result, StoreSchema(..) )
+import ToneMap.Core.Mixtures.Domain ( Mixture, MixturesMap )
 import Control.Monad.Free ( Free(..) )
 
-data MixturesStoreDeclarationF next
-  = DeclareStore StoreSchema (() -> next)
+data MixturesStoreDeclarationF next = DeclareStore StoreSchema (() -> next)
 
 instance Functor MixturesStoreDeclarationF where
   fmap g (DeclareStore schema next) = DeclareStore schema (g . next)
@@ -14,3 +13,25 @@ type MixturesStoreDeclarationL = Free MixturesStoreDeclarationF
 
 declareMixturesFileStore :: FilePath -> MixturesStoreDeclarationL ()
 declareMixturesFileStore filePath = Free (DeclareStore (FileStoreSchema filePath) Pure)
+
+
+data MixturesStoreApiF next
+  = LoadMixturesRequest (() -> next)
+  | LoadMixtureRequest ID (() -> next)
+  | StoreMixtureRequest ID Mixture (() -> next)
+
+instance Functor MixturesStoreApiF where
+  fmap g (LoadMixturesRequest next) = LoadMixturesRequest (g . next)
+  fmap g (LoadMixtureRequest mid next) = LoadMixtureRequest mid (g . next)
+  fmap g (StoreMixtureRequest mid m next) = StoreMixtureRequest mid m (g . next)
+
+type MixturesStoreApiL = Free MixturesStoreApiF
+
+requestLoadMixtures :: MixturesStoreApiL ()
+requestLoadMixtures = Free (LoadMixturesRequest Pure)
+
+requestLoadMixture :: ID -> MixturesStoreApiL ()
+requestLoadMixture mid = Free (LoadMixtureRequest mid Pure)
+
+requestStoreMixture :: ID -> Mixture -> MixturesStoreApiL ()
+requestStoreMixture mid m = Free (StoreMixtureRequest mid m Pure)

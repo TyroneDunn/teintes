@@ -27,10 +27,10 @@ parseColoursStoreApiF :: ColoursStoreApiF a -> State (Model, EffectL ()) a
 parseColoursStoreApiF (LoadColoursRequest next) = do
   return (next ())
 
-parseColoursStoreApiF (LoadColourRequest cid next) = do
+parseColoursStoreApiF (LoadColourRequest _cid next) = do
   return (next ())
 
-parseColoursStoreApiF (StoreColourRequest cid c next) = do
+parseColoursStoreApiF (StoreColourRequest _cid _c next) = do
   return (next ())
 
 
@@ -38,20 +38,20 @@ parseColoursStoreEventL :: ColoursStoreEventL a -> State (Model, EffectL ()) a
 parseColoursStoreEventL = foldFree parseColoursStoreEventF
 
 parseColoursStoreEventF :: ColoursStoreEventF a -> State (Model, EffectL ()) a
-parseColoursStoreEventF (ColoursLoaded cs next) = do
+parseColoursStoreEventF (ColoursLoaded _cs next) = do
   return (next ())
 
-parseColoursStoreEventF (LoadColoursFailed err next) = do
+parseColoursStoreEventF (LoadColoursFailed _err next) = do
   return (next ())
 
-parseColoursStoreEventF (ColourLoaded cid c next) = do
+parseColoursStoreEventF (ColourLoaded _cid _c next) = do
   return (next ())
 
-parseColoursStoreEventF (LoadColourFailed cid err next) = do
+parseColoursStoreEventF (LoadColourFailed _cid _err next) = do
   return (next ())
 
-parseColoursStoreEventF (ColourStored cid c next) = do
+parseColoursStoreEventF (ColourStored _cid _c next) = do
   return (next ())
 
-parseColoursStoreEventF (StoreColourFailed cid c err next) = do
+parseColoursStoreEventF (StoreColourFailed _cid _c _err next) = do
   return (next ())

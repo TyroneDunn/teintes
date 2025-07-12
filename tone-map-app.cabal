@@ -68,6 +68,8 @@ library
                       ToneMap.Core.Output.Domain.CharGrid,
                       ToneMap.Core.Output.Language,
                       ToneMap.Core.Input.Language,
+                      ToneMap.Core.Pigments.Domain,
+                      ToneMap.Core.Pigments.Language,
 
                       --ToneMap.Cli.EventChan,
                       --ToneMap.Cli.CliOutput.Worker,
@@ -106,13 +108,12 @@ library
                       ToneMap.Core.Mixtures.Language.Parser,
                       ToneMap.Core.Mixtures.Language.Event,
                       
-                      ToneMap.Core.Pigments.Domain,
+                      
                       ToneMap.Core.Pigments.Domain.Error,
                       ToneMap.Core.Pigments.Domain.Map,
                       ToneMap.Core.Pigments.Domain.Pigment,
                       ToneMap.Core.Pigments.Domain.Render,
                       ToneMap.Core.Pigments.Domain.Store,
-                      ToneMap.Core.Pigments.Language,
                       ToneMap.Core.Pigments.Language.Effect,
                       ToneMap.Core.Pigments.Language.Event,
                       ToneMap.Core.Pigments.Language.Parser,

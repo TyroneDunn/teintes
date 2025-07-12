@@ -95,10 +95,10 @@ input :: Handle -> EventL ()
 input handle = parseInputDecl (Input.input handle)
 
 requestStartListening :: EventL ()
-requestStartListening = parseInputApi Input.startListeningRequest
+requestStartListening = parseInputApi Input.requestStartListening
 
 requestStopListening :: EventL ()
-requestStopListening = parseInputApi Input.stopListeningRequest
+requestStopListening = parseInputApi Input.requestStopListening
 
 keyPressed :: Char -> EventL ()
 keyPressed c = parseInputEvent (Input.keyPressed c)

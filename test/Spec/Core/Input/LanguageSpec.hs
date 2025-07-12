@@ -3,7 +3,14 @@ module Spec.Core.Input.LanguageSpec where
 
 import ToneMap.Core.App.Domain ( Model(..) )
 import ToneMap.Core.App.Language.Effect.Scripts  -- ( assignInput )
-import ToneMap.Core.Input.Language ( input, parseInputDeclarationL )
+import ToneMap.Core.Input.Language
+  ( input
+  , parseInputDeclarationL
+  , parseInputApiL
+  , parseInputEventL
+  , requestStartListening
+  , requestStopListening
+  )
 import ToneMap.Croquis.Interpreter ( interpretEffectL )
 import Control.Monad.Free ( Free(..) )
 import Control.Monad.State ( execState )
@@ -19,17 +26,10 @@ spec = do
       let inputDecl  = input stdin
           (model, _) = execState (parseInputDeclarationL inputDecl) (Model, Pure ())
       model `shouldBe` Model
---    effects' `shouldBe` (empty >> assignInput stdin)  -- Note: this wont work, there
-                                                        --  is no equality for scripts.
+   -- effects `shouldBe` assignInput stin 
       return ()
 
--- todo - define
--- parseInputApiL, parseInputEventL
-
-
-
-{-
-  describe "interpretParseInputDeclarationResult" do
+  describe "interpretParseInputDeclarationEffects" do
     it "should interpret the input declaration parse result" do
       let inputDecl = input stdin
           (_, effects) = execState (parseInputDeclarationL inputDecl) (Model, Pure ())
@@ -37,9 +37,28 @@ spec = do
       return ()
 
 
+  describe "parseInputApiL" do
+    it "should parse start listening input api event without exceptions" do
+      let inputApi = requestStartListening
+          (model, _) = execState (parseInputApiL inputApi) (Model, Pure ())
+      model `shouldBe` Model
+   -- effects `shouldBe` ...
+      return ()
+
+    it "should parse stop listening input api event without exceptions" do
+      let inputApi = requestStopListening
+          (model, _) = execState (parseInputApiL inputApi) (Model, Pure ())
+      model `shouldBe` Model
+   -- effects `shouldBe` ...
+      return ()
+
+
+{- TODO
+Define parseInputEventL function
+
 data InputApiF next
   = StartListeningRequest (() -> next)
   | StopListeningRequest (() -> next)
 
-data InputEventF next = KeyPressed Char (() -> next)
--}
+data InputEventF next 
+  = KeyPressed Char (() -> next)  -}

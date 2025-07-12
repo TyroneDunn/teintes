@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE GADTs #-}
 module ToneMap.Core.App.Language.Effect where
 
 import ToneMap.Core.App.Domain ( Error(..) )

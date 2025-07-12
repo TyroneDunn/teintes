@@ -3,11 +3,17 @@ module ToneMap.Core.Pigments.Language.Parser where
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
-  ( initPigmentsStore, displayPigment, displayPigments, savePigment )
+  ( initPigmentsStore
+  , displayPigment
+  , displayPigments
+  , savePigment )
 import ToneMap.Core.Pigments.Language.Event
-  ( PigmentsStoreDeclarationL, PigmentsStoreDeclarationF(..)
-  , PigmentsStoreApiL, PigmentsStoreApiF(..)
-  , PigmentsStoreEventL, PigmentsStoreEventF(..) )
+  ( PigmentsStoreDeclarationL
+  , PigmentsStoreDeclarationF(..)
+  , PigmentsStoreApiL
+  , PigmentsStoreApiF(..)
+  , PigmentsStoreEventL
+  , PigmentsStoreEventF(..) )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 

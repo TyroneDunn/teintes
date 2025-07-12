@@ -16,7 +16,7 @@ parseMixturesStoreDeclarationL :: MixturesStoreDeclarationL a -> State (Model, E
 parseMixturesStoreDeclarationL = foldFree parseMixturesStoreDeclarationF
 
 parseMixturesStoreDeclarationF :: MixturesStoreDeclarationF a -> State (Model, EffectL ()) a
-parseMixturesStoreDeclarationF (DeclareStore schema next) = do
+parseMixturesStoreDeclarationF (DeclareStore _schema next) = do
   return (next ())
   
 
@@ -27,10 +27,10 @@ parseMixturesStoreApiF :: MixturesStoreApiF a -> State (Model, EffectL ()) a
 parseMixturesStoreApiF (LoadMixturesRequest next) = do
   return (next ())
   
-parseMixturesStoreApiF (LoadMixtureRequest mid next) = do
+parseMixturesStoreApiF (LoadMixtureRequest _mid next) = do
   return (next ())
   
-parseMixturesStoreApiF (StoreMixtureRequest mid m next) = do
+parseMixturesStoreApiF (StoreMixtureRequest _mid _mixture next) = do
   return (next ())
 
 
@@ -38,20 +38,20 @@ parseMixturesStoreEventL :: MixturesStoreEventL a -> State (Model, EffectL ()) a
 parseMixturesStoreEventL = foldFree parseMixturesStoreEventF
 
 parseMixturesStoreEventF :: MixturesStoreEventF a -> State (Model, EffectL ()) a
-parseMixturesStoreEventF (MixturesLoaded ms next) = do
+parseMixturesStoreEventF (MixturesLoaded _ms next) = do
   return (next ())
 
-parseMixturesStoreEventF (LoadMixturesFailure err next) = do
+parseMixturesStoreEventF (LoadMixturesFailure _err next) = do
   return (next ())
 
-parseMixturesStoreEventF (MixtureLoaded mid m next) = do
+parseMixturesStoreEventF (MixtureLoaded _mid _mixture next) = do
   return (next ())
 
-parseMixturesStoreEventF (LoadMixtureFailure mid err next) = do
+parseMixturesStoreEventF (LoadMixtureFailure _mid _err next) = do
   return (next ())
 
-parseMixturesStoreEventF (MixtureStored mid m next) = do
+parseMixturesStoreEventF (MixtureStored _mid _mixture next) = do
   return (next ())
 
-parseMixturesStoreEventF (StoreMixtureFailure mid m err next) = do
+parseMixturesStoreEventF (StoreMixtureFailure _mid _mixture _err next) = do
   return (next ())

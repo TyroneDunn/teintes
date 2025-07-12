@@ -56,20 +56,20 @@ parsePigmentsStoreEventL :: PigmentsStoreEventL a -> State (Model, EffectL ()) a
 parsePigmentsStoreEventL = foldFree parsePigmentsStoreEventF
 
 parsePigmentsStoreEventF :: PigmentsStoreEventF a -> State (Model, EffectL ()) a
-parsePigmentsStoreEventF (PigmentLoaded pid pigment next) = do
+parsePigmentsStoreEventF (PigmentLoaded _pid _pigment next) = do
   return (next ())
 
-parsePigmentsStoreEventF (LoadPigmentFailure pid err next) = do
+parsePigmentsStoreEventF (LoadPigmentFailure _pid _err next) = do
   return (next ())
 
-parsePigmentsStoreEventF (PigmentsLoaded pigments next) = do
+parsePigmentsStoreEventF (PigmentsLoaded _pigments next) = do
   return (next ())
 
-parsePigmentsStoreEventF (LoadPigmentsFailure err next) = do
+parsePigmentsStoreEventF (LoadPigmentsFailure _err next) = do
   return (next ())
 
-parsePigmentsStoreEventF (PigmentStored pid pigment next) = do
+parsePigmentsStoreEventF (PigmentStored _pid _pigment next) = do
   return (next ())
 
-parsePigmentsStoreEventF (StorePigmentFailure pid pigment error next) = do
+parsePigmentsStoreEventF (StorePigmentFailure _pid _pigment _error next) = do
   return (next ())

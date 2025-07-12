@@ -27,15 +27,15 @@ interpretPigmentsStoreControlF (LoadPigments next) = do
   putStrLn "[DEBUG] - Effect - Pigments Store Control - Load Pigments"
   pure (next (success empty))
 
-interpretPigmentsStoreControlF (LoadPigment pid next) = do
+interpretPigmentsStoreControlF (LoadPigment _pid next) = do
   putStrLn "[DEBUG] - Effect - Pigments Store Control - Load Pigment"
   let pigment = Pigment " "  " "  " "  " "
   pure (next (success pigment))
 
-interpretPigmentsStoreControlF (StorePigment pid p next) = do
+interpretPigmentsStoreControlF (StorePigment _pid _pigment next) = do
   putStrLn "[DEBUG] - Effect - Pigments Store Control - Store Pigment"
   pure (next (success ()))
 
-interpretPigmentsStoreControlF (CheckPigmentExists pid next) = do
+interpretPigmentsStoreControlF (CheckPigmentExists _pid next) = do
   putStrLn "[DEBUG] - Effect - Pigments Store Control - Check Pigment Exists"
   pure (next (success True))

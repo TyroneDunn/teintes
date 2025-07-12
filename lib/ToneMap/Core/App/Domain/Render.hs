@@ -7,4 +7,4 @@ import ToneMap.Core.Pigments.Domain ( PigmentsRenderRequestData(..) )
 data RenderRequestData
   = RenderError Error
   | RenderPigmentsData PigmentsRenderRequestData
-  | RenderModel (Maybe Model) Model
+  | RenderModel Model

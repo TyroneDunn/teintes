@@ -1,10 +1,10 @@
-module Core.Colours.Domain
-  ( module Core.Colours.Domain.Colour
-  , module Core.Colours.Domain.Map
-  , module Core.Colours.Domain.Store
-  , module Core.Colours.Domain.Error ) where
+module ToneMap.Core.Colours.Domain
+  ( module ToneMap.Core.Colours.Domain.Colour
+  , module ToneMap.Core.Colours.Domain.Map
+  , module ToneMap.Core.Colours.Domain.Store
+  , module ToneMap.Core.Colours.Domain.Error ) where
 
-import Core.Colours.Domain.Colour
-import Core.Colours.Domain.Map
-import Core.Colours.Domain.Store
-import Core.Colours.Domain.Error
+import ToneMap.Core.Colours.Domain.Colour
+import ToneMap.Core.Colours.Domain.Map
+import ToneMap.Core.Colours.Domain.Store
+import ToneMap.Core.Colours.Domain.Error

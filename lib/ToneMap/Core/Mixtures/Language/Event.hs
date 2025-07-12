@@ -1,6 +1,6 @@
 module ToneMap.Core.Mixtures.Language.Event where
 
-import ToneMap.Core.App.Domain ( Error, ID, Result, StoreSchema(..) )
+import ToneMap.Core.App.Domain ( Error, ID, StoreSchema(..) )
 import ToneMap.Core.Mixtures.Domain ( Mixture, MixturesMap )
 import Control.Monad.Free ( Free(..) )
 
@@ -54,3 +54,21 @@ instance Functor MixturesStoreEventF where
   fmap g (StoreMixtureFailure mid m err next) = StoreMixtureFailure mid m err (g . next)
 
 type MixturesStoreEventL = Free MixturesStoreEventF
+
+mixturesLoaded :: MixturesMap -> MixturesStoreEventL ()
+mixturesLoaded ms = Free (MixturesLoaded ms Pure)
+
+loadMixturesFailure :: Error -> MixturesStoreEventL ()
+loadMixturesFailure err = Free (LoadMixturesFailure err Pure)
+
+mixtureLoaded :: ID -> Mixture -> MixturesStoreEventL ()
+mixtureLoaded mid m = Free (MixtureLoaded mid m Pure)
+
+loadMixtureFailure :: ID -> Error -> MixturesStoreEventL ()
+loadMixtureFailure mid err = Free (LoadMixtureFailure mid err Pure)
+
+mixtureStored :: ID -> Mixture -> MixturesStoreEventL ()
+mixtureStored mid m = Free (MixtureStored mid m Pure)
+
+storeMixtureFailure :: ID -> Mixture -> Error -> MixturesStoreEventL ()
+storeMixtureFailure mid m err = Free (StoreMixtureFailure mid m err Pure)

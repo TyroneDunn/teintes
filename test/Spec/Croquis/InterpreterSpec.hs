@@ -2,9 +2,8 @@
 module Spec.Croquis.InterpreterSpec where
 
 import ToneMap.Core.App.Domain ( Model(..) )
-import ToneMap.Core.App.Init ( provideInitSequence )
 import ToneMap.Core.App.Language ( parseEventL )
-import ToneMap.Core.App.Language.Event.Scripts ( requestTerminateApp )
+import ToneMap.Core.App.Language.Event.Scripts ( provideStdInitSequence, requestTerminateApp )
 import ToneMap.Croquis.Interpreter ( interpretEffectL )
 import Control.Monad.Free ( Free( Pure ) )
 import Control.Monad.State ( execState )
@@ -18,5 +17,5 @@ spec = do
       interpretEffectL effects
 
     it "should log provide init sequence script interpretation" do
-      let (_, effects) = execState (parseEventL provideInitSequence) (Model, Pure ())
+      let (_, effects) = execState (parseEventL provideStdInitSequence) (Model, Pure ())
       interpretEffectL effects

@@ -53,11 +53,10 @@ spec = do
           model `shouldBe` Model
           return ()
 
-{-
-  describe "interpretParsePigmentsDeclarationResult" do
+
+  describe "interpretPigmentsDeclarationEffects" do
     it "should interpret the pigments declaration parse result" do
-      let pigmentsDecl = pigments stdin
-          (_, effects) = execState (parsePigmentsDeclarationL pigmentsDecl) (Model, Pure ())
+      let pigmentsStoreDecl = declarePigmentsFileStore ""
+          (_, effects) = execState (parsePigmentsStoreDeclarationL pigmentsStoreDecl) (Model, Pure ())
       interpretEffectL effects
       return ()
--}

@@ -6,7 +6,9 @@ import ToneMap.Core.Mixtures.Language.Event
   ( MixturesStoreDeclarationL
   , MixturesStoreDeclarationF(..)
   , MixturesStoreApiL
-  , MixturesStoreApiF(..) )
+  , MixturesStoreApiF(..)
+  , MixturesStoreEventL
+  , MixturesStoreEventF(..) )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State )
 
@@ -32,11 +34,24 @@ parseMixturesStoreApiF (StoreMixtureRequest mid m next) = do
   return (next ())
 
 
-{-
 parseMixturesStoreEventL :: MixturesStoreEventL a -> State (Model, EffectL ()) a
 parseMixturesStoreEventL = foldFree parseMixturesStoreEventF
 
 parseMixturesStoreEventF :: MixturesStoreEventF a -> State (Model, EffectL ()) a
-parseMixturesStoreEventF () = do
+parseMixturesStoreEventF (MixturesLoaded ms next) = do
   return (next ())
--}
+
+parseMixturesStoreEventF (LoadMixturesFailure err next) = do
+  return (next ())
+
+parseMixturesStoreEventF (MixtureLoaded mid m next) = do
+  return (next ())
+
+parseMixturesStoreEventF (LoadMixtureFailure mid err next) = do
+  return (next ())
+
+parseMixturesStoreEventF (MixtureStored mid m next) = do
+  return (next ())
+
+parseMixturesStoreEventF (StoreMixtureFailure mid m err next) = do
+  return (next ())

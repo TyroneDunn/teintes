@@ -1,6 +1,7 @@
 module ToneMap.Core.App.Update where
 
 import ToneMap.Core.App.Domain ( Model, RenderRequestData(..) )
+import ToneMap.Core.App.EventChan ( EventChan )
 import ToneMap.Core.App.Language ( EventL, parseEventL, EffectL )
 import ToneMap.Core.App.Language.Event.Scripts ( requestRender )
 import Control.Concurrent ( threadDelay )
@@ -17,7 +18,6 @@ TODO - Define view generator, genView :: Model -> UI
          * Native UI
          * etc ...
 -}
-type EventChan = Chan (EventL ())
 
 updateLoop :: (EffectL () -> IO ()) -> Model -> EventChan -> IO ()
 updateLoop interpret model eventChan = do

@@ -1,12 +1,11 @@
-module Core.Mixtures.Domain.Store where
+module ToneMap.Core.Mixtures.Domain.Store where
 
-import Core.Mixtures.Domain.Mixture (Mixture)
-import Core.Mixtures.Domain.Map (MixtureMap)
-import Common.ID (ID)
-import Common.Result (Result)
+import ToneMap.Core.Mixtures.Domain.Mixture ( Mixture )
+import ToneMap.Core.Mixtures.Domain.Map ( MixturesMap )
+import ToneMap.Core.App.Domain ( ID, Result )
 
-data MixturesStore =
-  MixturesStore
+data MixturesStore
+  = MixturesStore
     { msGetMixtures   :: GetMixtures
     , msGetMixture    :: GetMixture
     , msAddMixture    :: AddMixture
@@ -15,7 +14,7 @@ data MixturesStore =
     , msMixtureExists :: MixtureExists
     }
 
-type GetMixtures   = IO (Result MixtureMap)
+type GetMixtures   = IO (Result MixturesMap)
 type GetMixture    = ID -> IO (Result (ID, Mixture))
 type AddMixture    = ID -> Mixture -> IO (Result ())
 type ModifyMixture = ID -> Mixture -> IO (Result ())

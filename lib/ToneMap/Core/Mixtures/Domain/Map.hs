@@ -1,38 +1,32 @@
-module Core.Mixtures.Domain.Map where
+module ToneMap.Core.Mixtures.Domain.Map where
 
-import Core.Mixtures.Domain.Mixture (Mixture)
-import Core.Mixtures.Domain.Error
-  ( mixtureNotFound
-  , mixtureAlreadyExists )
-import Common.ID (ID)
-import Common.Result
-  ( Result
-  , success
-  , failure
-  )
+import ToneMap.Core.Mixtures.Domain.Mixture (Mixture)
+import ToneMap.Core.Mixtures.Domain.Error ( mixtureNotFound, mixtureAlreadyExists )
+import ToneMap.Core.App.Domain ( ID, Result, success, failure )
+import Data.Map ( Map )
 import qualified Data.Map as M
 
-type MixtureMap = M.Map ID Mixture
+type MixturesMap = Map ID Mixture
 
-lookupMixture :: ID -> MixtureMap -> Result Mixture
+lookupMixture :: ID -> MixturesMap -> Result Mixture
 lookupMixture id ms =
   case M.lookup id ms of
     Nothing -> failure (mixtureNotFound id)
     Just m  -> success m 
 
-insertMixture :: ID -> Mixture -> MixtureMap -> Result MixtureMap
+insertMixture :: ID -> Mixture -> MixturesMap -> Result MixturesMap
 insertMixture id m ms =
   case M.lookup id ms of
     Just _  -> failure (mixtureAlreadyExists id)
     Nothing -> success (M.insert id m ms)
 
-updateMixture :: ID -> Mixture -> MixtureMap -> Result MixtureMap
+updateMixture :: ID -> Mixture -> MixturesMap -> Result MixturesMap
 updateMixture id m' ms =
   case M.lookup id ms of
     Nothing -> failure (mixtureNotFound id)
     Just m  -> success (M.update (const (Just m')) id ms)
 
-deleteMixture :: ID -> MixtureMap -> Result MixtureMap
+deleteMixture :: ID -> MixturesMap -> Result MixturesMap
 deleteMixture id ms =
   case M.lookup id ms of
     Nothing -> failure (mixtureNotFound id)

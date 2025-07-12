@@ -1,24 +1,21 @@
-module Core.Mixtures.Domain.Mixture where
+module ToneMap.Core.Mixtures.Domain.Mixture where
 
-import Common.ID (ID)
+import ToneMap.Core.App.Domain ( ID )
 
 type Mixture = [MixtureUnit]
 
 data MixtureUnitType
   = MUPigment ID
   | MUMixture ID
-  deriving (Eq,Show,Read)
+  deriving (Eq,Ord)
 
 getMUTypeID :: MixtureUnitType -> ID
 getMUTypeID (MUPigment id) = id
 getMUTypeID (MUMixture id) = id
 
-data MixtureUnit =
-  MixtureUnit
-    { muType     :: MixtureUnitType
-    , muQuantity :: Int
-    }
-  deriving (Eq,Show,Read)
+data MixtureUnit
+  = MixtureUnit { muType     :: MixtureUnitType
+                , muQuantity :: Int }
 
 simplify :: Mixture -> Mixture
 simplify [] = []

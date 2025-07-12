@@ -1,8 +1,8 @@
-module Core.Colours.Domain.Colour where
+module ToneMap.Core.Colours.Domain.Colour where
 
-import Common.ID (ID)
+import ToneMap.Core.App.Domain ( ID )
 
 data Colour
   = Pure ID
   | Impure ID
-  deriving (Eq, Show, Read)
+  deriving (Eq, Ord)

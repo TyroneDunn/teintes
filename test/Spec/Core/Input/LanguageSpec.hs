@@ -2,9 +2,9 @@
 module Spec.Core.Input.LanguageSpec where
 
 import ToneMap.Core.App.Domain ( Model(..) )
-import ToneMap.Core.App.Language.Effect.Scripts  -- ( assignInput )
 import ToneMap.Core.Input.Language
   ( input
+  , keyPressed
   , parseInputDeclarationL
   , parseInputApiL
   , parseInputEventL
@@ -15,7 +15,7 @@ import ToneMap.Croquis.Interpreter ( interpretEffectL )
 import Control.Monad.Free ( Free(..) )
 import Control.Monad.State ( execState )
 import System.IO ( stdin )
-import Test.Hspec
+import Test.Hspec ( Spec, describe, it, shouldBe )
 
 {- TODO:
 Define a method to test and ensure produced effects from parsing are as expected...  -}
@@ -53,12 +53,10 @@ spec = do
       return ()
 
 
-{- TODO
-Define parseInputEventL function
-
-data InputApiF next
-  = StartListeningRequest (() -> next)
-  | StopListeningRequest (() -> next)
-
-data InputEventF next 
-  = KeyPressed Char (() -> next)  -}
+  describe "parseInputEventL" do
+    it "should parse key pressed input event without exceptions" do
+      let inputEvent = keyPressed ' '
+          (model, _) = execState (parseInputEventL inputEvent) (Model, Pure ())
+      model `shouldBe` Model
+   -- effects `shouldBe` ...
+      return ()

@@ -1,4 +1,3 @@
-{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Pigments.Language.Effect where
 
 import ToneMap.Core.App.Domain ( ID, Result, StoreSchema )
@@ -9,7 +8,8 @@ data PigmentsStoreInitialisationF next
   = InitialisePigmentsStore StoreSchema (() -> next)
 
 instance Functor PigmentsStoreInitialisationF where
-  fmap g (InitialisePigmentsStore schema next) = InitialisePigmentsStore schema (g . next) 
+  fmap g (InitialisePigmentsStore schema next)
+    = InitialisePigmentsStore schema (g . next) 
 
 type PigmentsStoreInitialisationL = Free PigmentsStoreInitialisationF
 

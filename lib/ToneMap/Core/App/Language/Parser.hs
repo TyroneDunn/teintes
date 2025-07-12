@@ -7,7 +7,7 @@ import ToneMap.Core.App.Language.Effect.Scripts ( render, terminateApp, throwErr
 import qualified ToneMap.Core.Input.Language as Input
 import qualified ToneMap.Core.Output.Language as Output
 -- import qualified ToneMap.Core.Colours.Parser as Colours
--- import qualified ToneMap.Core.Mixtures.Language as Mixtures
+import qualified ToneMap.Core.Mixtures.Language as Mixtures
 import qualified ToneMap.Core.Pigments.Language as Pigments
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
@@ -60,6 +60,11 @@ parseEventF (ParsePigmentsStoreApiEvent script next) = do
 
 parseEventF (ParsePigmentsStoreEvent script next) = do
   result <- Pigments.parsePigmentsStoreEventL script
+  return (next result)  
+
+
+parseEventF (ParseMixturesStoreDeclaration script next) = do
+  result <- Mixtures.parseMixturesStoreDeclarationL script
   return (next result)  
 
 

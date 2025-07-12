@@ -43,3 +43,4 @@ instance Functor EffectF where
 
   fmap g (EvalPigmentsStoreInitialisation script next) = EvalPigmentsStoreInitialisation script (g . next)
   fmap g (EvalPigmentsStoreControl script next) = EvalPigmentsStoreControl script (g . next)
+

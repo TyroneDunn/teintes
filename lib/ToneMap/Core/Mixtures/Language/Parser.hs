@@ -2,7 +2,11 @@ module ToneMap.Core.Mixtures.Language.Parser where
 
 import ToneMap.Core.App.Domain.Model ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
-import ToneMap.Core.Mixtures.Language.Event ( MixturesStoreDeclarationL, MixturesStoreDeclarationF(..) )
+import ToneMap.Core.Mixtures.Language.Event
+  ( MixturesStoreDeclarationL
+  , MixturesStoreDeclarationF(..)
+  , MixturesStoreApiL
+  , MixturesStoreApiF(..) )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State )
 
@@ -14,5 +18,25 @@ parseMixturesStoreDeclarationF (DeclareStore schema next) = do
   return (next ())
   
 
-parseMixturesStoreApiL = undefined
-parseMixturesStoreEventL = undefined
+parseMixturesStoreApiL :: MixturesStoreApiL a -> State (Model, EffectL ()) a
+parseMixturesStoreApiL = foldFree parseMixturesStoreApiF
+
+parseMixturesStoreApiF :: MixturesStoreApiF a -> State (Model, EffectL ()) a
+parseMixturesStoreApiF (LoadMixturesRequest next) = do
+  return (next ())
+  
+parseMixturesStoreApiF (LoadMixtureRequest mid next) = do
+  return (next ())
+  
+parseMixturesStoreApiF (StoreMixtureRequest mid m next) = do
+  return (next ())
+
+
+{-
+parseMixturesStoreEventL :: MixturesStoreEventL a -> State (Model, EffectL ()) a
+parseMixturesStoreEventL = foldFree parseMixturesStoreEventF
+
+parseMixturesStoreEventF :: MixturesStoreEventF a -> State (Model, EffectL ()) a
+parseMixturesStoreEventF () = do
+  return (next ())
+-}

@@ -25,11 +25,11 @@ instance Functor InputApiF where
 
 type InputApiL = Free InputApiF
 
-startListeningRequest :: InputApiL ()
-startListeningRequest = Free (StartListeningRequest Pure)
+requestStartListening :: InputApiL ()
+requestStartListening = Free (StartListeningRequest Pure)
 
-stopListeningRequest :: InputApiL ()
-stopListeningRequest = Free (StopListeningRequest Pure)
+requestStopListening :: InputApiL ()
+requestStopListening = Free (StopListeningRequest Pure)
 
 
 data InputEventF next = KeyPressed Char (() -> next)

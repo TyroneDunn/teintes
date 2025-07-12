@@ -1,7 +1,7 @@
 {-# LANGUAGE GADTs #-}
 module ToneMap.Core.App.Language.Event where
 
-import ToneMap.Core.App.Domain ( Error, ID )
+import ToneMap.Core.App.Domain ( Error )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
 --import ToneMap.Core.Colours.LanguageEvent ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
 import ToneMap.Core.Mixtures.Language.Event ( MixturesStoreDeclarationL, MixturesStoreApiL, MixturesStoreEventL )

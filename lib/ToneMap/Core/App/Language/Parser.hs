@@ -67,6 +67,9 @@ parseEventF (ParseMixturesStoreDeclaration script next) = do
   result <- Mixtures.parseMixturesStoreDeclarationL script
   return (next result)  
 
+parseEventF (ParseMixturesStoreApiEvent script next) = do
+  result <- Mixtures.parseMixturesStoreApiL script
+  return (next result)  
 
 {- TODO - Define
    ParseColoursStoreEvent  (ColourEvent   a) (a -> next)

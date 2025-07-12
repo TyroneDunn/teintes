@@ -18,7 +18,6 @@ TODO - Define view generator, genView :: Model -> UI
          * Native UI
          * etc ...
 -}
-
 updateLoop :: (EffectL () -> IO ()) -> Model -> EventChan -> IO ()
 updateLoop interpret model eventChan = do
   writeChan eventChan (requestRender (RenderModel model))

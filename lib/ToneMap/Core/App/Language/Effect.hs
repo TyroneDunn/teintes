@@ -12,15 +12,20 @@ import ToneMap.Core.Pigments.Language.Effect
   ( PigmentsStoreInitialisationL, PigmentsStoreControlL )
 import Control.Monad.Free ( Free(..) )
 
+type EffectL = Free EffectF
+
 data EffectF next
   = DispatchEvent (EventL ()) (() -> next)
   | Render RenderRequestData (() -> next)
   | TerminateApp (() -> next)
   | ThrowError Error (() -> next)
+
   | forall a. EvalInputAssignment (InputAssignmentL a) (a -> next)
   | forall a. EvalInputControl (InputControlL a) (a -> next)
+
   | forall a. EvalOutputAssignment (OutputAssignmentL a) (a -> next)
   | forall a. EvalOutputControl (OutputControlL a) (a -> next)
+
   | forall a. EvalPigmentsStoreInitialisation (PigmentsStoreInitialisationL a) (a -> next)
   | forall a. EvalPigmentsStoreControl (PigmentsStoreControlL a) (a -> next)
 
@@ -29,11 +34,12 @@ instance Functor EffectF where
   fmap g (Render s next) = Render s (g . next)
   fmap g (TerminateApp next) = TerminateApp (g . next)
   fmap g (ThrowError e next) = ThrowError e (g . next)
+
   fmap g (EvalInputAssignment script next) = EvalInputAssignment script (g . next)
   fmap g (EvalInputControl script next) = EvalInputControl script (g . next)
+
   fmap g (EvalOutputAssignment script next) = EvalOutputAssignment script (g . next)
   fmap g (EvalOutputControl script next) = EvalOutputControl script (g . next)
+
   fmap g (EvalPigmentsStoreInitialisation script next) = EvalPigmentsStoreInitialisation script (g . next)
   fmap g (EvalPigmentsStoreControl script next) = EvalPigmentsStoreControl script (g . next)
-  
-type EffectL = Free EffectF

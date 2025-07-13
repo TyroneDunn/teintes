@@ -59,7 +59,12 @@ library
 
     -- Modules exported by the library.
     exposed-modules:  ToneMap.Core.App,
-                      
+                      ToneMap.Core.Colours,
+                      ToneMap.Core.Mixtures,
+                      ToneMap.Core.Pigments,
+                      ToneMap.Core.Input,
+                      ToneMap.Core.Output,
+
                       ToneMap.Core.Output.Domain,
                       ToneMap.Core.Output.Domain.CharGrid,
                       ToneMap.Core.Output.Language,

@@ -8,8 +8,6 @@ import ToneMap.Core.App.Language.Effect.Scripts
   , stopListening
   , terminateApp
   , unhandledEvent )
-import ToneMap.Core.App.Language.Event.Scripts
-  ( requestTerminateApp )
 import ToneMap.Core.Input.Language.Event
   ( InputDeclarationF(..)
   , InputDeclarationL

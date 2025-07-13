@@ -24,7 +24,7 @@ import Core.Mixtures.Domain
   , lookupMixture
   , updateMixture
   )
-import Data.File.Utils (fRead, fWrite)
+import Data.File.IO (fRead, fWrite)
 import Common.Result (Result, AppError(..))
 import Control.Monad.Trans.Except (ExceptT(..), runExceptT)
 import Control.Monad.Except

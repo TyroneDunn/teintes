@@ -12,7 +12,7 @@ import Common.Except (liftEither)
 import Common.Result (Result, AppError(..))
 import Control.Monad.Trans.Except (ExceptT(..), runExceptT)
 import Control.Monad.Except (throwError)
-import Data.File.Utils (fRead, fWrite)
+import Data.File.IO (fRead, fWrite)
 import Core.Colours.Domain
   ( Colour
   , ColoursStore(..)

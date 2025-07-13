@@ -11,7 +11,7 @@ module Data.File.Pigments.Store
 import Common.Except (liftEither)
 import Common.Result (Result, AppError(..))
 import Control.Monad.Trans.Except (ExceptT(..), runExceptT)
-import Data.File.Utils (fRead, fWrite)
+import Data.File.IO (fRead, fWrite)
 import Core.Pigments.Domain
   ( Pigment
   , GetPigments

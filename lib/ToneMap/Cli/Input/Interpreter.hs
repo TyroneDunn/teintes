@@ -14,7 +14,7 @@ interpretInputAssignmentF :: Runtime -> L.InputAssignmentF a -> IO a
 interpretInputAssignmentF
   (Runtime eventChan workerRefs)
   (L.AssignInput handle next) = do
-    putStrLn ("[DEBUG] - CLI.Input.Interpreter - Interpret Assign Input")
+    putStrLn ("[DEBUG] - Cli.Input.Interpreter - Interpret Assign Input")
     eInputWorker <- newInputWorker handle eventChan
     case eInputWorker of
       Right iw -> do putInputWorker workerRefs iw
@@ -44,7 +44,7 @@ interpretInputControlF
     case mInputWorker of
       Just (InputWorker _ requestVar)  -> do
         responseVar <- newEmptyMVar
-        putMVar requestVar (StartListening responseVar)
+        putMVar requestVar (StartListeningRequest responseVar)
         result <- takeMVar responseVar
      -- TODO - put result in event queue
         pure (next result)
@@ -58,7 +58,7 @@ interpretInputControlF
     case mInputWorker of
       Just (InputWorker _ requestVar)  -> do
         responseVar <- newEmptyMVar
-        putMVar requestVar (StopListening responseVar)
+        putMVar requestVar (StopListeningRequest responseVar)
         result <- takeMVar responseVar
      -- TODO - put result in event queue
         pure (next result)

@@ -1,9 +1,10 @@
 module ToneMap.Core.App
-  ( module ToneMap.Core.App.Language.Effect
-  , module ToneMap.Core.App.Language.Event
-  , module ToneMap.Core.App.Language.Parser
-  ) where
+  ( module ToneMap.Core.App.Domain
+  , module ToneMap.Core.App.EventChan
+  , module ToneMap.Core.App.Language
+  , module ToneMap.Core.App.Update ) where
 
-import ToneMap.Core.App.Language.Effect
-import ToneMap.Core.App.Language.Event
-import ToneMap.Core.App.Language.Parser
+import ToneMap.Core.App.Domain
+import ToneMap.Core.App.EventChan
+import ToneMap.Core.App.Language
+import ToneMap.Core.App.Update

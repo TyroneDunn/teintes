@@ -69,6 +69,9 @@ requestRender rd = Free (RenderRequest rd Pure)
 requestTerminateApp :: EventL ()
 requestTerminateApp = Free (TerminateAppRequest Pure)
 
+initialiseCli :: EventL ()
+initialiseCli = provideStdInitSequence
+
 provideStdInitSequence :: EventL ()
 provideStdInitSequence = do
   provideStdIO

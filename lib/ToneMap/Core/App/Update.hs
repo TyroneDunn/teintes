@@ -25,5 +25,5 @@ updateLoop interpret model eventChan = do
 --tuiView = genTuiView newModel :: TuiView
 --writeChan eventChan (requestPutView tuiView)  
   interpret effects
-  threadDelay 1000000
+  threadDelay 1000
   updateLoop interpret model' eventChan

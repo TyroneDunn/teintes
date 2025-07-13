@@ -1,9 +1,10 @@
 module Main where
 
-import ToneMap.Core.App.Domain ( Model(..) )
-import ToneMap.Core.App.EventChan ( (<+) )
-import ToneMap.Core.App.Update ( updateLoop )
-import ToneMap.Core.App.Language.Event.Scripts ( provideStdInitSequence )
+import ToneMap.Core.App
+  ( Model(..)
+  , (<+)
+  , updateLoop
+  , provideStdInitSequence )
 import ToneMap.Croquis.Interpreter ( interpretEffectL )
 import Control.Concurrent.Chan ( newChan )
 

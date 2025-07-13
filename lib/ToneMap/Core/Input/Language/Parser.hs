@@ -4,9 +4,9 @@ import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
   ( assignInput
-  , dispatchEvent
   , startListening
   , stopListening
+  , terminateApp
   , unhandledEvent )
 import ToneMap.Core.App.Language.Event.Scripts
   ( requestTerminateApp )
@@ -52,7 +52,7 @@ parseInputEventF :: InputEventF a -> State (Model, EffectL ()) a
 parseInputEventF (KeyPressed c next)
   | c `elem` "qQ" = do
       (model, effects) <- get
-      put (model, effects >> dispatchEvent requestTerminateApp)
+      put (model, effects >> terminateApp)
       return (next ())
   | otherwise     = do
       (model, effects) <- get

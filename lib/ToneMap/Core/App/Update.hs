@@ -1,11 +1,10 @@
 module ToneMap.Core.App.Update where
 
 import ToneMap.Core.App.Domain ( Model, RenderRequestData(..) )
-import ToneMap.Core.App.EventChan ( EventChan )
+import ToneMap.Core.App.EventChan ( EventChan, readChan, writeChan )
 import ToneMap.Core.App.Language ( parseEventL, EffectL )
 import ToneMap.Core.App.Language.Event.Scripts ( requestRender )
 import Control.Concurrent ( threadDelay )
-import Control.Concurrent.Chan ( readChan, writeChan )
 import Control.Monad.Free ( Free(..) )
 import Control.Monad.State ( execState )
 

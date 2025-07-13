@@ -2,9 +2,10 @@ module Main where
 
 import ToneMap.Core.App
   ( Model(..)
-  , writeChan
+  , provideStdInitSequence 
   , updateLoop
-  , provideStdInitSequence )
+  , writeChan )
+  
 --import ToneMap.Croquis.Interpreter ( interpretEffectL )
 import ToneMap.Cli.Interpreter ( interpretEffectL )
 import ToneMap.Cli.Runtime ( Runtime(..), newRuntime )

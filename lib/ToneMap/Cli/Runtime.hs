@@ -14,17 +14,17 @@ data Runtime
 newRuntime :: IO Runtime
 newRuntime = do
   eventChan <- newChan
-  inputWorkerVar  <- newEmptyMVar
+  inputWorkerVar <- newEmptyMVar
   outputWorkerVar <- newEmptyMVar
   let workerRefs = WorkerRefs
                      inputWorkerVar
                      outputWorkerVar
   pure (Runtime eventChan workerRefs)
 
-data WorkerRefs = WorkerRefs
-  { wrInputWorker  :: MVar InputWorker
-  , wrOutputWorker :: MVar CliOutputWorker
---  , wrColoursStoreWorker  :: MVar ColoursStoreWorkerRef
---  , wrMixturesStoreWorker :: MVar MixturesStoreWorkerRef
---  , wrPigmentsStoreWorker :: MVar PigmentsStoreWorkerRef
-  }
+data WorkerRefs
+  = WorkerRefs { wrInputWorker  :: MVar InputWorker
+               , wrOutputWorker :: MVar CliOutputWorker
+--             , wrColoursStoreWorker  :: MVar ColoursStoreWorkerRef
+--             , wrMixturesStoreWorker :: MVar MixturesStoreWorkerRef
+--             , wrPigmentsStoreWorker :: MVar PigmentsStoreWorkerRef
+               }

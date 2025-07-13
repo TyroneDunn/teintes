@@ -1,18 +1,12 @@
 module Main where
 
-import ToneMap.Core.App
-  ( Model(..)
-  , provideStdInitSequence 
-  , updateLoop
-  , writeChan )
-  
---import ToneMap.Croquis.Interpreter ( interpretEffectL )
+import ToneMap.Core.App ( Model(..), initialiseCli, updateLoop, writeChan )
 import ToneMap.Cli.Interpreter ( interpretEffectL )
 import ToneMap.Cli.Runtime ( Runtime(..), newRuntime )
+--import ToneMap.Croquis.Interpreter ( interpretEffectL )
 
 main :: IO ()
 main = do
-  putStrLn "[DEBUG] - Main - Cli Interpreter Update Loop"
   runtime@(Runtime eventChan _) <- newRuntime
-  writeChan eventChan provideStdInitSequence
+  writeChan eventChan initialiseCli
   updateLoop (interpretEffectL runtime) Model eventChan 

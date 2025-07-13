@@ -11,58 +11,41 @@ interpretEffectL :: Runtime -> EffectL a -> IO a
 interpretEffectL runtime = foldFree (interpretEffectF runtime)
 
 interpretEffectF :: Runtime -> EffectF a -> IO a
-interpretEffectF
-  (Runtime _eventChan _)
-  (DispatchEvent _event next) = do
+interpretEffectF (Runtime _eventChan _) (DispatchEvent _event next) = do
     pure (next ())
 
-interpretEffectF
-  (Runtime _eventChan _)
-  (Render _ next) = do
+interpretEffectF (Runtime _eventChan _) (Render _ next) = do
     pure (next ())
 
-interpretEffectF
-  (Runtime _eventChan _)
-  (TerminateApp next) = do
+interpretEffectF (Runtime _eventChan _) (TerminateApp next) = do
     pure (next ())
 
-interpretEffectF
-  (Runtime _eventChan _)
-  (ThrowError _err next) = do
+interpretEffectF (Runtime _eventChan _) (ThrowError _err next) = do
     pure (next ())
 
-interpretEffectF
-  runtime
-  (EvalInputAssignment effect next) = do
+
+interpretEffectF runtime (EvalInputAssignment effect next) = do
     result <- interpretInputAssignmentL runtime effect
     pure (next result)
 
-interpretEffectF
-  runtime
-  (EvalInputControl effect next) = do
+interpretEffectF runtime (EvalInputControl effect next) = do
     result <- interpretInputControlL runtime effect
     pure (next result)
 
-interpretEffectF
-  runtime
-  (EvalOutputAssignment effect next) = do
+
+interpretEffectF runtime (EvalOutputAssignment effect next) = do
     result <- interpretOutputAssignmentL runtime effect
     pure (next result)
 
-interpretEffectF
-  runtime
-  (EvalOutputControl effect next) = do
+interpretEffectF runtime (EvalOutputControl effect next) = do
     result <- interpretOutputControlL runtime effect
     pure (next result)
     
-interpretEffectF
-  runtime
-  (EvalPigmentsStoreInitialisation effect next) = do
+
+interpretEffectF runtime (EvalPigmentsStoreInitialisation effect next) = do
     result <- interpretPigmentsStoreInitialisationL runtime effect
     pure (next result)
     
-interpretEffectF
-  runtime
-  (EvalPigmentsStoreControl effect next) = do
+interpretEffectF runtime (EvalPigmentsStoreControl effect next) = do
     result <- interpretPigmentsStoreControlL runtime effect
     pure (next result)

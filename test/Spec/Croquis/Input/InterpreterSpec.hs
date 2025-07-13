@@ -1,14 +1,10 @@
 {-# LANGUAGE BlockArguments #-}
 module Spec.Croquis.Input.InterpreterSpec where
 
-import ToneMap.Croquis.Input.Interpreter
-  ( interpretInputAssignmentL
-  , interpretInputControlL
-  )
-import ToneMap.Core.Input.Language
-  ( assignInput, startListening, stopListening )
-import ToneMap.Core.App.Domain ( Model(..) )
-import Test.Hspec
+import ToneMap.Core.App ( Model(..) )
+import ToneMap.Croquis.Input.Interpreter ( interpretInputAssignmentL, interpretInputControlL )
+import ToneMap.Core.Input.Language ( assignInput, startListening, stopListening )
+import Test.Hspec ( Spec, describe, it )
 import System.IO ( stdin )
 
 spec :: Spec

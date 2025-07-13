@@ -1,7 +1,7 @@
 {-# LANGUAGE BlockArguments #-}
 module Spec.Core.Input.LanguageSpec where
 
-import ToneMap.Core.App.Domain ( Model(..) )
+import ToneMap.Core.App ( Model(..) )
 import ToneMap.Core.Input.Language
   ( input
   , keyPressed

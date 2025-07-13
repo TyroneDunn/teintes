@@ -1,7 +1,7 @@
 {-# LANGUAGE BlockArguments #-}
 module Spec.Core.Output.LanguageSpec where
 
-import ToneMap.Core.App.Domain ( Model(..) )
+import ToneMap.Core.App ( Model(..) )
 import ToneMap.Core.Output.Language ( declareOutput, parseOutputDeclarationL )
 import ToneMap.Croquis.Interpreter ( interpretEffectL )
 import Control.Monad.Free ( Free(..) )

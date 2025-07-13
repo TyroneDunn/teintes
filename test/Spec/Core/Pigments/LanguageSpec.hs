@@ -1,7 +1,7 @@
 {-# LANGUAGE BlockArguments #-}
 module Spec.Core.Pigments.LanguageSpec where
 
-import ToneMap.Core.App.Domain ( Model(..), mkID )
+import ToneMap.Core.App ( Model(..), mkID )
 import ToneMap.Core.Pigments.Domain ( Pigment(..) )
 import ToneMap.Core.Pigments.Language
   ( parsePigmentsStoreDeclarationL

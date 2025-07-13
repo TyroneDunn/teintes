@@ -1,9 +1,9 @@
 {-# LANGUAGE BlockArguments #-}
 module Spec.Croquis.InterpreterSpec where
 
-import ToneMap.Core.App.Domain ( Model(..) )
-import ToneMap.Core.App.Language ( parseEventL )
-import ToneMap.Core.App.Language.Event.Scripts ( provideStdInitSequence, requestTerminateApp )
+import ToneMap.Core.App ( Model(..) )
+import ToneMap.Core.App ( parseEventL )
+import ToneMap.Core.App ( provideStdInitSequence, requestTerminateApp )
 import ToneMap.Croquis.Interpreter ( interpretEffectL )
 import Control.Monad.Free ( Free( Pure ) )
 import Control.Monad.State ( execState )

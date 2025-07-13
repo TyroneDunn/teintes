@@ -56,7 +56,12 @@ spec = do
   describe "parseInputEventL" do
     it "should parse key pressed input event without exceptions" do
       let inputEvent = keyPressed ' '
-          (model, _) = execState (parseInputEventL inputEvent) (Model, Pure ())
+          (model, effects) = execState (parseInputEventL inputEvent) (Model, Pure ())
+      interpretEffectL effects
       model `shouldBe` Model
-   -- effects `shouldBe` ...
-      return ()
+
+    it "should parse quit key pressed input event without exceptions" do
+      let inputEvent = keyPressed 'q'
+          (model, effects) = execState (parseInputEventL inputEvent) (Model, Pure ())
+      interpretEffectL effects
+      model `shouldBe` Model

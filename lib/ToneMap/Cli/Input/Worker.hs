@@ -21,7 +21,7 @@ type StopListeningResponse  = MVar ()
 
 
 -- TODO - Improve IO exception error handling
---      - Improve naming
+--      - Improve function naming
 newInputWorker :: Handle -> EventChan -> IO (Either Error InputWorker) 
 newInputWorker handle eventChan = do
   requestMVar <- newEmptyMVar
@@ -33,9 +33,9 @@ runInputWorker :: Handle -> MVar InputWorkerRequest -> EventChan -> MVar Stream 
 runInputWorker handle requestMVar eventChan kpsMVar = do
   mRequest <- tryTakeMVar requestMVar
   case mRequest of
-    Nothing  -> continue
     Just req -> do handleInputWorkerRequest req handle eventChan kpsMVar
                    continue
+    Nothing  -> continue
   where
     continue = do threadDelay 1000
                   runInputWorker handle requestMVar eventChan kpsMVar

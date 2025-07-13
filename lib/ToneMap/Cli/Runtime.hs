@@ -1,7 +1,7 @@
 module ToneMap.Cli.Runtime
   ( Runtime(..), WorkerRefs(..), newRuntime ) where
 
-import ToneMap.Cli.EventChan ( EventChan, newChan )
+import ToneMap.Core.App.EventChan ( EventChan, newChan )
 import ToneMap.Cli.Input.Worker ( InputWorker )
 import ToneMap.Cli.Output.Worker ( OutputWorker )
 import Control.Concurrent.MVar ( MVar, newEmptyMVar )
@@ -18,7 +18,7 @@ newRuntime = do
   let workerRefs = WorkerRefs
                      inputWorkerVar
                      outputWorkerVar
-  pure (Runtime eventChan workerRefs)
+  return (Runtime eventChan workerRefs)
 
 data WorkerRefs
   = WorkerRefs { wrInputWorker  :: MVar InputWorker

@@ -51,7 +51,7 @@ extra-doc-files:    CHANGELOG.md
 -- extra-source-files:
 
 common warnings
-    ghc-options: -Wall
+    ghc-options:    -Wall
 
 library
     -- Import common warning flags.
@@ -59,14 +59,7 @@ library
 
     -- Modules exported by the library.
     exposed-modules:  ToneMap.Core.App,
-                      ToneMap.Core.App.Domain,
-                      ToneMap.Core.App.Domain.Model,
-                      ToneMap.Core.App.EventChan,
-                      ToneMap.Core.App.Language,
-                      ToneMap.Core.App.Language.Event.Scripts,
-                      ToneMap.Core.App.Language.Effect.Scripts,
-                      ToneMap.Core.App.Update,
-
+                      
                       ToneMap.Core.Output.Domain,
                       ToneMap.Core.Output.Domain.CharGrid,
                       ToneMap.Core.Output.Language,
@@ -86,13 +79,22 @@ library
                       ToneMap.Croquis.Pigments.Interpreter,
 
     -- Modules included in this library but not exported.
-    other-modules:    ToneMap.Core.App.Domain.Error,
+    other-modules:    ToneMap.Core.App.EventChan,
+                      ToneMap.Core.App.Update,
+
+                      ToneMap.Core.App.Domain,
+                      ToneMap.Core.App.Domain.Error,
                       ToneMap.Core.App.Domain.ID,
+                      ToneMap.Core.App.Domain.Model,
                       ToneMap.Core.App.Domain.Render,
                       ToneMap.Core.App.Domain.Result,
                       ToneMap.Core.App.Domain.Store,
-                      ToneMap.Core.App.Language.Effect,
+
+                      ToneMap.Core.App.Language,
                       ToneMap.Core.App.Language.Event,
+                      ToneMap.Core.App.Language.Event.Scripts,
+                      ToneMap.Core.App.Language.Effect,
+                      ToneMap.Core.App.Language.Effect.Scripts,
                       ToneMap.Core.App.Language.Parser,
 
                       ToneMap.Core.Input.Language.Effect,

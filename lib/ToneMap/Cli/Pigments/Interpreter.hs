@@ -26,22 +26,13 @@ interpretPigmentsStoreControlL runtime script
 
 interpretPigmentsStoreControlF :: Runtime -> PigmentsStoreControlF a -> IO a
 interpretPigmentsStoreControlF runtime (LoadPigments next) = do
-  let ps = empty
-  return (next (success ps))
+  return (next (success empty))
 
 interpretPigmentsStoreControlF runtime (LoadPigment pid next) = do
-  let p = Pigment "" "" "" ""
-  return (next (success p))
+  return (next (success (Pigment "" "" "" "")))
 
 interpretPigmentsStoreControlF runtime (StorePigment pid p next) = do
   return (next (success ()))
 
 interpretPigmentsStoreControlF runtime (CheckPigmentExists pid next) = do
   return (next (success True))
-
-{-
-  = LoadPigments (Result PigmentsMap -> next)
-  | LoadPigment ID (Result Pigment -> next)
-  | StorePigment ID Pigment (Result () -> next)
-  | CheckPigmentExists ID (Result Bool -> next)
--}

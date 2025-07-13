@@ -1,11 +1,10 @@
 module ToneMap.Cli.Runtime
   ( Runtime(..), WorkerRefs(..), newRuntime ) where
 
-import ToneMap.Cli.EventChan ( EventChan )
+import ToneMap.Cli.EventChan ( EventChan, newChan )
 import ToneMap.Cli.Input.Worker ( InputWorker )
-import ToneMap.Cli.CliOutput.Worker ( CliOutputWorker )
+import ToneMap.Cli.Output.Worker ( OutputWorker )
 import Control.Concurrent.MVar ( MVar, newEmptyMVar )
-import Control.Concurrent.Chan ( newChan )
 
 data Runtime
   = Runtime { rtEventChan  :: EventChan

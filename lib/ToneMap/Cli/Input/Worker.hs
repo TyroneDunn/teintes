@@ -6,7 +6,7 @@ module ToneMap.Cli.Input.Worker
 import ToneMap.Core.App ( Error(..), EventChan, keyPressed, writeChan )
 import Control.Concurrent ( ThreadId, forkIO, killThread, threadDelay )
 import Control.Concurrent.MVar ( MVar, newEmptyMVar, putMVar, tryReadMVar, tryTakeMVar )
-import System.IO ( Handle, hGetChar )
+import System.IO ( Handle, BufferMode(NoBuffering), hGetChar, hSetBuffering, hSetEcho )
 
 data InputWorker = InputWorker
   { iwThreadId   :: ThreadId
@@ -65,20 +65,22 @@ runInputWorker hdl requestVar eventChan kpehVar = do
       threadDelay throttle
       cont
 
-data KeyPressEventHandler = KeyPressEventHandler
-  { kpehId :: ThreadId }
-
+data KeyPressEventHandler
+  = KeyPressEventHandler { kpehId :: ThreadId }
+ 
 newKeyPressEventHandler :: Handle -> EventChan -> IO KeyPressEventHandler
 newKeyPressEventHandler hdl eventChan = do
-  threadId <- forkIO (listenLoop hdl eventChan)
+  hSetBuffering hdl NoBuffering
+  hSetEcho hdl False
+  threadId <- forkIO listenLoop
   return (KeyPressEventHandler threadId)
   where
-    listenLoop :: Handle -> EventChan -> IO ()
-    listenLoop lHdl lEventChan = do
-      c <- hGetChar lHdl
-      writeChan lEventChan (keyPressed c)
-      putStrLn $ "[DEBUG] - Cli.Input.Worker - Key Pressed Event Handler - key pressed: '" ++ [c] ++ "'"
-      listenLoop hdl lEventChan
+    listenLoop :: IO ()
+    listenLoop = do
+      c <- hGetChar hdl
+      writeChan eventChan (keyPressed c)
+      -- putStrLn $ "[DEBUG] - Cli.Input.Worker - Key Pressed Event Handler - key pressed: '" ++ [c] ++ "'"
+      listenLoop
 
 stopListening :: KeyPressEventHandler -> IO ()
 stopListening kpeh = killThread tid

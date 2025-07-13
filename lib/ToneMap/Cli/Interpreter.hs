@@ -4,9 +4,7 @@ import ToneMap.Core.App.Language.Effect ( EffectL, EffectF(..) )
 import ToneMap.Cli.Runtime ( Runtime(..) )
 import ToneMap.Cli.Input.Interpreter ( interpretInputAssignmentL, interpretInputControlL )
 import ToneMap.Cli.Output.Interpreter ( interpretOutputAssignmentL, interpretOutputControlL )
-import ToneMap.Cli.Pigments.Interpreter
-  ( interpretPigmentsStoreInitialisationL
-  , interpretPigmentsStoreControlL )
+import ToneMap.Cli.Pigments.Interpreter ( interpretPigmentsStoreInitialisationL, interpretPigmentsStoreControlL )
 import Control.Monad.Free ( foldFree )
 import System.Exit ( exitSuccess )
 
@@ -22,7 +20,7 @@ interpretEffectF (Runtime _eventChan _) (Render _ next) = do
 
 interpretEffectF (Runtime _eventChan _) (TerminateApp next) = do
     putStrLn "[DEBUG] - Cli.Interpreter - Terminate App"
-    exitSuccess
+    _ <- exitSuccess
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (ThrowError _err next) = do

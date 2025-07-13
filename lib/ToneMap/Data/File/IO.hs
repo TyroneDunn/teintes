@@ -1,14 +1,13 @@
-module Data.File.Utils where
+module Data.File.IO where
 
-import Common.Result (Result, failure, success, AppError(..))
-import Control.Exception (IOException, try, displayException)
+import Common.Result ( Result, failure, success, AppError(..) )
+import Control.Exception ( IOException, try, displayException )
 import System.IO
   ( IOMode(ReadMode, WriteMode)
   , hClose
   , hGetContents'
   , hPutStrLn
-  , openFile
-  ) 
+  , openFile ) 
 
 fRead :: FilePath -> IO (Result String)
 fRead fp = do
@@ -29,4 +28,4 @@ fWrite fp d = do
     Right _ -> return (success ())
 
 fAppend :: FilePath -> String -> IO (Result ())
-fAppend fp d = undefined
+fAppend fp d = undefined  -- TODO - Define fAppend action

@@ -3,25 +3,26 @@ module ToneMap.Cli.Control
   ( Interpreter
   , startInterpreter
   , runInterpret
-  , stopInterpreter
-  ) where
+  , stopInterpreter ) where
 
 import ToneMap.Cli.Runtime
-import qualified ToneMap.Cli.Interpreter as I ( interpretEffectL )
-import ToneMap.Core.App.Language.Effect
+import ToneMap.Cli.Interpreter ( interpretEffectL )
+import ToneMap.Core.App ( EffectL )
 import Control.Concurrent
   ( ThreadId
   , forkIO
   , killThread
-  , threadDelay
-  )
+  , threadDelay )
 import Control.Concurrent.MVar
-  ( MVar, newEmptyMVar, takeMVar, tryTakeMVar, putMVar )
-
+  ( MVar
+  , newEmptyMVar
+  , takeMVar
+  , tryTakeMVar
+  , putMVar )
+  
 data Interpreter = Interpreter
   { irThreadId   :: ThreadId
-  , irRequestVar :: MVar InterpreterRequest
-  }
+  , irRequestVar :: MVar InterpreterRequest }
 
 data InterpreterRequest
   = forall a. Interpret (EffectL a) (InterpretResult a)

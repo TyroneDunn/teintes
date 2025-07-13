@@ -8,6 +8,7 @@ import ToneMap.Cli.Pigments.Interpreter
   ( interpretPigmentsStoreInitialisationL
   , interpretPigmentsStoreControlL )
 import Control.Monad.Free ( foldFree )
+import System.Exit ( exitSuccess )
 
 interpretEffectL :: Runtime -> EffectL a -> IO a
 interpretEffectL runtime = foldFree (interpretEffectF runtime)
@@ -20,6 +21,8 @@ interpretEffectF (Runtime _eventChan _) (Render _ next) = do
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (TerminateApp next) = do
+    putStrLn "[DEBUG] - Cli.Interpreter - Terminate App"
+    exitSuccess
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (ThrowError _err next) = do

@@ -59,25 +59,36 @@ library
 
     -- Modules exported by the library.
     exposed-modules:  ToneMap.Core.App,
+                      ToneMap.Core.Input,
+                      ToneMap.Core.Output,
                       ToneMap.Core.Colours,
                       ToneMap.Core.Mixtures,
                       ToneMap.Core.Pigments,
-                      ToneMap.Core.Input,
-                      ToneMap.Core.Output,
+
+                      ToneMap.Core.Input.Language,
 
                       ToneMap.Core.Output.Domain,
                       ToneMap.Core.Output.Domain.CharGrid,
                       ToneMap.Core.Output.Language,
-                      ToneMap.Core.Input.Language,
+
                       ToneMap.Core.Pigments.Domain,
                       ToneMap.Core.Pigments.Language,
 
-                      --ToneMap.Cli.EventChan,
-                      --ToneMap.Cli.CliOutput.Worker,
-                      --ToneMap.Cli.Interpreter,
-                      --ToneMap.Cli.Runtime,
-                      --ToneMap.Cli.Control,
-                      
+
+                      ToneMap.Cli.Control,
+                      ToneMap.Cli.Interpreter,
+                      ToneMap.Cli.Runtime,
+
+                      ToneMap.Cli.Input.Interpreter,
+                      ToneMap.Cli.Input.Worker,
+
+                      ToneMap.Cli.Output.Interpreter,
+                      ToneMap.Cli.Output.Worker,
+
+                      ToneMap.Cli.Pigments.Interpreter,
+                      ToneMap.Cli.Pigments.Worker,
+
+
                       ToneMap.Croquis.Interpreter,
                       ToneMap.Croquis.Input.Interpreter,
                       ToneMap.Croquis.Output.Interpreter,

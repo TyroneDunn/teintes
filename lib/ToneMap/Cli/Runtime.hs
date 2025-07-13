@@ -22,7 +22,7 @@ newRuntime = do
 
 data WorkerRefs
   = WorkerRefs { wrInputWorker  :: MVar InputWorker
-               , wrOutputWorker :: MVar CliOutputWorker
+               , wrOutputWorker :: MVar OutputWorker
 --             , wrColoursStoreWorker  :: MVar ColoursStoreWorkerRef
 --             , wrMixturesStoreWorker :: MVar MixturesStoreWorkerRef
 --             , wrPigmentsStoreWorker :: MVar PigmentsStoreWorkerRef

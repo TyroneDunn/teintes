@@ -3,8 +3,7 @@ module ToneMap.Cli.Input.Worker
   , InputWorkerRequest(..)
   , newInputWorker ) where
 
-import ToneMap.Cli.EventChan ( EventChan )
-import ToneMap.Core.App.Domain ( Error(..) )
+import ToneMap.Core.App ( Error(..), EventChan, keyPressed, writeChan )
 import Control.Concurrent ( ThreadId, forkIO, killThread, threadDelay )
 import Control.Concurrent.MVar ( MVar, newEmptyMVar, putMVar, tryReadMVar, tryTakeMVar )
 import System.IO ( Handle, hGetChar )
@@ -77,8 +76,8 @@ newKeyPressEventHandler hdl eventChan = do
     listenLoop :: Handle -> EventChan -> IO ()
     listenLoop lHdl lEventChan = do
       c <- hGetChar lHdl
---      writeChan eventChan (keyPressed c)
-      putStrLn $ "[MOCK] - key pressesed: " ++ [c]
+      writeChan lEventChan (keyPressed c)
+      putStrLn $ "[DEBUG] - Cli.Input.Worker - Key Pressed Event Handler - key pressed: '" ++ [c] ++ "'"
       listenLoop hdl lEventChan
 
 stopListening :: KeyPressEventHandler -> IO ()

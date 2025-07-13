@@ -41,7 +41,7 @@ interpreterWorker runtime requestVar = do
   mRequest <- tryTakeMVar requestVar
   case mRequest of
     Just (Interpret script (InterpretResult resultVar)) -> do
-      res <- I.interpretEffectL runtime script
+      res <- interpretEffectL runtime script
       putMVar resultVar res
       threadDelay throttle
       interpreterWorker runtime requestVar

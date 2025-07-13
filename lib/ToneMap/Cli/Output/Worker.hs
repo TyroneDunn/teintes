@@ -1,6 +1,6 @@
 module ToneMap.Cli.Output.Worker where
 
-import ToneMap.Cli.EventChan ( EventChan )
+import ToneMap.Core.App ( EventChan )
 import ToneMap.Core.App.Domain ( Error )
 import ToneMap.Core.Output.Domain.Pos ( Pos )
 import ToneMap.Core.Output.Domain.CharGrid ( CharGrid, empty, diff )
@@ -21,7 +21,7 @@ type DisplayResponse = MVar ()
 newOutputWorker
   :: Handle
   -> EventChan
-  -> IO (Either Error CliOutputWorker) 
+  -> IO (Either Error OutputWorker) 
 newOutputWorker hdl eventChan = do
   requestVar <- newEmptyMVar
   threadId   <- forkIO $ runOutputWorker

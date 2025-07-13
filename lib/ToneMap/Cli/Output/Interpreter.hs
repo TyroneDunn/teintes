@@ -1,8 +1,8 @@
 module ToneMap.Cli.Output.Interpreter where
 
 import ToneMap.Cli.Runtime ( Runtime(..), WorkerRefs(..) )
-import ToneMap.Cli.CliOutput.Worker
-  ( CliOutputWorker(..), CliOutputWorkerRequest(..), newCliOutputWorker )
+import ToneMap.Cli.Output.Worker
+  ( OutputWorker(..), OutputWorkerRequest(..), newOutputWorker )
 import ToneMap.Core.App.Domain ( Error(..) , failure )
 import ToneMap.Core.Output.Domain ( View( CliView ) )
 import ToneMap.Core.Output.Language.Effect
@@ -26,13 +26,13 @@ interpretOutputAssignmentF :: Runtime -> OutputAssignmentF a -> IO a
 interpretOutputAssignmentF
   (Runtime eventChan workerRefs)
   (AssignOutput handle next) = do
-    eOutputWorker <- newCliOutputWorker handle eventChan
+    eOutputWorker <- newOutputWorker handle eventChan
     case eOutputWorker of
       Left _err -> do return (next ()) -- TODO - dispatch error event to queue
       Right iw  -> do putOutputWorker workerRefs iw
                       return (next ())
 
-putOutputWorker :: WorkerRefs -> CliOutputWorker -> IO ()
+putOutputWorker :: WorkerRefs -> OutputWorker -> IO ()
 putOutputWorker workerRefs outputWorker = do
   let WorkerRefs { wrOutputWorker = owVar } = workerRefs
   mOw <- tryTakeMVar owVar
@@ -44,7 +44,7 @@ putOutputWorker workerRefs outputWorker = do
 
 interpretOutputControlL :: Runtime -> OutputControlL a -> IO a
 interpretOutputControlL runtime script
-  = foldFree (interpretOutputControl runtime) script
+  = foldFree (interpretOutputControlF runtime) script
 
 interpretOutputControlF :: Runtime -> OutputControlF a -> IO a
 interpretOutputControlF
@@ -52,7 +52,7 @@ interpretOutputControlF
   (PutView (CliView charGrid) next) = do
     mOutputWorker <- tryReadMVar outputWorkerRef
     case mOutputWorker of
-      Just (CliOutputWorker _ requestVar)  -> do
+      Just (OutputWorker _ requestVar)  -> do
         responseVar <- newEmptyMVar
         putMVar requestVar (Display charGrid responseVar)
         result <- takeMVar responseVar

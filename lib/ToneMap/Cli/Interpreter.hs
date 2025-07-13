@@ -4,7 +4,9 @@ import ToneMap.Core.App.Language.Effect ( EffectL, EffectF(..) )
 import ToneMap.Cli.Runtime ( Runtime(..) )
 import ToneMap.Cli.Input.Interpreter ( interpretInputAssignmentL, interpretInputControlL )
 import ToneMap.Cli.Output.Interpreter ( interpretOutputAssignmentL, interpretOutputControlL )
-import ToneMap.Cli.Pigments.Interpreter ( interpretPigmentsStoreControlL )
+import ToneMap.Cli.Pigments.Interpreter
+  ( interpretPigmentsStoreInitialisationL
+  , interpretPigmentsStoreControlL )
 import Control.Monad.Free ( foldFree )
 
 interpretEffectL :: Runtime -> EffectL a -> IO a

@@ -37,18 +37,17 @@ startInterpreter runtime = do
 
 interpreterWorker :: Runtime -> MVar InterpreterRequest -> IO ()
 interpreterWorker runtime requestVar = do
-  let throttle = 1000
   mRequest <- tryTakeMVar requestVar
   case mRequest of
     Just (Interpret script (InterpretResult resultVar)) -> do
       res <- interpretEffectL runtime script
       putMVar resultVar res
-      threadDelay throttle
-      interpreterWorker runtime requestVar
-    Nothing -> do
-      threadDelay throttle
-      interpreterWorker runtime requestVar
-
+      continue
+    Nothing -> continue
+  where
+    continue = do threadDelay 100
+                  interpreterWorker runtime requestVar
+    
 runInterpret :: Interpreter -> EffectL a -> IO a
 runInterpret (Interpreter _ requestVar) script = do
   resultVar <- newEmptyMVar

@@ -56,5 +56,5 @@ interpretOutputControlF
         responseVar <- newEmptyMVar
         putMVar requestVar (Display charGrid responseVar)
         result <- takeMVar responseVar
-        pure (next ((Right result)))
-      Nothing -> pure (next (failure (ResourceNotFound "Output worker not defined.")))
+        pure (next ())
+      Nothing -> pure (next ())

@@ -46,10 +46,10 @@ interpretInputControlF
         responseVar <- newEmptyMVar
         putMVar requestVar (StartListeningRequest responseVar)
         result <- takeMVar responseVar
-     -- TODO - put result in event queue
+     -- TODO - Put result in event queue
         pure (next result)
       Nothing -> pure (next ())
-              -- pure (next (failure (ResourceNotFound "Input worker not defined.")))
+              -- TODO - Dispatch Input worker failed assignment error
 
 interpretInputControlF
   (Runtime _eventChan (WorkerRefs inputWorkerRef _))
@@ -63,4 +63,4 @@ interpretInputControlF
      -- TODO - put result in event queue
         pure (next result)
       Nothing -> pure (next ())
-              -- pure (next (failure (ResourceNotFound "Input worker not defined."))) -- replace with event error handling
+              -- TODO - Dispatch Input worker failed termination error

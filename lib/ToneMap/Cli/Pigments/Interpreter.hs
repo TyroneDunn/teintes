@@ -1,8 +1,8 @@
 module ToneMap.Cli.Pigments.Interpreter where
 
 import ToneMap.Cli.Runtime ( Runtime )
-import ToneMap.Core.App ( Error(..), failure, success )
-import ToneMap.Core.Pigments.Domain ( Pigment(..), PigmentsMap )
+import ToneMap.Core.App ( success )
+import ToneMap.Core.Pigments.Domain ( Pigment(..) )
 import ToneMap.Core.Pigments.Language.Effect
   ( PigmentsStoreControlL
   , PigmentsStoreControlF(..)
@@ -16,7 +16,7 @@ interpretPigmentsStoreInitialisationL runtime script
   = foldFree (interpretPigmentsStoreInitialisationF runtime) script
 
 interpretPigmentsStoreInitialisationF :: Runtime -> PigmentsStoreInitialisationF a -> IO a
-interpretPigmentsStoreInitialisationF runtime (InitialisePigmentsStore _schema next) = do
+interpretPigmentsStoreInitialisationF _runtime (InitialisePigmentsStore _schema next) = do
   return (next ())
 
 
@@ -25,14 +25,14 @@ interpretPigmentsStoreControlL runtime script
   = foldFree (interpretPigmentsStoreControlF runtime) script
 
 interpretPigmentsStoreControlF :: Runtime -> PigmentsStoreControlF a -> IO a
-interpretPigmentsStoreControlF runtime (LoadPigments next) = do
+interpretPigmentsStoreControlF _runtime (LoadPigments next) = do
   return (next (success empty))
 
-interpretPigmentsStoreControlF runtime (LoadPigment pid next) = do
+interpretPigmentsStoreControlF _runtime (LoadPigment _pid next) = do
   return (next (success (Pigment "" "" "" "")))
 
-interpretPigmentsStoreControlF runtime (StorePigment pid p next) = do
+interpretPigmentsStoreControlF _runtime (StorePigment _pid _p next) = do
   return (next (success ()))
 
-interpretPigmentsStoreControlF runtime (CheckPigmentExists pid next) = do
+interpretPigmentsStoreControlF _runtime (CheckPigmentExists _pid next) = do
   return (next (success True))

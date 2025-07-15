@@ -9,6 +9,7 @@ import qualified ToneMap.Core.Mixtures.Language.Event as Mixtures
 import ToneMap.Core.Pigments.Domain ( Pigment )
 import qualified ToneMap.Core.Pigments.Language.Event as Pigments
 import qualified ToneMap.Core.Input.Language.Event as Input
+import ToneMap.Core.Output.Domain ( CharGrid, View(..) )
 import qualified ToneMap.Core.Output.Language.Event as Output
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle, stdin, stdout )
@@ -70,17 +71,21 @@ requestTerminateApp :: EventL ()
 requestTerminateApp = Free (TerminateAppRequest Pure)
 
 initialiseCli :: EventL ()
-initialiseCli = provideStdInitSequence
+initialiseCli = do
+  declareFileStores
+  declareStdIo
 
-provideStdInitSequence :: EventL ()
-provideStdInitSequence = do
-  provideStdIO
-  requestStartListening
+declareFileStores :: EventL ()
+declareFileStores = do
+  declareColoursFileStore  "data/colours.dat"
+  declareMixturesFileStore "data/mixtures.dat"
+  declarePigmentsFileStore "data/pigments.dat"
 
-provideStdIO :: EventL ()
-provideStdIO = do
+declareStdIo :: EventL ()
+declareStdIo = do
+  output stdout 500 300
   input stdin
-  output stdout
+  requestStartListening
 
 
 -- Input Events
@@ -98,8 +103,8 @@ keyPressed c = parseInputEvent (Input.keyPressed c)
 
 
 -- Output Events
-output :: Handle -> EventL ()
-output handle = parseOutputDecl (Output.declareOutput handle)
+output :: Handle -> Int -> Int -> EventL ()
+output handle w h = parseOutputDecl (Output.declareOutput handle w h)
 
 
 -- Colours Events

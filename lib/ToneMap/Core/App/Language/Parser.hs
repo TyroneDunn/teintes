@@ -1,9 +1,9 @@
 module ToneMap.Core.App.Language.Parser ( parseEventL ) where
 
-import ToneMap.Core.App.Domain ( Model )
+import ToneMap.Core.App.Domain ( Model, RenderRequestData(..) )
 import ToneMap.Core.App.Language.Event ( EventL, EventF(..) )
 import ToneMap.Core.App.Language.Effect ( EffectL )
-import ToneMap.Core.App.Language.Effect.Scripts ( render, terminateApp, throwError )
+import ToneMap.Core.App.Language.Effect.Scripts ( putView, render, terminateApp, throwError )
 import qualified ToneMap.Core.Input.Language as Input
 import qualified ToneMap.Core.Output.Language as Output
 import qualified ToneMap.Core.Colours.Language as Colours
@@ -19,6 +19,11 @@ parseEventF :: EventF a -> State (Model, EffectL ()) a
 parseEventF (ErrorOccurred err next) = do
   (model, effects) <- get
   put (model, effects >> throwError err)
+  return (next ())
+
+parseEventF (RenderRequest (RenderView view) next) = do
+  (model, effects) <- get
+  put (model, effects >> putView view)
   return (next ())
 
 parseEventF (RenderRequest rd next) = do

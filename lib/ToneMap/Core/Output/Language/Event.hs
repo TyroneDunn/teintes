@@ -11,5 +11,8 @@ instance Functor OutputDeclarationF where
 
 type OutputDeclarationL = Free OutputDeclarationF
 
-declareOutput :: Handle -> OutputDeclarationL ()
-declareOutput handle = Free (DeclareOutput handle Pure)
+-- TODO - Append canvas width and height
+type Height = Int
+type Width = Int
+declareOutput :: Handle -> Width -> Height ->  OutputDeclarationL ()
+declareOutput handle _w _h = Free (DeclareOutput handle Pure)

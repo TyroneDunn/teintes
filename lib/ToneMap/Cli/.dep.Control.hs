@@ -1,0 +1,66 @@
+{-# LANGUAGE GADTs #-}
+module ToneMap.Cli.Control
+  ( Interpreter
+  , startInterpreter
+  , runInterpret
+  , stopInterpreter ) where
+
+import ToneMap.Cli.Runtime
+import ToneMap.Cli.Interpreter ( interpretEffectL )
+import ToneMap.Core.App ( EffectL )
+import Control.Concurrent
+  ( ThreadId
+  , forkIO
+  , killThread
+  , threadDelay )
+import Control.Concurrent.MVar
+  ( MVar
+  , newEmptyMVar
+  , takeMVar
+  , tryTakeMVar
+  , putMVar )
+  
+data Interpreter = Interpreter
+  { irThreadId   :: ThreadId
+  , irRequestVar :: MVar InterpreterRequest }
+
+data InterpreterRequest
+  = forall a. Interpret (EffectL a) (InterpretResult a)
+
+newtype InterpretResult a = InterpretResult (MVar a)
+
+startInterpreter :: Runtime -> IO Interpreter
+startInterpreter runtime = do
+  requestVar <- newEmptyMVar
+  threadId   <- forkIO (interpreterWorker runtime requestVar)
+  pure (Interpreter threadId requestVar)
+
+interpreterWorker :: Runtime -> MVar InterpreterRequest -> IO ()
+interpreterWorker runtime requestVar = do
+  mRequest <- tryTakeMVar requestVar
+  case mRequest of
+    Just (Interpret script (InterpretResult resultVar)) -> do
+      res <- interpretEffectL runtime script
+      putMVar resultVar res
+      continue
+    Nothing -> continue
+  where
+    continue = do threadDelay 100
+                  interpreterWorker runtime requestVar
+    
+runInterpret :: Interpreter -> EffectL a -> IO a
+runInterpret (Interpreter _ requestVar) script = do
+  resultVar <- newEmptyMVar
+  let interpretResult = InterpretResult resultVar
+  putMVar requestVar (Interpret script interpretResult)
+  result <- takeMVar resultVar
+  pure result
+
+stopInterpreter :: Interpreter -> Runtime -> IO ()
+stopInterpreter
+  (Interpreter interpreterThreadId _)
+  _runtime
+  = do
+      killThread interpreterThreadId
+      -- TODO - Stop all runtime worker threads
+      pure ()

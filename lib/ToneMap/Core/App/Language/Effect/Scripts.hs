@@ -1,12 +1,13 @@
 module ToneMap.Core.App.Language.Effect.Scripts where
 
-import ToneMap.Core.App.Domain ( Error(..), ID, RenderRequestData(..), Result, StoreSchema )
+import ToneMap.Core.App.Domain ( Error(..), ID, Model, RenderRequestData(..), Result, StoreSchema )
 import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL )
 import ToneMap.Core.App.Language.Event ( EventL )
 import ToneMap.Core.Input.Language.Effect ( InputAssignmentL, InputControlL )
 import qualified ToneMap.Core.Input.Language.Effect as Input
-import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
+import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL, OutputControlL )
 import qualified ToneMap.Core.Output.Language.Effect as Output
+import ToneMap.Core.Output.Domain ( View )
 import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment, PigmentsRenderRequestData(..) ) 
 import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreInitialisationL, PigmentsStoreControlL )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
@@ -35,25 +36,31 @@ unhandledEvent = throwError UnhandledEvent
 render :: RenderRequestData -> EffectL ()
 render rd = Free (Render rd Pure)
 
+renderError :: Error -> EffectL ()
+renderError = render . RenderError
+
+renderModel :: Model -> EffectL ()
+renderModel = render . RenderModel
+
+renderView :: View -> EffectL ()
+renderView = render . RenderView
+
 renderPigment :: Pigment -> EffectL ()
-renderPigment p = render (RenderPigmentsData (RequestPigmentRender p))
+renderPigment = render . RenderPigmentsData . RequestPigmentRender
 
 renderPigments :: PigmentsMap -> EffectL ()
-renderPigments ps = render (RenderPigmentsData (RequestPigmentsRender ps))
-
+renderPigments = render . RenderPigmentsData . RequestPigmentsRender
 
 
 -- Input
 evalInputAssignment :: InputAssignmentL a -> EffectL a
-evalInputAssignment script
-  = Free (EvalInputAssignment script Pure)
+evalInputAssignment script = Free (EvalInputAssignment script Pure)
 
 assignInput :: Handle -> EffectL ()
 assignInput handle = evalInputAssignment (Input.assignInput handle)
 
 evalInputControl :: InputControlL a -> EffectL a
-evalInputControl script
-  = Free (EvalInputControl script Pure)
+evalInputControl script = Free (EvalInputControl script Pure)
 
 startListening :: EffectL ()
 startListening = evalInputControl Input.startListening
@@ -70,18 +77,22 @@ evalOutputAssignment script
 assignOutput :: Handle -> EffectL ()
 assignOutput handle = evalOutputAssignment (Output.assignOutput handle)
 
+evalOutputControl :: OutputControlL a -> EffectL a
+evalOutputControl script = Free (EvalOutputControl script Pure)
+
+putView :: View -> EffectL ()
+putView view = evalOutputControl (Output.putView view)
+
 
 -- Pigments Store
 evalPigmentsStoreInitialisation :: PigmentsStoreInitialisationL a -> EffectL a
-evalPigmentsStoreInitialisation script
-  = Free (EvalPigmentsStoreInitialisation script Pure)
+evalPigmentsStoreInitialisation script = Free (EvalPigmentsStoreInitialisation script Pure)
 
 initPigmentsStore :: StoreSchema -> EffectL ()
 initPigmentsStore schema = evalPigmentsStoreInitialisation (PE.initPigmentsStore schema)
 
 evalPigmentsStoreControl :: PigmentsStoreControlL a -> EffectL a
-evalPigmentsStoreControl script
-  = Free (EvalPigmentsStoreControl script Pure)
+evalPigmentsStoreControl script = Free (EvalPigmentsStoreControl script Pure)
 
 loadPigments :: EffectL (Result PigmentsMap)
 loadPigments = evalPigmentsStoreControl (PE.loadPigments)
@@ -112,7 +123,6 @@ savePigment pid p = do
   case eresult of
     Left err -> throwError err
     Right _  -> renderPigment p
-
 
 
 -- ...

@@ -1,6 +1,7 @@
 module ToneMap.Cli.Interpreter where
 
 import ToneMap.Core.App.Language.Effect ( EffectL, EffectF(..) )
+import ToneMap.Core.App.Domain ( Error(..), RenderRequestData(..) )
 import ToneMap.Cli.Runtime ( Runtime(..) )
 import ToneMap.Cli.Input.Interpreter ( interpretInputAssignmentL, interpretInputControlL )
 import ToneMap.Cli.Output.Interpreter ( interpretOutputAssignmentL, interpretOutputControlL )
@@ -18,9 +19,22 @@ interpretEffectF (Runtime _eventChan _) (DispatchEvent _event next) = do
 interpretEffectF (Runtime _eventChan _) (Render _ next) = do
     pure (next ())
 
+interpretEffectF (Runtime _eventChan _) (Render (RenderModel _model) next) = do
+    putStrLn "[DEBUG] - Cli.Interpreter - Render Model"
+    pure (next ())
+
+interpretEffectF (Runtime _eventChan _) (Render (RenderView _view) next) = do
+    -- TODO - Dispatch event to output worker and interpreter
+    putStrLn "[DEBUG] - Cli.Interpreter - Render View"
+    pure (next ())
+
 interpretEffectF (Runtime _eventChan _) (TerminateApp next) = do
     putStrLn "[DEBUG] - Cli.Interpreter - Terminate App"
     _ <- exitSuccess
+    pure (next ())
+
+interpretEffectF (Runtime _eventChan _) (ThrowError UnhandledEvent next) = do
+    putStrLn "[DEBUG] - Cli.Interpreter - Error - Unhandled Event"
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (ThrowError _err next) = do

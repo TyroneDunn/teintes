@@ -1,7 +1,6 @@
 module ToneMap.Croquis.Output.Interpreter
   ( interpretOutputAssignmentL, interpretOutputControlL ) where
 
-import ToneMap.Core.App.Domain ( success )
 import ToneMap.Core.Output.Language
   ( OutputAssignmentF(..)
   , OutputAssignmentL
@@ -24,4 +23,4 @@ interpretOutputControlL = foldFree interpretOutputControlF
 interpretOutputControlF :: OutputControlF a -> IO a
 interpretOutputControlF (PutView _view next) = do
   putStrLn "[DEBUG] - Effect - Output Control - Put View"
-  pure (next (success ()))
+  pure (next ())

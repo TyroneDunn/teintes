@@ -14,30 +14,33 @@ interpretEffectL runtime = foldFree (interpretEffectF runtime)
 
 interpretEffectF :: Runtime -> EffectF a -> IO a
 interpretEffectF (Runtime _eventChan _) (DispatchEvent _event next) = do
+    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Dispatch Event"
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (Render _ next) = do
+    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Render"
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (Render (RenderModel _model) next) = do
-    putStrLn "[DEBUG] - Cli.Interpreter - Render Model"
+    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Render Model"
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (Render (RenderView _view) next) = do
     -- TODO - Dispatch event to output worker and interpreter
-    putStrLn "[DEBUG] - Cli.Interpreter - Render View"
+    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Render View"
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (TerminateApp next) = do
-    putStrLn "[DEBUG] - Cli.Interpreter - Terminate App"
+    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Terminate App"
     _ <- exitSuccess
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (ThrowError UnhandledEvent next) = do
-    putStrLn "[DEBUG] - Cli.Interpreter - Error - Unhandled Event"
+    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Error - Unhandled Event"
     pure (next ())
 
 interpretEffectF (Runtime _eventChan _) (ThrowError _err next) = do
+    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Error"
     pure (next ())
 
 

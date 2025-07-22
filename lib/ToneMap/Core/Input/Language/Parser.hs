@@ -9,8 +9,8 @@ import ToneMap.Core.App.Language.Effect.Scripts
   , terminateApp
   , unhandledEvent )
 import ToneMap.Core.Input.Language.Event
-  ( InputDeclarationF(..)
-  , InputDeclarationL
+  ( InputConfigurationF(..)
+  , InputConfigurationL
   , InputApiF(..)
   , InputApiL
   , InputEventF(..)
@@ -23,11 +23,11 @@ append e = do
   (model, effects) <- get
   put (model, effects >> e)
 
-parseInputDeclarationL :: InputDeclarationL a -> State (Model, EffectL ()) a
-parseInputDeclarationL = foldFree parseInputDeclarationF
+parseInputConfigurationL :: InputConfigurationL a -> State (Model, EffectL ()) a
+parseInputConfigurationL = foldFree parseInputConfigurationF
 
-parseInputDeclarationF :: InputDeclarationF a -> State (Model, EffectL ()) a
-parseInputDeclarationF (DeclareInput handle next) = do
+parseInputConfigurationF :: InputConfigurationF a -> State (Model, EffectL ()) a
+parseInputConfigurationF (ConfigureInput handle next) = do
   append (assignInput handle)
   return (next ())
 

@@ -8,8 +8,8 @@ import ToneMap.Core.App.Language.Effect.Scripts
   , displayPigments
   , savePigment )
 import ToneMap.Core.Pigments.Language.Event
-  ( PigmentsStoreDeclarationL
-  , PigmentsStoreDeclarationF(..)
+  ( PigmentsStoreConfigurationL
+  , PigmentsStoreConfigurationF(..)
   , PigmentsStoreApiL
   , PigmentsStoreApiF(..)
   , PigmentsStoreEventL
@@ -23,11 +23,11 @@ append e = do
   put (model, effects >> e)
 
 
-parsePigmentsStoreDeclarationL :: PigmentsStoreDeclarationL a -> State (Model, EffectL ()) a
-parsePigmentsStoreDeclarationL = foldFree parsePigmentsStoreDeclarationF
+parsePigmentsStoreConfigurationL :: PigmentsStoreConfigurationL a -> State (Model, EffectL ()) a
+parsePigmentsStoreConfigurationL = foldFree parsePigmentsStoreConfigurationF
 
-parsePigmentsStoreDeclarationF :: PigmentsStoreDeclarationF a -> State (Model, EffectL ()) a
-parsePigmentsStoreDeclarationF (DeclareStore schema next) = do
+parsePigmentsStoreConfigurationF :: PigmentsStoreConfigurationF a -> State (Model, EffectL ()) a
+parsePigmentsStoreConfigurationF (ConfigStore schema next) = do
   append (initPigmentsStore schema)
   return (next ())
 

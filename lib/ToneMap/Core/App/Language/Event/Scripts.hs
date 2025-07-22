@@ -83,7 +83,7 @@ declareFileStores :: EventL ()
 declareFileStores = do
   declareColoursFileStore  "data/colours.dat"
   declareMixturesFileStore "data/mixtures.dat"
-  declarePigmentsFileStore "data/pigments.dat"
+  configPigmentsFileStore "data/pigments.dat"
 
 configureStdIo :: EventL ()
 configureStdIo = do
@@ -140,8 +140,8 @@ requestStoreMixture mid mixture = parseMixturesStoreApiEvent (Mixtures.requestSt
 
 
 -- Pigments Events
-declarePigmentsFileStore :: FilePath -> EventL ()
-declarePigmentsFileStore fp = parsePigmentsStoreConfig (Pigments.configPigmentsFileStore fp)
+configPigmentsFileStore :: FilePath -> EventL ()
+configPigmentsFileStore fp = parsePigmentsStoreConfig (Pigments.configPigmentsFileStore fp)
 
 requestLoadPigments :: EventL ()
 requestLoadPigments = parsePigmentsStoreApiEvent Pigments.requestLoadPigments

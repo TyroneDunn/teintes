@@ -70,10 +70,10 @@ requestRender rd = Free (RenderRequest rd Pure)
 requestTerminateApp :: EventL ()
 requestTerminateApp = Free (TerminateAppRequest Pure)
 
-initialiseCli :: EventL ()
-initialiseCli = do
+configureStdCli :: EventL ()
+configureStdCli = do
   declareFileStores
-  initialiseStdIo
+  configureStdIo
 
 -- TODO - Improve naming, replace declare with config
 declareFileStores :: EventL ()
@@ -82,8 +82,8 @@ declareFileStores = do
   declareMixturesFileStore "data/mixtures.dat"
   declarePigmentsFileStore "data/pigments.dat"
 
-initialiseStdIo :: EventL ()
-initialiseStdIo = do
+configureStdIo :: EventL ()
+configureStdIo = do
   configureOutput stdout 500 300
   configureInput stdin
   requestStartListening

@@ -9,12 +9,14 @@ import ToneMap.Core.App.Language.Effect.Scripts
   , terminateApp
   , unhandledEvent )
 import ToneMap.Core.Input.Language.Event
-  ( InputConfigurationF(..)
+  ( InputL
+  , InputF(..)
   , InputConfigurationL
-  , InputApiF(..)
+  , InputConfigurationF(..)
   , InputApiL
-  , InputEventF(..)
-  , InputEventL )
+  , InputApiF(..)
+  , InputEventL
+  , InputEventF(..) )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
@@ -22,6 +24,24 @@ append :: EffectL () -> State (Model, EffectL ()) ()
 append e = do 
   (model, effects) <- get
   put (model, effects >> e)
+
+
+parseInputL :: InputL a -> State (Model, EffectL ()) a
+parseInputL = foldFree parseInputF
+
+parseInputF :: InputF a -> State (Model, EffectL ()) a
+parseInputF (ParseInputConfiguration script next) = do
+  result <- parseInputConfigurationL script
+  return (next result)
+
+parseInputF (ParseInputApiEvent script next) = do
+  result <- parseInputApiL script
+  return (next result)
+
+parseInputF (ParseInputEvent script next) = do
+  result <- parseInputEventL script
+  return (next result)
+
 
 parseInputConfigurationL :: InputConfigurationL a -> State (Model, EffectL ()) a
 parseInputConfigurationL = foldFree parseInputConfigurationF

@@ -18,13 +18,17 @@ import ToneMap.Core.Input.Language.Event
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
+append :: EffectL () -> State (Model, EffectL ()) ()
+append e = do 
+  (model, effects) <- get
+  put (model, effects >> e)
+
 parseInputDeclarationL :: InputDeclarationL a -> State (Model, EffectL ()) a
 parseInputDeclarationL = foldFree parseInputDeclarationF
 
 parseInputDeclarationF :: InputDeclarationF a -> State (Model, EffectL ()) a
 parseInputDeclarationF (DeclareInput handle next) = do
-  (model, effects) <- get
-  put (model, effects >> assignInput handle)
+  append (assignInput handle)
   return (next ())
 
 
@@ -33,13 +37,11 @@ parseInputApiL = foldFree parseInputApiF
 
 parseInputApiF :: InputApiF a -> State (Model, EffectL ()) a
 parseInputApiF (StartListeningRequest next) = do
-  (model, effects) <- get
-  put (model, effects >> startListening)
+  append startListening
   return (next ())
   
 parseInputApiF (StopListeningRequest next) = do
-  (model, effects) <- get
-  put (model, effects >> stopListening)
+  append stopListening
   return (next ())
 
 
@@ -49,10 +51,8 @@ parseInputEventL = foldFree parseInputEventF
 parseInputEventF :: InputEventF a -> State (Model, EffectL ()) a
 parseInputEventF (KeyPressed c next)
   | c `elem` "qQ" = do
-      (model, effects) <- get
-      put (model, effects >> terminateApp)
+      append terminateApp
       return (next ())
   | otherwise     = do
-      (model, effects) <- get
-      put (model, effects >> unhandledEvent)
+      append unhandledEvent
       return (next ())

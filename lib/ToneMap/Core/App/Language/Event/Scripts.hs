@@ -15,15 +15,18 @@ import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle, stdin, stdout )
 
 
--- Language
-parseInputDecl :: Input.InputConfigurationL () -> EventL ()
-parseInputDecl script = Free (ParseInputConfiguration script Pure)
+-- Language Domains
+parseInput :: Input.InputL () -> EventL ()
+parseInput script = Free (ParseInput script Pure)
+
+parseInputConfig :: Input.InputConfigurationL () -> EventL ()
+parseInputConfig script = parseInput (Input.parseInputConfiguration script)
 
 parseInputApi :: Input.InputApiL () -> EventL ()
-parseInputApi script = Free (ParseInputApiEvent script Pure)
+parseInputApi script = parseInput (Input.parseInputApiEvent script)
 
 parseInputEvent :: Input.InputEventL () -> EventL ()
-parseInputEvent script = Free (ParseInputEvent script Pure)
+parseInputEvent script = parseInput (Input.parseInputEvent script)
 
 
 parseOutputConfig :: Output.OutputConfigurationL () -> EventL ()
@@ -91,7 +94,7 @@ configureStdIo = do
 
 -- Input Events
 configureInput :: Handle -> EventL ()
-configureInput handle = parseInputDecl (Input.configInput handle)
+configureInput handle = parseInputConfig (Input.configInput handle)
 
 requestStartListening :: EventL ()
 requestStartListening = parseInputApi Input.requestStartListening

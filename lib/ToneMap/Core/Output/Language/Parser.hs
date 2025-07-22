@@ -7,11 +7,15 @@ import ToneMap.Core.Output.Language.Event ( OutputDeclarationL, OutputDeclaratio
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
+append :: EffectL () -> State (Model, EffectL ()) ()
+append e = do 
+  (model, effects) <- get
+  put (model, effects >> e)
+
 parseOutputDeclarationL :: OutputDeclarationL a -> State (Model, EffectL ()) a
 parseOutputDeclarationL script = foldFree parseOutputDeclarationF script
 
 parseOutputDeclarationF :: OutputDeclarationF a -> State (Model, EffectL ()) a
 parseOutputDeclarationF (DeclareOutput handle next) = do
-  (model, effects) <- get
-  put (model, effects >> assignOutput handle)
+  append (assignOutput handle)
   return (next ())

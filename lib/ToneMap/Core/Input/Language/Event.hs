@@ -1,7 +1,30 @@
+{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Input.Language.Event where
 
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
+
+type InputL = Free InputF
+
+data InputF next
+  = forall a. ParseInputConfiguration (InputConfigurationL a) (a -> next)
+  | forall a. ParseInputApiEvent (InputApiL a) (a -> next)
+  | forall a. ParseInputEvent (InputEventL a) (a -> next)
+
+instance Functor InputF where
+  fmap g (ParseInputConfiguration script next) = ParseInputConfiguration script (g . next)
+  fmap g (ParseInputApiEvent script next)      = ParseInputApiEvent script (g . next)
+  fmap g (ParseInputEvent script next)         = ParseInputEvent script (g . next)
+
+parseInputConfiguration :: InputConfigurationL a -> InputL a
+parseInputConfiguration script = Free (ParseInputConfiguration script Pure)
+
+parseInputApiEvent :: InputApiL a -> InputL a
+parseInputApiEvent script = Free (ParseInputApiEvent script Pure)
+
+parseInputEvent :: InputEventL a -> InputL a
+parseInputEvent script = Free (ParseInputEvent script Pure)
+
 
 type InputConfigurationL = Free InputConfigurationF
 

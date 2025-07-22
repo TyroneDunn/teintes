@@ -16,8 +16,8 @@ import System.IO ( Handle, stdin, stdout )
 
 
 -- Language
-parseInputDecl :: Input.InputDeclarationL () -> EventL ()
-parseInputDecl script = Free (ParseInputDeclaration script Pure)
+parseInputDecl :: Input.InputConfigurationL () -> EventL ()
+parseInputDecl script = Free (ParseInputConfiguration script Pure)
 
 parseInputApi :: Input.InputApiL () -> EventL ()
 parseInputApi script = Free (ParseInputApiEvent script Pure)
@@ -26,8 +26,8 @@ parseInputEvent :: Input.InputEventL () -> EventL ()
 parseInputEvent script = Free (ParseInputEvent script Pure)
 
 
-parseOutputDecl :: Output.OutputDeclarationL () -> EventL ()
-parseOutputDecl script = Free (ParseOutputDeclaration script Pure)
+parseOutputConfig :: Output.OutputConfigurationL () -> EventL ()
+parseOutputConfig script = Free (ParseOutputConfiguration script Pure)
 
 
 parseColoursStoreDecl :: Colours.ColoursStoreDeclarationL () -> EventL ()
@@ -73,24 +73,25 @@ requestTerminateApp = Free (TerminateAppRequest Pure)
 initialiseCli :: EventL ()
 initialiseCli = do
   declareFileStores
-  declareStdIo
+  initialiseStdIo
 
+-- TODO - Improve naming, replace declare with config
 declareFileStores :: EventL ()
 declareFileStores = do
   declareColoursFileStore  "data/colours.dat"
   declareMixturesFileStore "data/mixtures.dat"
   declarePigmentsFileStore "data/pigments.dat"
 
-declareStdIo :: EventL ()
-declareStdIo = do
-  output stdout 500 300
-  input stdin
+initialiseStdIo :: EventL ()
+initialiseStdIo = do
+  configureOutput stdout 500 300
+  configureInput stdin
   requestStartListening
 
 
 -- Input Events
-input :: Handle -> EventL ()
-input handle = parseInputDecl (Input.input handle)
+configureInput :: Handle -> EventL ()
+configureInput handle = parseInputDecl (Input.configInput handle)
 
 requestStartListening :: EventL ()
 requestStartListening = parseInputApi Input.requestStartListening
@@ -103,8 +104,8 @@ keyPressed c = parseInputEvent (Input.keyPressed c)
 
 
 -- Output Events
-output :: Handle -> Int -> Int -> EventL ()
-output handle w h = parseOutputDecl (Output.declareOutput handle w h)
+configureOutput :: Handle -> Int -> Int -> EventL ()
+configureOutput handle w h = parseOutputConfig (Output.configureOutput handle w h)
 
 
 -- Colours Events

@@ -4,10 +4,10 @@ import ToneMap.Core.App.Domain ( Model, RenderRequestData(..) )
 import ToneMap.Core.App.EventChan ( EventChan, readChan, writeChan )
 import ToneMap.Core.App.Language ( parseEventL, EffectL )
 import ToneMap.Core.App.Language.Event.Scripts ( requestRender )
+import ToneMap.Core.Output.Domain ( View(..) )
 import Control.Concurrent ( threadDelay )
 import Control.Monad.Free ( Free(..) )
 import Control.Monad.State ( execState )
-import ToneMap.Core.Output.Domain ( View(..) )
 
 updateLoop :: (EffectL () -> IO ()) -> Model -> EventChan -> IO ()
 updateLoop interpret model eventChan = do
@@ -16,7 +16,7 @@ updateLoop interpret model eventChan = do
       tuiView = genTuiView model'
   interpret effects
   writeChan eventChan (requestRender (RenderView tuiView))
-  threadDelay 1000
+  -- threadDelay 1000
   updateLoop interpret model' eventChan
 
 
@@ -33,4 +33,5 @@ genTuiView _model = CliView
  ,"                                                         We need to find                                                                         "
  ,"                                                         Cirse and Diana.                                                                        "
  ,"                                                                                                                                                 "
+ 
  ]

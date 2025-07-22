@@ -3,16 +3,16 @@ module ToneMap.Core.Output.Language.Event where
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
-data OutputDeclarationF next
-  = DeclareOutput Handle (() -> next)
+type OutputConfigurationL = Free OutputConfigurationF
 
-instance Functor OutputDeclarationF where
-  fmap g (DeclareOutput h next) = DeclareOutput h (g . next) 
+data OutputConfigurationF next = ConfigureOutput Handle (() -> next)
 
-type OutputDeclarationL = Free OutputDeclarationF
+instance Functor OutputConfigurationF where
+  fmap g (ConfigureOutput h next) = ConfigureOutput h (g . next) 
 
--- TODO - Append canvas width and height
+configureOutput :: Handle -> Width -> Height -> OutputConfigurationL ()
+configureOutput handle _w _h = Free (ConfigureOutput handle Pure)
+
+-- TODO - Move to Output.Domain module
 type Height = Int
 type Width = Int
-declareOutput :: Handle -> Width -> Height ->  OutputDeclarationL ()
-declareOutput handle _w _h = Free (DeclareOutput handle Pure)

@@ -4,16 +4,17 @@ import ToneMap.Core.App.Domain ( Error, ID, StoreSchema(..) )
 import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
 import Control.Monad.Free ( Free(..) )
 
-data PigmentsStoreDeclarationF next
-  = DeclareStore StoreSchema (() -> next)
+type PigmentsStoreConfigurationL = Free PigmentsStoreConfigurationF
 
-instance Functor PigmentsStoreDeclarationF where
-  fmap g (DeclareStore schema next) = DeclareStore schema (g . next)
+configPigmentsFileStore :: FilePath -> PigmentsStoreConfigurationL ()
+configPigmentsFileStore filePath = Free (ConfigStore (FileStoreSchema filePath) Pure)
 
-type PigmentsStoreDeclarationL = Free PigmentsStoreDeclarationF
+data PigmentsStoreConfigurationF next
+  = ConfigStore StoreSchema (() -> next)
 
-declarePigmentsFileStore :: FilePath -> PigmentsStoreDeclarationL ()
-declarePigmentsFileStore filePath = Free (DeclareStore (FileStoreSchema filePath) Pure)
+instance Functor PigmentsStoreConfigurationF where
+  fmap g (ConfigStore schema next) = ConfigStore schema (g . next)
+
 
 
 data PigmentsStoreApiF next

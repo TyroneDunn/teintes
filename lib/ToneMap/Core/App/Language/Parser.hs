@@ -76,14 +76,18 @@ parseEventF (ParseMixturesStoreEvent script next) = do
   return (next result)  
 
 
-parseEventF (ParsePigmentsStoreDeclaration script next) = do
-  result <- Pigments.parsePigmentsStoreDeclarationL script
-  return (next result)  
+parseEventF (ParsePigmentsStore script next) = do
+  result <- Pigments.parsePigmentsStoreL script
+  return (next result)
+
+parseEventF (ParsePigmentsStoreConfiguration script next) = do
+  result <- Pigments.parsePigmentsStoreConfigurationL script
+  return (next result)
 
 parseEventF (ParsePigmentsStoreApiEvent script next) = do
   result <- Pigments.parsePigmentsStoreApiL script
-  return (next result)  
+  return (next result)
 
 parseEventF (ParsePigmentsStoreEvent script next) = do
   result <- Pigments.parsePigmentsStoreEventL script
-  return (next result)  
+  return (next result)

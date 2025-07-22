@@ -40,8 +40,8 @@ parseEventF (TerminateAppRequest next) = do
   return (next ())
 
 
-parseEventF (ParseInputDeclaration inputDeclL next) = do
-  result <- Input.parseInputDeclarationL inputDeclL
+parseEventF (ParseInputConfiguration inputConfigL next) = do
+  result <- Input.parseInputConfigurationL inputConfigL
   return (next result)
 
 parseEventF (ParseInputApiEvent inputApiL next) = do
@@ -53,8 +53,8 @@ parseEventF (ParseInputEvent inputEventL next) = do
   return (next result)
 
 
-parseEventF (ParseOutputDeclaration outputDeclL next) = do
-  result <- Output.parseOutputDeclarationL outputDeclL
+parseEventF (ParseOutputConfiguration outputConfigL next) = do
+  result <- Output.parseOutputConfigurationL outputConfigL
   return (next result)
 
 

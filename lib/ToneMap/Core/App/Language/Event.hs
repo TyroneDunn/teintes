@@ -3,8 +3,8 @@ module ToneMap.Core.App.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error )
 import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
-import ToneMap.Core.Input.Language.Event ( InputDeclarationL, InputApiL, InputEventL )
-import ToneMap.Core.Output.Language.Event ( OutputDeclarationL )
+import ToneMap.Core.Input.Language.Event ( InputConfigurationL, InputApiL, InputEventL )
+import ToneMap.Core.Output.Language.Event ( OutputConfigurationL )
 import ToneMap.Core.Colours.Language.Event
   ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
 import ToneMap.Core.Mixtures.Language.Event
@@ -18,11 +18,11 @@ data EventF next
   | RenderRequest RenderRequestData (() -> next)
   | TerminateAppRequest (() -> next)
 
-  | forall a. ParseInputDeclaration (InputDeclarationL a) (a -> next)
+  | forall a. ParseInputConfiguration (InputConfigurationL a) (a -> next)
   | forall a. ParseInputApiEvent (InputApiL a) (a -> next)
   | forall a. ParseInputEvent (InputEventL a) (a -> next)
 
-  | forall a. ParseOutputDeclaration (OutputDeclarationL a) (a -> next)
+  | forall a. ParseOutputConfiguration (OutputConfigurationL a) (a -> next)
 
   | forall a. ParseColoursStoreDeclaration (ColoursStoreDeclarationL a) (a -> next)
   | forall a. ParseColoursStoreApiEvent (ColoursStoreApiL a) (a -> next)
@@ -38,15 +38,15 @@ data EventF next
 
 
 instance Functor EventF where
-  fmap g (ErrorOccurred err next)             = ErrorOccurred err (g . next)
-  fmap g (RenderRequest rd next)              = RenderRequest rd (g . next)
-  fmap g (TerminateAppRequest next)           = TerminateAppRequest (g . next)
+  fmap g (ErrorOccurred err next)   = ErrorOccurred err (g . next)
+  fmap g (RenderRequest rd next)    = RenderRequest rd (g . next)
+  fmap g (TerminateAppRequest next) = TerminateAppRequest (g . next)
 
-  fmap g (ParseInputDeclaration script next)  = ParseInputDeclaration script (g . next)
-  fmap g (ParseInputApiEvent script next)     = ParseInputApiEvent script (g . next)
-  fmap g (ParseInputEvent script next)        = ParseInputEvent script (g . next)
+  fmap g (ParseInputConfiguration script next) = ParseInputConfiguration script (g . next)
+  fmap g (ParseInputApiEvent script next)      = ParseInputApiEvent script (g . next)
+  fmap g (ParseInputEvent script next)         = ParseInputEvent script (g . next)
 
-  fmap g (ParseOutputDeclaration script next) = ParseOutputDeclaration script (g . next)
+  fmap g (ParseOutputConfiguration script next) = ParseOutputConfiguration script (g . next)
 
   fmap g (ParseColoursStoreDeclaration script next)  = ParseColoursStoreDeclaration  script (g . next)
   fmap g (ParseColoursStoreApiEvent script next)     = ParseColoursStoreApiEvent script (g . next)

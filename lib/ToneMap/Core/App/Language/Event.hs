@@ -1,9 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module ToneMap.Core.App.Language.Event where
 
-import ToneMap.Core.App.Domain ( Error )
-import ToneMap.Core.App.Domain.Render ( RenderRequestData(..) )
-import ToneMap.Core.Input.Language.Event ( InputConfigurationL, InputApiL, InputEventL )
+import ToneMap.Core.App.Domain ( Error, RenderRequestData(..) )
+import ToneMap.Core.Input.Language.Event ( InputL )
 import ToneMap.Core.Output.Language.Event ( OutputConfigurationL )
 import ToneMap.Core.Colours.Language.Event
   ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
@@ -13,14 +12,14 @@ import ToneMap.Core.Pigments.Language.Event
   ( PigmentsStoreDeclarationL, PigmentsStoreApiL, PigmentsStoreEventL )
 import Control.Monad.Free ( Free(..) )
 
+type EventL = Free EventF
+
 data EventF next
   = ErrorOccurred Error (() -> next)
   | RenderRequest RenderRequestData (() -> next)
   | TerminateAppRequest (() -> next)
 
-  | forall a. ParseInputConfiguration (InputConfigurationL a) (a -> next)
-  | forall a. ParseInputApiEvent (InputApiL a) (a -> next)
-  | forall a. ParseInputEvent (InputEventL a) (a -> next)
+  | forall a. ParseInput (InputL a) (a -> next)
 
   | forall a. ParseOutputConfiguration (OutputConfigurationL a) (a -> next)
 
@@ -36,15 +35,12 @@ data EventF next
   | forall a. ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
   | forall a. ParsePigmentsStoreEvent (PigmentsStoreEventL a) (a -> next)
 
-
 instance Functor EventF where
   fmap g (ErrorOccurred err next)   = ErrorOccurred err (g . next)
   fmap g (RenderRequest rd next)    = RenderRequest rd (g . next)
   fmap g (TerminateAppRequest next) = TerminateAppRequest (g . next)
 
-  fmap g (ParseInputConfiguration script next) = ParseInputConfiguration script (g . next)
-  fmap g (ParseInputApiEvent script next)      = ParseInputApiEvent script (g . next)
-  fmap g (ParseInputEvent script next)         = ParseInputEvent script (g . next)
+  fmap g (ParseInput script next) = ParseInput script (g . next)
 
   fmap g (ParseOutputConfiguration script next) = ParseOutputConfiguration script (g . next)
 
@@ -59,5 +55,3 @@ instance Functor EventF where
   fmap g (ParsePigmentsStoreDeclaration script next) = ParsePigmentsStoreDeclaration script (g . next)
   fmap g (ParsePigmentsStoreApiEvent script next)    = ParsePigmentsStoreApiEvent script (g . next)
   fmap g (ParsePigmentsStoreEvent script next)       = ParsePigmentsStoreEvent script (g . next)
-  
-type EventL = Free EventF

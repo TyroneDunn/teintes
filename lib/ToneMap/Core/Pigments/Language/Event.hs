@@ -1,8 +1,26 @@
+{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Pigments.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error, ID, StoreSchema(..) )
 import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
 import Control.Monad.Free ( Free(..) )
+
+type PigmentsStoreL = Free PigmentsStoreF
+
+data PigmentsStoreF next
+  = forall a. ParsePigmentsStoreConfiguration (PigmentsStoreConfigurationL a) (a -> next)
+  | forall a. ParsePigmentsStoreApi (PigmentsStoreApiL a) (a -> next)
+  | forall a. ParsePigmentsStoreEvent (PigmentsStoreEventL a) (a -> next)
+
+parsePigmentsStoreConfiguration :: PigmentsStoreConfigurationL a -> PigmentsStoreL a
+parsePigmentsStoreConfiguration script = Free (ParsePigmentsStoreConfiguration script Pure) 
+
+parsePigmentsStoreApi :: PigmentsStoreApiL a -> PigmentsStoreL a
+parsePigmentsStoreApi script = Free (ParsePigmentsStoreApi script Pure)
+
+parsePigmentsStoreEvent :: PigmentsStoreEventL a -> PigmentsStoreL a
+parsePigmentsStoreEvent script = Free (ParsePigmentsStoreEvent script Pure)
+
 
 type PigmentsStoreConfigurationL = Free PigmentsStoreConfigurationF
 
@@ -16,6 +34,7 @@ instance Functor PigmentsStoreConfigurationF where
   fmap g (ConfigStore schema next) = ConfigStore schema (g . next)
 
 
+type PigmentsStoreApiL = Free PigmentsStoreApiF
 
 data PigmentsStoreApiF next
   = LoadPigmentsRequest (() -> next)
@@ -27,8 +46,6 @@ instance Functor PigmentsStoreApiF where
   fmap g (LoadPigmentRequest pid next) = LoadPigmentRequest pid (g . next)
   fmap g (StorePigmentRequest pid p next) = StorePigmentRequest pid p (g . next)
 
-type PigmentsStoreApiL = Free PigmentsStoreApiF
-
 requestLoadPigments :: PigmentsStoreApiL ()
 requestLoadPigments = Free (LoadPigmentsRequest Pure)
 
@@ -38,6 +55,8 @@ requestLoadPigment pid = Free (LoadPigmentRequest pid Pure)
 requestStorePigment :: ID -> Pigment -> PigmentsStoreApiL ()
 requestStorePigment pid p = Free (StorePigmentRequest pid p Pure)
 
+
+type PigmentsStoreEventL = Free PigmentsStoreEventF
 
 data PigmentsStoreEventF next
   = PigmentLoaded ID Pigment (() -> next)
@@ -54,8 +73,6 @@ instance Functor PigmentsStoreEventF where
   fmap g (LoadPigmentsFailure err next) = LoadPigmentsFailure err (g . next)
   fmap g (PigmentStored pid p next) = PigmentStored pid p (g . next)
   fmap g (StorePigmentFailure pid p err next) = StorePigmentFailure pid p err (g . next)
-
-type PigmentsStoreEventL = Free PigmentsStoreEventF
 
 pigmentLoaded :: ID -> Pigment -> PigmentsStoreEventL ()
 pigmentLoaded pid p = Free (PigmentLoaded pid p Pure)

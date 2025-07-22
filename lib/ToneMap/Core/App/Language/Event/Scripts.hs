@@ -53,8 +53,8 @@ parseMixturesStoreEvent :: Mixtures.MixturesStoreEventL () -> EventL ()
 parseMixturesStoreEvent script = Free (ParseMixturesStoreEvent script Pure)
 
 
-parsePigmentsStoreDecl :: Pigments.PigmentsStoreDeclarationL () -> EventL ()
-parsePigmentsStoreDecl script = Free (ParsePigmentsStoreDeclaration script Pure)
+parsePigmentsStoreConfig :: Pigments.PigmentsStoreConfigurationL () -> EventL ()
+parsePigmentsStoreConfig script = Free (ParsePigmentsStoreConfiguration script Pure)
 
 parsePigmentsStoreApiEvent :: Pigments.PigmentsStoreApiL () -> EventL ()
 parsePigmentsStoreApiEvent script = Free (ParsePigmentsStoreApiEvent script Pure)
@@ -141,7 +141,7 @@ requestStoreMixture mid mixture = parseMixturesStoreApiEvent (Mixtures.requestSt
 
 -- Pigments Events
 declarePigmentsFileStore :: FilePath -> EventL ()
-declarePigmentsFileStore fp = parsePigmentsStoreDecl (Pigments.declarePigmentsFileStore fp)
+declarePigmentsFileStore fp = parsePigmentsStoreConfig (Pigments.configPigmentsFileStore fp)
 
 requestLoadPigments :: EventL ()
 requestLoadPigments = parsePigmentsStoreApiEvent Pigments.requestLoadPigments

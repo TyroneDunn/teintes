@@ -3,17 +3,18 @@ module ToneMap.Core.Input.Language.Event where
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
-data InputDeclarationF next
-  = DeclareInput Handle (() -> next)
+type InputConfigurationL = Free InputConfigurationF
 
-instance Functor InputDeclarationF where
-  fmap g (DeclareInput h next) = DeclareInput h (g . next) 
+data InputConfigurationF next = ConfigureInput Handle (() -> next)
 
-type InputDeclarationL = Free InputDeclarationF
+instance Functor InputConfigurationF where
+  fmap g (ConfigureInput h next) = ConfigureInput h (g . next) 
 
-input :: Handle -> InputDeclarationL ()
-input handle = Free (DeclareInput handle Pure)
+configInput :: Handle -> InputConfigurationL ()
+configInput handle = Free (ConfigureInput handle Pure)
 
+
+type InputApiL = Free InputApiF
 
 data InputApiF next
   = StartListeningRequest (() -> next)
@@ -23,8 +24,6 @@ instance Functor InputApiF where
   fmap g (StartListeningRequest next) = StartListeningRequest (g . next)
   fmap g (StopListeningRequest next) = StopListeningRequest (g . next)
 
-type InputApiL = Free InputApiF
-
 requestStartListening :: InputApiL ()
 requestStartListening = Free (StartListeningRequest Pure)
 
@@ -32,12 +31,12 @@ requestStopListening :: InputApiL ()
 requestStopListening = Free (StopListeningRequest Pure)
 
 
+type InputEventL = Free InputEventF
+
 data InputEventF next = KeyPressed Char (() -> next)
 
 instance Functor InputEventF where
   fmap g (KeyPressed c next) = KeyPressed c (g . next)
-
-type InputEventL = Free InputEventF
 
 keyPressed :: Char -> InputEventL ()
 keyPressed c = Free (KeyPressed c Pure)

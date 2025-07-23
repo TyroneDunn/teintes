@@ -12,6 +12,11 @@ data PigmentsStoreF next
   | forall a. ParsePigmentsStoreApi (PigmentsStoreApiL a) (a -> next)
   | forall a. ParsePigmentsStoreEvent (PigmentsStoreEventL a) (a -> next)
 
+instance Functor PigmentsStoreF where
+  fmap g (ParsePigmentsStoreConfiguration script next) = ParsePigmentsStoreConfiguration script (g . next)
+  fmap g (ParsePigmentsStoreApi script next) = ParsePigmentsStoreApi script (g . next)
+  fmap g (ParsePigmentsStoreEvent script next) = ParsePigmentsStoreEvent script (g . next)
+
 parsePigmentsStoreConfiguration :: PigmentsStoreConfigurationL a -> PigmentsStoreL a
 parsePigmentsStoreConfiguration script = Free (ParsePigmentsStoreConfiguration script Pure) 
 

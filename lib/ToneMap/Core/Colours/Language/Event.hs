@@ -1,19 +1,43 @@
+{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Colours.Language.Event where
 
 import ToneMap.Core.App.Domain ( ID, StoreSchema(..), Error )
 import ToneMap.Core.Colours.Domain ( Colour, ColoursMap )
 import Control.Monad.Free ( Free(..) )
 
-data ColoursStoreDeclarationF next
-  = DeclareStore StoreSchema (() -> next)
 
-instance Functor ColoursStoreDeclarationF where
-  fmap g (DeclareStore schema next) = DeclareStore schema (g . next)
+type ColoursStoreL = Free ColoursStoreF
 
-type ColoursStoreDeclarationL = Free ColoursStoreDeclarationF
+data ColoursStoreF next
+  = forall a. ParseColoursStoreConfiguration (ColoursStoreConfigurationL a) (a -> next)
+  | forall a. ParseColoursStoreApi (ColoursStoreApiL a) (a -> next)
+  | forall a. ParseColoursStoreEvent (ColoursStoreEventL a) (a -> next)
 
-declareColoursFileStore :: FilePath -> ColoursStoreDeclarationL ()
-declareColoursFileStore filePath = Free (DeclareStore (FileStoreSchema filePath) Pure)
+instance Functor ColoursStoreF where
+  fmap g (ParseColoursStoreConfiguration script next) = ParseColoursStoreConfiguration script (g . next)
+  fmap g (ParseColoursStoreApi script next) = ParseColoursStoreApi script (g . next)
+  fmap g (ParseColoursStoreEvent script next) = ParseColoursStoreEvent script (g . next)
+
+parseColoursStoreConfiguration :: ColoursStoreConfigurationL a -> ColoursStoreL a
+parseColoursStoreConfiguration script = Free (ParseColoursStoreConfiguration script Pure) 
+
+parseColoursStoreApi :: ColoursStoreApiL a -> ColoursStoreL a
+parseColoursStoreApi script = Free (ParseColoursStoreApi script Pure)
+
+parseColoursStoreEvent :: ColoursStoreEventL a -> ColoursStoreL a
+parseColoursStoreEvent script = Free (ParseColoursStoreEvent script Pure)
+
+
+data ColoursStoreConfigurationF next
+  = ConfigStore StoreSchema (() -> next)
+
+instance Functor ColoursStoreConfigurationF where
+  fmap g (ConfigStore schema next) = ConfigStore schema (g . next)
+
+type ColoursStoreConfigurationL = Free ColoursStoreConfigurationF
+
+configColoursFileStore :: FilePath -> ColoursStoreConfigurationL ()
+configColoursFileStore filePath = Free (ConfigStore (FileStoreSchema filePath) Pure)
 
 
 data ColoursStoreApiF next

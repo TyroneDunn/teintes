@@ -3,7 +3,7 @@ module ToneMap.Core.App.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error, RenderRequestData(..) )
 import ToneMap.Core.Input.Language.Event ( InputL )
-import ToneMap.Core.Output.Language.Event ( OutputConfigurationL )
+import ToneMap.Core.Output.Language.Event ( OutputL )
 import ToneMap.Core.Colours.Language.Event
   ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
 import ToneMap.Core.Mixtures.Language.Event
@@ -20,7 +20,7 @@ data EventF next
 
   | forall a. ParseInput (InputL a) (a -> next)
 
-  | forall a. ParseOutputConfiguration (OutputConfigurationL a) (a -> next)
+  | forall a. ParseOutput (OutputL a) (a -> next)
 
   | forall a. ParseColoursStoreDeclaration (ColoursStoreDeclarationL a) (a -> next)
   | forall a. ParseColoursStoreApiEvent (ColoursStoreApiL a) (a -> next)
@@ -39,7 +39,7 @@ instance Functor EventF where
 
   fmap g (ParseInput script next) = ParseInput script (g . next)
 
-  fmap g (ParseOutputConfiguration script next) = ParseOutputConfiguration script (g . next)
+  fmap g (ParseOutput script next) = ParseOutput script (g . next)
 
   fmap g (ParseColoursStoreDeclaration script next)  = ParseColoursStoreDeclaration  script (g . next)
   fmap g (ParseColoursStoreApiEvent script next)     = ParseColoursStoreApiEvent script (g . next)

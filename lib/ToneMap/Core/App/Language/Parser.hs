@@ -44,9 +44,8 @@ parseEventF (ParseInput inputL next) = do
   result <- Input.parseInputL inputL
   return (next result)
 
-
-parseEventF (ParseOutputConfiguration outputConfigL next) = do
-  result <- Output.parseOutputConfigurationL outputConfigL
+parseEventF (ParseOutput outputL next) = do
+  result <- Output.parseOutputL outputL
   return (next result)
 
 

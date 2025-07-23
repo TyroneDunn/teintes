@@ -1,19 +1,45 @@
+{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Mixtures.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error, ID, StoreSchema(..) )
 import ToneMap.Core.Mixtures.Domain ( Mixture, MixturesMap )
 import Control.Monad.Free ( Free(..) )
 
-data MixturesStoreDeclarationF next = DeclareStore StoreSchema (() -> next)
+type MixturesStoreL = Free MixturesStoreF
 
-instance Functor MixturesStoreDeclarationF where
-  fmap g (DeclareStore schema next) = DeclareStore schema (g . next)
+data MixturesStoreF next
+  = forall a. ParseMixturesStoreConfiguration (MixturesStoreConfigurationL a) (a -> next)
+  | forall a. ParseMixturesStoreApi (MixturesStoreApiL a) (a -> next)
+  | forall a. ParseMixturesStoreEvent (MixturesStoreEventL a) (a -> next)
 
-type MixturesStoreDeclarationL = Free MixturesStoreDeclarationF
+instance Functor MixturesStoreF where
+  fmap g (ParseMixturesStoreConfiguration script next) = ParseMixturesStoreConfiguration script (g . next)
+  fmap g (ParseMixturesStoreApi script next) = ParseMixturesStoreApi script (g . next)
+  fmap g (ParseMixturesStoreEvent script next) = ParseMixturesStoreEvent script (g . next)
 
-declareMixturesFileStore :: FilePath -> MixturesStoreDeclarationL ()
-declareMixturesFileStore filePath = Free (DeclareStore (FileStoreSchema filePath) Pure)
+parseMixturesStoreConfiguration :: MixturesStoreConfigurationL a -> MixturesStoreL a
+parseMixturesStoreConfiguration script = Free (ParseMixturesStoreConfiguration script Pure) 
 
+parseMixturesStoreApi :: MixturesStoreApiL a -> MixturesStoreL a
+parseMixturesStoreApi script = Free (ParseMixturesStoreApi script Pure)
+
+parseMixturesStoreEvent :: MixturesStoreEventL a -> MixturesStoreL a
+parseMixturesStoreEvent script = Free (ParseMixturesStoreEvent script Pure)
+
+
+type MixturesStoreConfigurationL = Free MixturesStoreConfigurationF
+
+data MixturesStoreConfigurationF next = ConfigStore StoreSchema (() -> next)
+
+instance Functor MixturesStoreConfigurationF where
+  fmap g (ConfigStore schema next) = ConfigStore schema (g . next)
+
+
+configMixturesFileStore :: FilePath -> MixturesStoreConfigurationL ()
+configMixturesFileStore filePath = Free (ConfigStore (FileStoreSchema filePath) Pure)
+
+
+type MixturesStoreApiL = Free MixturesStoreApiF
 
 data MixturesStoreApiF next
   = LoadMixturesRequest (() -> next)
@@ -25,8 +51,6 @@ instance Functor MixturesStoreApiF where
   fmap g (LoadMixtureRequest mid next) = LoadMixtureRequest mid (g . next)
   fmap g (StoreMixtureRequest mid m next) = StoreMixtureRequest mid m (g . next)
 
-type MixturesStoreApiL = Free MixturesStoreApiF
-
 requestLoadMixtures :: MixturesStoreApiL ()
 requestLoadMixtures = Free (LoadMixturesRequest Pure)
 
@@ -36,6 +60,8 @@ requestLoadMixture mid = Free (LoadMixtureRequest mid Pure)
 requestStoreMixture :: ID -> Mixture -> MixturesStoreApiL ()
 requestStoreMixture mid m = Free (StoreMixtureRequest mid m Pure)
 
+
+type MixturesStoreEventL = Free MixturesStoreEventF
 
 data MixturesStoreEventF next
   = MixturesLoaded MixturesMap (() -> next)
@@ -52,8 +78,6 @@ instance Functor MixturesStoreEventF where
   fmap g (LoadMixtureFailure mid err next) = LoadMixtureFailure mid err (g . next)
   fmap g (MixtureStored mid m next) = MixtureStored mid m (g . next)
   fmap g (StoreMixtureFailure mid m err next) = StoreMixtureFailure mid m err (g . next)
-
-type MixturesStoreEventL = Free MixturesStoreEventF
 
 mixturesLoaded :: MixturesMap -> MixturesStoreEventL ()
 mixturesLoaded ms = Free (MixturesLoaded ms Pure)

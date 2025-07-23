@@ -1,7 +1,25 @@
+{-# LANGUAGE GADTs #-}
 module ToneMap.Core.Output.Language.Event where
 
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
+
+type OutputL = Free OutputF
+
+data OutputF next
+  = forall a. ParseOutputConfiguration (OutputConfigurationL a) (a -> next)
+  | forall a. ParseOutputApi (OutputApiL a) (a -> next)
+
+instance Functor OutputF where
+  fmap g (ParseOutputConfiguration script next) = ParseOutputConfiguration script (g . next)
+  fmap g (ParseOutputApi script next) = ParseOutputApi script (g . next)
+
+parseOutputConfiguration :: OutputConfigurationL a -> OutputL a
+parseOutputConfiguration script = Free (ParseOutputConfiguration script Pure) 
+
+parseOutputApi :: OutputApiL a -> OutputL a
+parseOutputApi script = Free (ParseOutputApi script Pure) 
+
 
 type OutputConfigurationL = Free OutputConfigurationF
 
@@ -12,6 +30,19 @@ instance Functor OutputConfigurationF where
 
 configureOutput :: Handle -> Width -> Height -> OutputConfigurationL ()
 configureOutput handle _w _h = Free (ConfigureOutput handle Pure)
+
+
+type OutputApiL = Free OutputApiF
+
+data OutputApiF next
+  = PutViewRequest (() -> next)
+
+instance Functor OutputApiF where
+  fmap g (PutViewRequest next) = PutViewRequest (g . next)
+
+requestPutView :: OutputApiL ()
+requestPutView = Free (PutViewRequest Pure)
+
 
 -- TODO - Move to Output.Domain module
 type Height = Int

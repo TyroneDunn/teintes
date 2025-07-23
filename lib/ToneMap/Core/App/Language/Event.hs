@@ -8,8 +8,7 @@ import ToneMap.Core.Colours.Language.Event
   ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
 import ToneMap.Core.Mixtures.Language.Event
   ( MixturesStoreDeclarationL, MixturesStoreApiL, MixturesStoreEventL )
-import ToneMap.Core.Pigments.Language.Event
-  ( PigmentsStoreL, PigmentsStoreConfigurationL, PigmentsStoreApiL, PigmentsStoreEventL )
+import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreL )
 import Control.Monad.Free ( Free(..) )
 
 type EventL = Free EventF
@@ -32,9 +31,6 @@ data EventF next
   | forall a. ParseMixturesStoreEvent (MixturesStoreEventL a) (a -> next)
 
   | forall a. ParsePigmentsStore (PigmentsStoreL a) (a -> next)
-  | forall a. ParsePigmentsStoreConfiguration (PigmentsStoreConfigurationL a) (a -> next)
-  | forall a. ParsePigmentsStoreApiEvent (PigmentsStoreApiL a) (a -> next)
-  | forall a. ParsePigmentsStoreEvent (PigmentsStoreEventL a) (a -> next)
 
 instance Functor EventF where
   fmap g (ErrorOccurred err next)   = ErrorOccurred err (g . next)
@@ -54,6 +50,3 @@ instance Functor EventF where
   fmap g (ParseMixturesStoreEvent script next)       = ParseMixturesStoreEvent script (g . next)
 
   fmap g (ParsePigmentsStore script next) = ParsePigmentsStore script (g . next)
-  fmap g (ParsePigmentsStoreConfiguration script next) = ParsePigmentsStoreConfiguration script (g . next)
-  fmap g (ParsePigmentsStoreApiEvent script next)    = ParsePigmentsStoreApiEvent script (g . next)
-  fmap g (ParsePigmentsStoreEvent script next)       = ParsePigmentsStoreEvent script (g . next)

@@ -29,8 +29,11 @@ parseInputEvent :: Input.InputEventL () -> EventL ()
 parseInputEvent script = parseInput (Input.parseInputEvent script)
 
 
+parseOutput :: Output.OutputL () -> EventL ()
+parseOutput script = Free (ParseOutput script Pure)
+
 parseOutputConfig :: Output.OutputConfigurationL () -> EventL ()
-parseOutputConfig script = Free (ParseOutputConfiguration script Pure)
+parseOutputConfig script = parseOutput (Output.parseOutputConfiguration script)
 
 
 parseColoursStoreDecl :: Colours.ColoursStoreDeclarationL () -> EventL ()

@@ -51,10 +51,6 @@ parsePigmentsStoreConfigurationF (ConfigStore schema next) = do
   return (next ())
 
 
--- TODO - Define pigments store api event parsers 
-{-  ModifyPigmentRequest -> (model,[])
-    RemovePigmentRequest -> (model,[])
-    _ -> (model, [unhandledEvent (PEv event)])  -}
 parsePigmentsStoreApiL :: PigmentsStoreApiL a -> State (Model, EffectL ()) a
 parsePigmentsStoreApiL = foldFree parsePigmentsStoreApiF
 
@@ -72,7 +68,7 @@ parsePigmentsStoreApiF (StorePigmentRequest pid pigment next) = do
   return (next ())
 
 
--- TODO - Define pigments store event parsers
+-- TODO - Define PigmentsStoreEventL parsers
 parsePigmentsStoreEventL :: PigmentsStoreEventL a -> State (Model, EffectL ()) a
 parsePigmentsStoreEventL = foldFree parsePigmentsStoreEventF
 

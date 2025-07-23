@@ -3,8 +3,10 @@ module ToneMap.Core.Colours.Language.Parser where
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.Colours.Language.Event
-  ( ColoursStoreDeclarationL
-  , ColoursStoreDeclarationF(..)
+  ( ColoursStoreL
+  , ColoursStoreF(..)
+  , ColoursStoreConfigurationL
+  , ColoursStoreConfigurationF(..)
   , ColoursStoreApiL
   , ColoursStoreApiF(..)
   , ColoursStoreEventL
@@ -12,11 +14,29 @@ import ToneMap.Core.Colours.Language.Event
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State )
 
-parseColoursStoreDeclarationL :: ColoursStoreDeclarationL a -> State (Model, EffectL ()) a
-parseColoursStoreDeclarationL = foldFree parseColoursStoreDeclarationF
 
-parseColoursStoreDeclarationF :: ColoursStoreDeclarationF a -> State (Model, EffectL ()) a 
-parseColoursStoreDeclarationF (DeclareStore _schema next) = do
+parseColoursStoreL :: ColoursStoreL a -> State (Model, EffectL ()) a
+parseColoursStoreL = foldFree parseColoursStoreF 
+
+parseColoursStoreF :: ColoursStoreF a -> State (Model, EffectL ()) a
+parseColoursStoreF (ParseColoursStoreConfiguration script next) = do
+  result <- parseColoursStoreConfigurationL script
+  return (next result)
+
+parseColoursStoreF (ParseColoursStoreApi script next) = do
+  result <- parseColoursStoreApiL script
+  return (next result)
+
+parseColoursStoreF (ParseColoursStoreEvent script next) = do
+  result <- parseColoursStoreEventL script
+  return (next result)
+
+
+parseColoursStoreConfigurationL :: ColoursStoreConfigurationL a -> State (Model, EffectL ()) a
+parseColoursStoreConfigurationL = foldFree parseColoursStoreConfigurationF
+
+parseColoursStoreConfigurationF :: ColoursStoreConfigurationF a -> State (Model, EffectL ()) a 
+parseColoursStoreConfigurationF (ConfigStore _schema next) = do
   return (next ())
 
 

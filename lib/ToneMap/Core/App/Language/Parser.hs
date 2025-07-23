@@ -5,11 +5,11 @@ import ToneMap.Core.App.Language.Event ( EventL, EventF(..) )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts
   ( putView, render, terminateApp, throwError )
-import qualified ToneMap.Core.Input.Language    as Input
-import qualified ToneMap.Core.Output.Language   as Output
-import qualified ToneMap.Core.Colours.Language  as Colours
-import qualified ToneMap.Core.Mixtures.Language as Mixtures
-import qualified ToneMap.Core.Pigments.Language as Pigments
+import ToneMap.Core.Input.Language ( parseInputL )
+import ToneMap.Core.Output.Language ( parseOutputL )
+import ToneMap.Core.Colours.Language ( parseColoursStoreL )
+import ToneMap.Core.Mixtures.Language ( parseMixturesStoreL )
+import ToneMap.Core.Pigments.Language ( parsePigmentsStoreL )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
@@ -39,23 +39,22 @@ parseEventF (TerminateAppRequest next) = do
   append (terminateApp)
   return (next ())
 
-
-parseEventF (ParseInput inputL next) = do
-  result <- Input.parseInputL inputL
+parseEventF (ParseInput script next) = do
+  result <- parseInputL script
   return (next result)
 
-parseEventF (ParseOutput outputL next) = do
-  result <- Output.parseOutputL outputL
+parseEventF (ParseOutput script next) = do
+  result <- parseOutputL script
   return (next result)
 
 parseEventF (ParseColoursStore script next) = do
-  result <- Colours.parseColoursStoreL script
+  result <- parseColoursStoreL script
   return (next result)  
 
 parseEventF (ParseMixturesStore script next) = do
-  result <- Mixtures.parseMixturesStoreL script
+  result <- parseMixturesStoreL script
   return (next result)  
 
 parseEventF (ParsePigmentsStore script next) = do
-  result <- Pigments.parsePigmentsStoreL script
+  result <- parsePigmentsStoreL script
   return (next result)

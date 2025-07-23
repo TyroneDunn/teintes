@@ -9,7 +9,6 @@ import qualified ToneMap.Core.Mixtures.Language.Event as Mixtures
 import ToneMap.Core.Pigments.Domain ( Pigment )
 import qualified ToneMap.Core.Pigments.Language.Event as Pigments
 import qualified ToneMap.Core.Input.Language.Event as Input
-import ToneMap.Core.Output.Domain ( CharGrid, View(..) )
 import qualified ToneMap.Core.Output.Language.Event as Output
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle, stdin, stdout )
@@ -36,25 +35,32 @@ parseOutputConfig :: Output.OutputConfigurationL () -> EventL ()
 parseOutputConfig script = parseOutput (Output.parseOutputConfiguration script)
 
 
-parseColoursStoreDecl :: Colours.ColoursStoreDeclarationL () -> EventL ()
-parseColoursStoreDecl script = Free (ParseColoursStoreDeclaration script Pure)
+parseColoursStore :: Colours.ColoursStoreL () -> EventL ()
+parseColoursStore script = Free (ParseColoursStore script Pure)
 
-parseColoursStoreApiEvent :: Colours.ColoursStoreApiL () -> EventL ()
-parseColoursStoreApiEvent script = Free (ParseColoursStoreApiEvent script Pure)
+parseColoursStoreConfig :: Colours.ColoursStoreConfigurationL () -> EventL ()
+parseColoursStoreConfig = parseColoursStore . Colours.parseColoursStoreConfiguration
+
+parseColoursStoreApi :: Colours.ColoursStoreApiL () -> EventL ()
+parseColoursStoreApi = parseColoursStore . Colours.parseColoursStoreApi
 
 parseColoursStoreEvent :: Colours.ColoursStoreEventL () -> EventL ()
-parseColoursStoreEvent script = Free (ParseColoursStoreEvent script Pure)
+parseColoursStoreEvent = parseColoursStore . Colours.parseColoursStoreEvent
 
 
-parseMixturesStoreDecl :: Mixtures.MixturesStoreDeclarationL () -> EventL ()
-parseMixturesStoreDecl script = Free (ParseMixturesStoreDeclaration script Pure)
+parseMixturesStore :: Mixtures.MixturesStoreL () -> EventL ()
+parseMixturesStore script = Free (ParseMixturesStore script Pure)
 
-parseMixturesStoreApiEvent :: Mixtures.MixturesStoreApiL () -> EventL ()
-parseMixturesStoreApiEvent script = Free (ParseMixturesStoreApiEvent script Pure)
+parseMixturesStoreConfig :: Mixtures.MixturesStoreConfigurationL () -> EventL ()
+parseMixturesStoreConfig script = parseMixturesStore (Mixtures.parseMixturesStoreConfiguration script)
 
+parseMixturesStoreApi :: Mixtures.MixturesStoreApiL () -> EventL ()
+parseMixturesStoreApi script = parseMixturesStore (Mixtures.parseMixturesStoreApi script)
+
+{-
 parseMixturesStoreEvent :: Mixtures.MixturesStoreEventL () -> EventL ()
-parseMixturesStoreEvent script = Free (ParseMixturesStoreEvent script Pure)
-
+parseMixturesStoreEvent script = Free (Mixtures.ParseMixturesStoreEvent script Pure)
+-}
 
 parsePigmentsStore :: Pigments.PigmentsStoreL () -> EventL ()
 parsePigmentsStore script = Free (ParsePigmentsStore script Pure)
@@ -81,14 +87,14 @@ requestTerminateApp = Free (TerminateAppRequest Pure)
 
 configureStdCli :: EventL ()
 configureStdCli = do
-  declareFileStores
+  configFileStores
   configureStdIo
 
 -- TODO - Improve naming, replace declare with config
-declareFileStores :: EventL ()
-declareFileStores = do
-  declareColoursFileStore  "data/colours.dat"
-  declareMixturesFileStore "data/mixtures.dat"
+configFileStores :: EventL ()
+configFileStores = do
+  configColoursFileStore "data/colours.dat"
+  configMixturesFileStore "data/mixtures.dat"
   configPigmentsFileStore "data/pigments.dat"
 
 configureStdIo :: EventL ()
@@ -118,31 +124,31 @@ configureOutput handle w h = parseOutputConfig (Output.configureOutput handle w 
 
 
 -- Colours Events
-declareColoursFileStore :: FilePath -> EventL ()
-declareColoursFileStore fp = parseColoursStoreDecl (Colours.declareColoursFileStore fp)
+configColoursFileStore :: FilePath -> EventL ()
+configColoursFileStore fp = parseColoursStoreConfig (Colours.configColoursFileStore fp)
 
 requestLoadColours :: EventL ()
-requestLoadColours = parseColoursStoreApiEvent Colours.requestLoadColours
+requestLoadColours = parseColoursStoreApi Colours.requestLoadColours
 
 requestLoadColour :: ID -> EventL ()
-requestLoadColour mid = parseColoursStoreApiEvent (Colours.requestLoadColour mid)
+requestLoadColour mid = parseColoursStoreApi (Colours.requestLoadColour mid)
 
 requestStoreColour :: ID -> Colour -> EventL ()
-requestStoreColour mid colour = parseColoursStoreApiEvent (Colours.requestStoreColour mid colour)
+requestStoreColour mid colour = parseColoursStoreApi (Colours.requestStoreColour mid colour)
 
 
 -- Mixtures Events
-declareMixturesFileStore :: FilePath -> EventL ()
-declareMixturesFileStore fp = parseMixturesStoreDecl (Mixtures.declareMixturesFileStore fp)
+configMixturesFileStore :: FilePath -> EventL ()
+configMixturesFileStore fp = parseMixturesStoreConfig (Mixtures.configMixturesFileStore fp)
 
 requestLoadMixtures :: EventL ()
-requestLoadMixtures = parseMixturesStoreApiEvent Mixtures.requestLoadMixtures
+requestLoadMixtures = parseMixturesStoreApi Mixtures.requestLoadMixtures
 
 requestLoadMixture :: ID -> EventL ()
-requestLoadMixture mid = parseMixturesStoreApiEvent (Mixtures.requestLoadMixture mid)
+requestLoadMixture mid = parseMixturesStoreApi (Mixtures.requestLoadMixture mid)
 
 requestStoreMixture :: ID -> Mixture -> EventL ()
-requestStoreMixture mid mixture = parseMixturesStoreApiEvent (Mixtures.requestStoreMixture mid mixture)
+requestStoreMixture mid mixture = parseMixturesStoreApi (Mixtures.requestStoreMixture mid mixture)
 
 
 -- Pigments Events

@@ -5,9 +5,9 @@ import ToneMap.Core.App.Domain ( Error, RenderRequestData(..) )
 import ToneMap.Core.Input.Language.Event ( InputL )
 import ToneMap.Core.Output.Language.Event ( OutputL )
 import ToneMap.Core.Colours.Language.Event
-  ( ColoursStoreDeclarationL, ColoursStoreApiL, ColoursStoreEventL )
+  ( ColoursStoreL, ColoursStoreConfigurationL, ColoursStoreApiL, ColoursStoreEventL )
 import ToneMap.Core.Mixtures.Language.Event
-  ( MixturesStoreDeclarationL, MixturesStoreApiL, MixturesStoreEventL )
+  ( MixturesStoreL, MixturesStoreConfigurationL, MixturesStoreApiL, MixturesStoreEventL )
 import ToneMap.Core.Pigments.Language.Event ( PigmentsStoreL )
 import Control.Monad.Free ( Free(..) )
 
@@ -19,17 +19,10 @@ data EventF next
   | TerminateAppRequest (() -> next)
 
   | forall a. ParseInput (InputL a) (a -> next)
-
   | forall a. ParseOutput (OutputL a) (a -> next)
 
-  | forall a. ParseColoursStoreDeclaration (ColoursStoreDeclarationL a) (a -> next)
-  | forall a. ParseColoursStoreApiEvent (ColoursStoreApiL a) (a -> next)
-  | forall a. ParseColoursStoreEvent (ColoursStoreEventL a) (a -> next)
-
-  | forall a. ParseMixturesStoreDeclaration (MixturesStoreDeclarationL a) (a -> next)
-  | forall a. ParseMixturesStoreApiEvent (MixturesStoreApiL a) (a -> next)
-  | forall a. ParseMixturesStoreEvent (MixturesStoreEventL a) (a -> next)
-
+  | forall a. ParseColoursStore (ColoursStoreL a) (a -> next)
+  | forall a. ParseMixturesStore (MixturesStoreL a) (a -> next)
   | forall a. ParsePigmentsStore (PigmentsStoreL a) (a -> next)
 
 instance Functor EventF where
@@ -38,15 +31,7 @@ instance Functor EventF where
   fmap g (TerminateAppRequest next) = TerminateAppRequest (g . next)
 
   fmap g (ParseInput script next) = ParseInput script (g . next)
-
   fmap g (ParseOutput script next) = ParseOutput script (g . next)
-
-  fmap g (ParseColoursStoreDeclaration script next)  = ParseColoursStoreDeclaration  script (g . next)
-  fmap g (ParseColoursStoreApiEvent script next)     = ParseColoursStoreApiEvent script (g . next)
-  fmap g (ParseColoursStoreEvent script next)        = ParseColoursStoreEvent script (g . next)
-
-  fmap g (ParseMixturesStoreDeclaration script next) = ParseMixturesStoreDeclaration script (g . next)
-  fmap g (ParseMixturesStoreApiEvent script next)    = ParseMixturesStoreApiEvent script (g . next)
-  fmap g (ParseMixturesStoreEvent script next)       = ParseMixturesStoreEvent script (g . next)
-
+  fmap g (ParseColoursStore script next) = ParseColoursStore script (g . next)
+  fmap g (ParseMixturesStore script next) = ParseMixturesStore script (g . next)
   fmap g (ParsePigmentsStore script next) = ParsePigmentsStore script (g . next)

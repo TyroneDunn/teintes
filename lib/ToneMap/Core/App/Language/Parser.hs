@@ -48,32 +48,13 @@ parseEventF (ParseOutput outputL next) = do
   result <- Output.parseOutputL outputL
   return (next result)
 
-
-parseEventF (ParseColoursStoreDeclaration script next) = do
-  result <- Colours.parseColoursStoreDeclarationL script
+parseEventF (ParseColoursStore script next) = do
+  result <- Colours.parseColoursStoreL script
   return (next result)  
 
-parseEventF (ParseColoursStoreApiEvent script next) = do
-  result <- Colours.parseColoursStoreApiL script
+parseEventF (ParseMixturesStore script next) = do
+  result <- Mixtures.parseMixturesStoreL script
   return (next result)  
-
-parseEventF (ParseColoursStoreEvent script next) = do
-  result <- Colours.parseColoursStoreEventL script
-  return (next result)  
-
-
-parseEventF (ParseMixturesStoreDeclaration script next) = do
-  result <- Mixtures.parseMixturesStoreDeclarationL script
-  return (next result)  
-
-parseEventF (ParseMixturesStoreApiEvent script next) = do
-  result <- Mixtures.parseMixturesStoreApiL script
-  return (next result)  
-
-parseEventF (ParseMixturesStoreEvent script next) = do
-  result <- Mixtures.parseMixturesStoreEventL script
-  return (next result)  
-
 
 parseEventF (ParsePigmentsStore script next) = do
   result <- Pigments.parsePigmentsStoreL script

@@ -19,20 +19,20 @@ parseInput :: Input.InputL () -> EventL ()
 parseInput script = Free (ParseInput script Pure)
 
 parseInputConfig :: Input.InputConfigurationL () -> EventL ()
-parseInputConfig script = parseInput (Input.parseInputConfiguration script)
+parseInputConfig = parseInput . Input.parseInputConfiguration
 
 parseInputApi :: Input.InputApiL () -> EventL ()
-parseInputApi script = parseInput (Input.parseInputApiEvent script)
+parseInputApi = parseInput . Input.parseInputApiEvent
 
 parseInputEvent :: Input.InputEventL () -> EventL ()
-parseInputEvent script = parseInput (Input.parseInputEvent script)
+parseInputEvent = parseInput . Input.parseInputEvent
 
 
 parseOutput :: Output.OutputL () -> EventL ()
 parseOutput script = Free (ParseOutput script Pure)
 
 parseOutputConfig :: Output.OutputConfigurationL () -> EventL ()
-parseOutputConfig script = parseOutput (Output.parseOutputConfiguration script)
+parseOutputConfig = parseOutput . Output.parseOutputConfiguration
 
 
 parseColoursStore :: Colours.ColoursStoreL () -> EventL ()
@@ -52,10 +52,10 @@ parseMixturesStore :: Mixtures.MixturesStoreL () -> EventL ()
 parseMixturesStore script = Free (ParseMixturesStore script Pure)
 
 parseMixturesStoreConfig :: Mixtures.MixturesStoreConfigurationL () -> EventL ()
-parseMixturesStoreConfig script = parseMixturesStore (Mixtures.parseMixturesStoreConfiguration script)
+parseMixturesStoreConfig = parseMixturesStore . Mixtures.parseMixturesStoreConfiguration
 
 parseMixturesStoreApi :: Mixtures.MixturesStoreApiL () -> EventL ()
-parseMixturesStoreApi script = parseMixturesStore (Mixtures.parseMixturesStoreApi script)
+parseMixturesStoreApi = parseMixturesStore . Mixtures.parseMixturesStoreApi
 
 {-
 parseMixturesStoreEvent :: Mixtures.MixturesStoreEventL () -> EventL ()
@@ -106,7 +106,7 @@ configureStdIo = do
 
 -- Input Events
 configureInput :: Handle -> EventL ()
-configureInput handle = parseInputConfig (Input.configInput handle)
+configureInput = parseInputConfig . Input.configInput
 
 requestStartListening :: EventL ()
 requestStartListening = parseInputApi Input.requestStartListening
@@ -115,7 +115,7 @@ requestStopListening :: EventL ()
 requestStopListening = parseInputApi Input.requestStopListening
 
 keyPressed :: Char -> EventL ()
-keyPressed c = parseInputEvent (Input.keyPressed c)
+keyPressed = parseInputEvent . Input.keyPressed
 
 
 -- Output Events
@@ -125,13 +125,13 @@ configureOutput handle w h = parseOutputConfig (Output.configureOutput handle w 
 
 -- Colours Events
 configColoursFileStore :: FilePath -> EventL ()
-configColoursFileStore fp = parseColoursStoreConfig (Colours.configColoursFileStore fp)
+configColoursFileStore = parseColoursStoreConfig . Colours.configColoursFileStore
 
 requestLoadColours :: EventL ()
 requestLoadColours = parseColoursStoreApi Colours.requestLoadColours
 
 requestLoadColour :: ID -> EventL ()
-requestLoadColour mid = parseColoursStoreApi (Colours.requestLoadColour mid)
+requestLoadColour = parseColoursStoreApi . Colours.requestLoadColour
 
 requestStoreColour :: ID -> Colour -> EventL ()
 requestStoreColour mid colour = parseColoursStoreApi (Colours.requestStoreColour mid colour)
@@ -139,13 +139,13 @@ requestStoreColour mid colour = parseColoursStoreApi (Colours.requestStoreColour
 
 -- Mixtures Events
 configMixturesFileStore :: FilePath -> EventL ()
-configMixturesFileStore fp = parseMixturesStoreConfig (Mixtures.configMixturesFileStore fp)
+configMixturesFileStore = parseMixturesStoreConfig . Mixtures.configMixturesFileStore
 
 requestLoadMixtures :: EventL ()
 requestLoadMixtures = parseMixturesStoreApi Mixtures.requestLoadMixtures
 
 requestLoadMixture :: ID -> EventL ()
-requestLoadMixture mid = parseMixturesStoreApi (Mixtures.requestLoadMixture mid)
+requestLoadMixture = parseMixturesStoreApi . Mixtures.requestLoadMixture
 
 requestStoreMixture :: ID -> Mixture -> EventL ()
 requestStoreMixture mid mixture = parseMixturesStoreApi (Mixtures.requestStoreMixture mid mixture)
@@ -153,13 +153,13 @@ requestStoreMixture mid mixture = parseMixturesStoreApi (Mixtures.requestStoreMi
 
 -- Pigments Events
 configPigmentsFileStore :: FilePath -> EventL ()
-configPigmentsFileStore fp = parsePigmentsStoreConfig (Pigments.configPigmentsFileStore fp)
+configPigmentsFileStore = parsePigmentsStoreConfig . Pigments.configPigmentsFileStore
 
 requestLoadPigments :: EventL ()
 requestLoadPigments = parsePigmentsStoreApiEvent Pigments.requestLoadPigments
 
 requestLoadPigment :: ID -> EventL ()
-requestLoadPigment pid = parsePigmentsStoreApiEvent (Pigments.requestLoadPigment pid)
+requestLoadPigment = parsePigmentsStoreApiEvent . Pigments.requestLoadPigment
 
 requestStorePigment :: ID -> Pigment -> EventL ()
 requestStorePigment pid p = parsePigmentsStoreApiEvent (Pigments.requestStorePigment pid p)

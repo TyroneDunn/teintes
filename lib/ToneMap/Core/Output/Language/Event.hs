@@ -1,6 +1,7 @@
 {-# LANGUAGE GADTs #-}
 module ToneMap.Core.Output.Language.Event where
 
+import ToneMap.Core.Output.Domain ( View )
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle )
 
@@ -35,13 +36,13 @@ configureOutput handle _w _h = Free (ConfigureOutput handle Pure)
 type OutputApiL = Free OutputApiF
 
 data OutputApiF next
-  = PutViewRequest (() -> next)
+  = PutViewRequest View (() -> next)
 
 instance Functor OutputApiF where
-  fmap g (PutViewRequest next) = PutViewRequest (g . next)
+  fmap g (PutViewRequest view next) = PutViewRequest view (g . next)
 
-requestPutView :: OutputApiL ()
-requestPutView = Free (PutViewRequest Pure)
+requestPutView :: View -> OutputApiL ()
+requestPutView view = Free (PutViewRequest view Pure)
 
 
 -- TODO - Move to Output.Domain module

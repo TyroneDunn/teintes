@@ -2,6 +2,7 @@ module ToneMap.Core.App.Language.Event.Scripts where
 
 import ToneMap.Core.App.Domain ( Error, ID, RenderRequestData(..) )
 import ToneMap.Core.App.Language.Event ( EventL, EventF(..) )
+import ToneMap.Core.Output.Domain ( View(..) ) 
 import ToneMap.Core.Colours.Domain ( Colour )
 import qualified ToneMap.Core.Colours.Language.Event as Colours
 import ToneMap.Core.Mixtures.Domain ( Mixture )
@@ -33,6 +34,9 @@ parseOutput script = Free (ParseOutput script Pure)
 
 parseOutputConfig :: Output.OutputConfigurationL () -> EventL ()
 parseOutputConfig = parseOutput . Output.parseOutputConfiguration
+
+parseOutputApi :: Output.OutputApiL () -> EventL ()
+parseOutputApi = parseOutput . Output.parseOutputApi
 
 
 parseColoursStore :: Colours.ColoursStoreL () -> EventL ()
@@ -121,6 +125,9 @@ keyPressed = parseInputEvent . Input.keyPressed
 -- Output Events
 configureOutput :: Handle -> Int -> Int -> EventL ()
 configureOutput handle w h = parseOutputConfig (Output.configureOutput handle w h)
+
+requestPutView :: View -> EventL ()
+requestPutView view = parseOutputApi (Output.requestPutView view)
 
 
 -- Colours Events

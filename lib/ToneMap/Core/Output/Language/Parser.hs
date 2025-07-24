@@ -4,9 +4,12 @@ import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
 import ToneMap.Core.App.Language.Effect.Scripts ( assignOutput )
 import ToneMap.Core.Output.Language.Event
-  ( OutputL, OutputF(..)
-  , OutputConfigurationL, OutputConfigurationF(..)
-  , OutputApiL, OutputApiF(..) )
+  ( OutputL
+  , OutputF(..)
+  , OutputConfigurationL
+  , OutputConfigurationF(..)
+  , OutputApiL
+  , OutputApiF(..) )
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State, get, put )
 
@@ -47,7 +50,6 @@ parseOutputApiL :: OutputApiL a -> State (Model, EffectL ()) a
 parseOutputApiL script = foldFree parseOutputApiF script
 
 parseOutputApiF :: OutputApiF a -> State (Model, EffectL ()) a
-parseOutputApiF (PutViewRequest next) = do
+parseOutputApiF (PutViewRequest _view next) = do
 --  append (doSomething)
   return (next ())
-

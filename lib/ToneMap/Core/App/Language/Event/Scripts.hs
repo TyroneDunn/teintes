@@ -66,13 +66,13 @@ parsePigmentsStore :: Pigments.PigmentsStoreL () -> EventL ()
 parsePigmentsStore script = Free (ParsePigmentsStore script Pure)
 
 parsePigmentsStoreConfig :: Pigments.PigmentsStoreConfigurationL () -> EventL ()
-parsePigmentsStoreConfig script = parsePigmentsStore (Pigments.parsePigmentsStoreConfiguration script)
+parsePigmentsStoreConfig = parsePigmentsStore . Pigments.parsePigmentsStoreConfiguration
 
 parsePigmentsStoreApiEvent :: Pigments.PigmentsStoreApiL () -> EventL ()
-parsePigmentsStoreApiEvent script = parsePigmentsStore (Pigments.parsePigmentsStoreApi script)
+parsePigmentsStoreApiEvent = parsePigmentsStore . Pigments.parsePigmentsStoreApi
 
 parsePigmentsStoreEvent :: Pigments.PigmentsStoreEventL () -> EventL ()
-parsePigmentsStoreEvent script = parsePigmentsStore (Pigments.parsePigmentsStoreEvent script)
+parsePigmentsStoreEvent = parsePigmentsStore . Pigments.parsePigmentsStoreEvent
 
 
 -- App Events

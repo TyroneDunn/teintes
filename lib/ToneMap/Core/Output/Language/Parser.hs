@@ -47,7 +47,7 @@ parseOutputConfigurationF (ConfigureOutput handle next) = do
 
 
 parseOutputApiL :: OutputApiL a -> State (Model, EffectL ()) a
-parseOutputApiL script = foldFree parseOutputApiF script
+parseOutputApiL = foldFree parseOutputApiF
 
 parseOutputApiF :: OutputApiF a -> State (Model, EffectL ()) a
 parseOutputApiF (PutViewRequest _view next) = do

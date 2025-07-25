@@ -22,8 +22,8 @@ data EventF next
   | forall a. ParsePigmentsStore (PigmentsStoreL a) (a -> next)
 
 instance Functor EventF where
-  fmap g (ErrorOccurred err next)   = ErrorOccurred err (g . next)
-  fmap g (RenderRequest rd next)    = RenderRequest rd (g . next)
+  fmap g (ErrorOccurred err next) = ErrorOccurred err (g . next)
+  fmap g (RenderRequest rd next) = RenderRequest rd (g . next)
   fmap g (TerminateAppRequest next) = TerminateAppRequest (g . next)
   fmap g (ParseInput script next) = ParseInput script (g . next)
   fmap g (ParseOutput script next) = ParseOutput script (g . next)

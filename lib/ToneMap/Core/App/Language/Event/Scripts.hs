@@ -102,7 +102,6 @@ configureStdIo :: EventL ()
 configureStdIo = do
   configureOutput stdout 500 300
   configureInput stdin
-  requestStartListening
 
 
 -- Input Events

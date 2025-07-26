@@ -8,7 +8,6 @@ main :: IO ()
 main = do
   runtime@(Runtime eventChan _) <- newRuntime
   initialiseApp eventChan
-  runUpdate (interpretEffectL runtime) initialModel eventChan
+  runUpdate (interpretEffectL runtime) Model eventChan
     where
       initialiseApp eventChan = writeChan eventChan configureStdCli
-      initialModel = Model

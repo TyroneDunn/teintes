@@ -9,15 +9,15 @@ import Control.Concurrent ( threadDelay )
 import Control.Monad.Free ( Free(..) )
 import Control.Monad.State ( execState )
 
-updateLoop :: (EffectL () -> IO ()) -> Model -> EventChan -> IO ()
-updateLoop interpret model eventChan = do
+runUpdate :: (EffectL () -> IO ()) -> Model -> EventChan -> IO ()
+runUpdate interpret model eventChan = do
   event <- readChan eventChan
   let (model', effects) = execState (parseEventL event) (model, Pure ())
       tuiView = genTuiView model'
   interpret effects
   writeChan eventChan (requestRender (RenderView tuiView))
   -- threadDelay 1000
-  updateLoop interpret model' eventChan
+  runUpdate interpret model' eventChan
 
 
 {-

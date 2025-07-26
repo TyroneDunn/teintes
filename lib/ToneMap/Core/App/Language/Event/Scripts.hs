@@ -3,14 +3,14 @@ module ToneMap.Core.App.Language.Event.Scripts where
 import ToneMap.Core.App.Domain ( Error, ID )
 import ToneMap.Core.App.Language.Event ( EventL, EventF(..) )
 import ToneMap.Core.Output.Domain ( View(..) ) 
+import qualified ToneMap.Core.Input.Language.Event as Input
+import qualified ToneMap.Core.Output.Language.Event as Output
 import ToneMap.Core.Colours.Domain ( Colour )
 import qualified ToneMap.Core.Colours.Language.Event as Colours
 import ToneMap.Core.Mixtures.Domain ( Mixture )
 import qualified ToneMap.Core.Mixtures.Language.Event as Mixtures
 import ToneMap.Core.Pigments.Domain ( Pigment )
 import qualified ToneMap.Core.Pigments.Language.Event as Pigments
-import qualified ToneMap.Core.Input.Language.Event as Input
-import qualified ToneMap.Core.Output.Language.Event as Output
 import Control.Monad.Free ( Free(..) )
 import System.IO ( Handle, stdin, stdout )
 
@@ -123,7 +123,7 @@ configureOutput :: Handle -> Int -> Int -> EventL ()
 configureOutput handle w h = parseOutputConfig (Output.configureOutput handle w h)
 
 requestPutView :: View -> EventL ()
-requestPutView view = parseOutputApi (Output.requestPutView view)
+requestPutView = parseOutputApi . Output.requestPutView
 
 
 -- Colours Events

@@ -1,6 +1,6 @@
 module ToneMap.Core.App.Language.Effect.Scripts where
 
-import ToneMap.Core.App.Domain ( Error(..), ID, Model, RenderRequestData(..), Result, StoreSchema )
+import ToneMap.Core.App.Domain ( Error(..), ID, RenderRequestData(..), Result, StoreSchema )
 import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL )
 import ToneMap.Core.App.Language.Event ( EventL )
 import ToneMap.Core.Input.Language.Effect ( InputAssignmentL, InputControlL )
@@ -38,9 +38,6 @@ render rd = Free (Render rd Pure)
 
 renderError :: Error -> EffectL ()
 renderError = render . RenderError
-
-renderModel :: Model -> EffectL ()
-renderModel = render . RenderModel
 
 renderView :: View -> EffectL ()
 renderView = render . RenderView

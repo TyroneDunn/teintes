@@ -1,7 +1,7 @@
 {-# LANGUAGE GADTs #-}
 module ToneMap.Core.App.Language.Event where
 
-import ToneMap.Core.App.Domain ( Error, RenderRequestData(..) )
+import ToneMap.Core.App.Domain ( Error )
 import ToneMap.Core.Input.Language.Event ( InputL )
 import ToneMap.Core.Output.Language.Event ( OutputL )
 import ToneMap.Core.Colours.Language.Event ( ColoursStoreL )
@@ -12,8 +12,7 @@ import Control.Monad.Free ( Free(..) )
 type EventL = Free EventF
 
 data EventF next
-  = ErrorOccurred Error (() -> next)
-  | RenderRequest RenderRequestData (() -> next)
+  = ErrorOccurred Error (() -> next)  -- TODO - Improve naming
   | TerminateAppRequest (() -> next)
   | forall a. ParseInput (InputL a) (a -> next)
   | forall a. ParseOutput (OutputL a) (a -> next)
@@ -23,7 +22,6 @@ data EventF next
 
 instance Functor EventF where
   fmap g (ErrorOccurred err next) = ErrorOccurred err (g . next)
-  fmap g (RenderRequest rd next) = RenderRequest rd (g . next)
   fmap g (TerminateAppRequest next) = TerminateAppRequest (g . next)
   fmap g (ParseInput script next) = ParseInput script (g . next)
   fmap g (ParseOutput script next) = ParseOutput script (g . next)

@@ -1,6 +1,6 @@
 module ToneMap.Core.App.Language.Event.Scripts where
 
-import ToneMap.Core.App.Domain ( Error, ID, RenderRequestData(..) )
+import ToneMap.Core.App.Domain ( Error, ID )
 import ToneMap.Core.App.Language.Event ( EventL, EventF(..) )
 import ToneMap.Core.Output.Domain ( View(..) ) 
 import ToneMap.Core.Colours.Domain ( Colour )
@@ -80,11 +80,8 @@ parsePigmentsStoreEvent = parsePigmentsStore . Pigments.parsePigmentsStoreEvent
 
 
 -- App Events
-errorOccurred :: Error -> EventL ()
+errorOccurred :: Error -> EventL ()  -- TODO - Improve naming
 errorOccurred err = Free (ErrorOccurred err Pure)
-
-requestRender :: RenderRequestData -> EventL ()
-requestRender rd = Free (RenderRequest rd Pure)
 
 requestTerminateApp :: EventL ()
 requestTerminateApp = Free (TerminateAppRequest Pure)

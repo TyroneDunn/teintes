@@ -1,10 +1,9 @@
 module ToneMap.Core.App.Language.Parser ( parseEventL ) where
 
-import ToneMap.Core.App.Domain ( Model, RenderRequestData(..) )
+import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Event ( EventL, EventF(..) )
 import ToneMap.Core.App.Language.Effect ( EffectL )
-import ToneMap.Core.App.Language.Effect.Scripts
-  ( putView, render, terminateApp, throwError )
+import ToneMap.Core.App.Language.Effect.Scripts ( terminateApp, throwError )
 import ToneMap.Core.Input.Language ( parseInputL )
 import ToneMap.Core.Output.Language ( parseOutputL )
 import ToneMap.Core.Colours.Language ( parseColoursStoreL )
@@ -20,19 +19,11 @@ append e = do
 
 
 parseEventL :: EventL a -> State (Model, EffectL ()) a
-parseEventL = foldFree parseEventF 
+parseEventL = foldFree parseEventF
 
 parseEventF :: EventF a -> State (Model, EffectL ()) a
 parseEventF (ErrorOccurred err next) = do
   append (throwError err)
-  return (next ())
-
-parseEventF (RenderRequest (RenderView view) next) = do
-  append (putView view)
-  return (next ())
-
-parseEventF (RenderRequest rd next) = do
-  append (render rd)
   return (next ())
 
 parseEventF (TerminateAppRequest next) = do

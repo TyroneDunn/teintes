@@ -8,19 +8,19 @@ type InputL = Free InputF
 
 data InputF next
   = forall a. ParseInputConfiguration (InputConfigurationL a) (a -> next)
-  | forall a. ParseInputApiEvent (InputApiL a) (a -> next)
+  | forall a. ParseInputApi (InputApiL a) (a -> next)
   | forall a. ParseInputEvent (InputEventL a) (a -> next)
 
 instance Functor InputF where
   fmap g (ParseInputConfiguration script next) = ParseInputConfiguration script (g . next)
-  fmap g (ParseInputApiEvent script next)      = ParseInputApiEvent script (g . next)
-  fmap g (ParseInputEvent script next)         = ParseInputEvent script (g . next)
+  fmap g (ParseInputApi script next) = ParseInputApi script (g . next)
+  fmap g (ParseInputEvent script next) = ParseInputEvent script (g . next)
 
 parseInputConfiguration :: InputConfigurationL a -> InputL a
 parseInputConfiguration script = Free (ParseInputConfiguration script Pure)
 
-parseInputApiEvent :: InputApiL a -> InputL a
-parseInputApiEvent script = Free (ParseInputApiEvent script Pure)
+parseInputApi :: InputApiL a -> InputL a
+parseInputApi script = Free (ParseInputApi script Pure)
 
 parseInputEvent :: InputEventL a -> InputL a
 parseInputEvent script = Free (ParseInputEvent script Pure)

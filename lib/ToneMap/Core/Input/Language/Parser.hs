@@ -34,7 +34,7 @@ parseInputF (ParseInputConfiguration script next) = do
   result <- parseInputConfigurationL script
   return (next result)
 
-parseInputF (ParseInputApiEvent script next) = do
+parseInputF (ParseInputApi script next) = do
   result <- parseInputApiL script
   return (next result)
 

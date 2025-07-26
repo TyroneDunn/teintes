@@ -1,4 +1,4 @@
-module ToneMap.Core.App.EventChan
+module ToneMap.Core.App.Infrustructure.EventChan
   ( EventChan
   , Chan
   , newChan

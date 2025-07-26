@@ -23,7 +23,7 @@ parseInputConfig :: Input.InputConfigurationL () -> EventL ()
 parseInputConfig = parseInput . Input.parseInputConfiguration
 
 parseInputApi :: Input.InputApiL () -> EventL ()
-parseInputApi = parseInput . Input.parseInputApiEvent
+parseInputApi = parseInput . Input.parseInputApi
 
 parseInputEvent :: Input.InputEventL () -> EventL ()
 parseInputEvent = parseInput . Input.parseInputEvent

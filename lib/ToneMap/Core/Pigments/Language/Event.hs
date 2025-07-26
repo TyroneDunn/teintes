@@ -29,14 +29,14 @@ parsePigmentsStoreEvent script = Free (ParsePigmentsStoreEvent script Pure)
 
 type PigmentsStoreConfigurationL = Free PigmentsStoreConfigurationF
 
-configPigmentsFileStore :: FilePath -> PigmentsStoreConfigurationL ()
-configPigmentsFileStore filePath = Free (ConfigStore (FileStoreSchema filePath) Pure)
-
 data PigmentsStoreConfigurationF next
   = ConfigStore StoreSchema (() -> next)
 
 instance Functor PigmentsStoreConfigurationF where
   fmap g (ConfigStore schema next) = ConfigStore schema (g . next)
+
+configPigmentsFileStore :: FilePath -> PigmentsStoreConfigurationL ()
+configPigmentsFileStore filePath = Free (ConfigStore (FileStoreSchema filePath) Pure)
 
 
 type PigmentsStoreApiL = Free PigmentsStoreApiF

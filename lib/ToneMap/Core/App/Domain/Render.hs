@@ -8,5 +8,4 @@ import ToneMap.Core.Output.Domain.View ( View )
 data RenderRequestData
   = RenderError Error
   | RenderPigmentsData PigmentsRenderRequestData
-  | RenderModel Model
   | RenderView View

@@ -30,11 +30,6 @@ parseOutputF (ParseOutputConfiguration script next) = do
 parseOutputF (ParseOutputApi script next) = do
   result <- parseOutputApiL script
   return (next result)
-{-
-parseOutputF (ParseOutputEvent script next) = do
-  result <- parseOutputEventL script
-  return (next result)
--}
 
 
 parseOutputConfigurationL :: OutputConfigurationL a -> State (Model, EffectL ()) a
@@ -51,5 +46,5 @@ parseOutputApiL = foldFree parseOutputApiF
 
 parseOutputApiF :: OutputApiF a -> State (Model, EffectL ()) a
 parseOutputApiF (PutViewRequest _view next) = do
---  append (doSomething)
+  -- append (doSomething)
   return (next ())

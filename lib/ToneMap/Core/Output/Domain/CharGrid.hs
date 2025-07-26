@@ -75,7 +75,7 @@ zipWithDefault :: a -> [a] -> [b] -> [(a, b)]
 zipWithDefault da = zip'
   where
     zip' []     []     = []
-    zip' (x:xs) []     = []
+    zip' (_:_)  []     = []
     zip' []     (y:ys) = (da, y) : zip' [] ys
     zip' (x:xs) (y:ys) = (x, y)  : zip' xs ys 
 

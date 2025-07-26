@@ -10,8 +10,8 @@ data MixtureUnitType
   deriving (Eq,Ord)
 
 getMUTypeID :: MixtureUnitType -> ID
-getMUTypeID (MUPigment id) = id
-getMUTypeID (MUMixture id) = id
+getMUTypeID (MUPigment pid) = pid
+getMUTypeID (MUMixture mid) = mid
 
 data MixtureUnit
   = MixtureUnit { muType     :: MixtureUnitType

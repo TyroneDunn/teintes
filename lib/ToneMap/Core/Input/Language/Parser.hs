@@ -48,7 +48,7 @@ parseInputConfigurationL = foldFree parseInputConfigurationF
 
 parseInputConfigurationF :: InputConfigurationF a -> State (Model, EffectL ()) a
 parseInputConfigurationF (ConfigureInput handle next) = do
-  append (assignInput handle)
+  append (assignInput handle >> startListening)
   return (next ())
 
 

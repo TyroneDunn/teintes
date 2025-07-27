@@ -3,9 +3,9 @@ module Spec.Core.Input.LanguageSpec where
 
 import ToneMap.Core.App ( Model(..) )
 import ToneMap.Core.Input.Language
-  ( input
+  ( configInput
   , keyPressed
-  , parseInputDeclarationL
+  , parseInputConfigurationL
   , parseInputApiL
   , parseInputEventL
   , requestStartListening
@@ -19,20 +19,22 @@ import Test.Hspec ( Spec, describe, it, shouldBe )
 
 {- TODO:
 Define a method to test and ensure produced effects from parsing are as expected...  -}
+
+
 spec :: Spec
 spec = do
-  describe "parseInputDeclarationL" do
-    it "should parse input declaration without exceptions" do
-      let inputDecl  = input stdin
-          (model, _) = execState (parseInputDeclarationL inputDecl) (Model, Pure ())
+  describe "parseInputConfigurationL" do
+    it "should parse input configuration without exceptions" do
+      let inputConfig = configInput stdin
+          (model, _)  = execState (parseInputConfigurationL inputConfig) initialState
       model `shouldBe` Model
    -- effects `shouldBe` assignInput stin 
       return ()
 
-  describe "interpretParseInputDeclarationEffects" do
-    it "should interpret the input declaration parse result" do
-      let inputDecl = input stdin
-          (_, effects) = execState (parseInputDeclarationL inputDecl) (Model, Pure ())
+  describe "interpretParseInputConfigurationEffects" do
+    it "should interpret the input configuration parse result" do
+      let inputConfig  = configInput stdin
+          (_, effects) = execState (parseInputConfigurationL inputConfig) initialState
       interpretEffectL effects
       return ()
 
@@ -40,14 +42,14 @@ spec = do
   describe "parseInputApiL" do
     it "should parse start listening input api event without exceptions" do
       let inputApi = requestStartListening
-          (model, _) = execState (parseInputApiL inputApi) (Model, Pure ())
+          (model, _) = execState (parseInputApiL inputApi) initialState
       model `shouldBe` Model
    -- effects `shouldBe` ...
       return ()
 
     it "should parse stop listening input api event without exceptions" do
       let inputApi = requestStopListening
-          (model, _) = execState (parseInputApiL inputApi) (Model, Pure ())
+          (model, _) = execState (parseInputApiL inputApi) initialState
       model `shouldBe` Model
    -- effects `shouldBe` ...
       return ()
@@ -56,12 +58,15 @@ spec = do
   describe "parseInputEventL" do
     it "should parse key pressed input event without exceptions" do
       let inputEvent = keyPressed ' '
-          (model, effects) = execState (parseInputEventL inputEvent) (Model, Pure ())
+          (model, effects) = execState (parseInputEventL inputEvent) initialState
       interpretEffectL effects
       model `shouldBe` Model
 
     it "should parse quit key pressed input event without exceptions" do
       let inputEvent = keyPressed 'q'
-          (model, effects) = execState (parseInputEventL inputEvent) (Model, Pure ())
+          (model, effects) = execState (parseInputEventL inputEvent) initialState
       interpretEffectL effects
       model `shouldBe` Model
+
+    where
+      initialState = (Model, Pure ())

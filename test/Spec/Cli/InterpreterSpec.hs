@@ -3,7 +3,7 @@ module Spec.Cli.InterpreterSpec where
 
 import ToneMap.Core.App ( Model(..) )
 import ToneMap.Core.App ( parseEventL )
-import ToneMap.Core.App ( provideStdInitSequence, requestTerminateApp )
+import ToneMap.Core.App ( configureStdCli, requestTerminateApp )
 import ToneMap.Cli.Runtime ( newRuntime )
 import ToneMap.Cli.Interpreter ( interpretEffectL )
 import Control.Monad.Free ( Free( Pure ) )
@@ -19,7 +19,7 @@ spec = do
       interpretEffectL runtime effects
       return ()
 
-    it "should interpret provide std init sequence script" do
-      let (_model, effects) = execState (parseEventL provideStdInitSequence) (Model, Pure ())
+    it "should interpret configure standard cli script" do
+      let (_model, effects) = execState (parseEventL configureStdCli) (Model, Pure ())
       runtime <- newRuntime
       interpretEffectL runtime effects

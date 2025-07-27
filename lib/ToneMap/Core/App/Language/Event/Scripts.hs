@@ -100,7 +100,7 @@ configFileStores = do
 
 configureStdIo :: EventL ()
 configureStdIo = do
-  configureOutput stdout 500 300
+  configOutput stdout 500 300
   configureInput stdin
 
 
@@ -119,8 +119,8 @@ keyPressed = parseInputEvent . Input.keyPressed
 
 
 -- Output Events
-configureOutput :: Handle -> Int -> Int -> EventL ()
-configureOutput handle w h = parseOutputConfig (Output.configureOutput handle w h)
+configOutput :: Handle -> Int -> Int -> EventL ()
+configOutput handle w h = parseOutputConfig (Output.configOutput handle w h)
 
 requestPutView :: View -> EventL ()
 requestPutView = parseOutputApi . Output.requestPutView

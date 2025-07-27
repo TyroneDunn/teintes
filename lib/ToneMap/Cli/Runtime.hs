@@ -1,7 +1,7 @@
 module ToneMap.Cli.Runtime
   ( Runtime(..), WorkerRefs(..), newRuntime ) where
 
-import ToneMap.Core.App.EventChan ( EventChan, newChan )
+import ToneMap.Core.App ( EventChan, newChan )
 import ToneMap.Cli.Input.Worker ( InputWorker )
 import ToneMap.Cli.Output.Worker ( OutputWorker )
 import Control.Concurrent.MVar ( MVar, newEmptyMVar )

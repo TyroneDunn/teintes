@@ -3,7 +3,6 @@ module ToneMap.Cli.Output.Interpreter where
 import ToneMap.Cli.Runtime ( Runtime(..), WorkerRefs(..) )
 import ToneMap.Cli.Output.Worker
   ( OutputWorker(..), OutputWorkerRequest(..), newOutputWorker )
-import ToneMap.Core.App.Domain ( Error(..) , failure )
 import ToneMap.Core.Output.Domain ( View( CliView ) )
 import ToneMap.Core.Output.Language.Effect
   ( OutputAssignmentF(..)
@@ -11,14 +10,12 @@ import ToneMap.Core.Output.Language.Effect
   , OutputControlF(..)
   , OutputControlL )
 import Control.Concurrent.MVar
-  ( MVar
-  , newEmptyMVar
+  ( newEmptyMVar
   , putMVar
   , tryReadMVar
   , takeMVar
   , tryTakeMVar )
 import Control.Monad.Free ( foldFree )
-import Control.Concurrent ( ThreadId )
 
 interpretOutputAssignmentL :: Runtime -> OutputAssignmentL a -> IO a
 interpretOutputAssignmentL runtime script
@@ -56,5 +53,5 @@ interpretOutputControlF runtime (PutView (CliView charGrid) next) = do
       responseMVar <- newEmptyMVar
       putMVar requestMVar (DisplayRequest charGrid responseMVar)
       result <- takeMVar responseMVar
-      pure (next ())
+      pure (next result)
     Nothing -> pure (next ()) -- TODO - Dispatch output worker doesn't exist error to event queue

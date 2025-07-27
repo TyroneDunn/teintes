@@ -14,7 +14,8 @@ interpretInputAssignmentF :: Runtime -> L.InputAssignmentF a -> IO a
 interpretInputAssignmentF
   (Runtime eventChan workerRefs)
   (L.AssignInput handle next) = do
-    putStrLn ("[DEBUG] - Cli.Input.Interpreter - Interpret Assign Input")
+    -- TODO - improve logic, ensure worker not already assigned before creating a new worker
+    putStrLn ("[DEBUG] - Cli.Input.Interpreter - Assign Input")
     eInputWorker <- newInputWorker handle eventChan
     case eInputWorker of
       Right iw -> do putInputWorker workerRefs iw

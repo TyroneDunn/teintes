@@ -24,13 +24,13 @@ parseOutputApi script = Free (ParseOutputApi script Pure)
 
 type OutputConfigurationL = Free OutputConfigurationF
 
-data OutputConfigurationF next = ConfigureOutput Handle (() -> next)
+data OutputConfigurationF next = ConfigOutput Handle (() -> next)
 
 instance Functor OutputConfigurationF where
-  fmap g (ConfigureOutput h next) = ConfigureOutput h (g . next) 
+  fmap g (ConfigOutput h next) = ConfigOutput h (g . next) 
 
-configureOutput :: Handle -> Width -> Height -> OutputConfigurationL ()
-configureOutput handle _w _h = Free (ConfigureOutput handle Pure)
+configOutput :: Handle -> Width -> Height -> OutputConfigurationL ()
+configOutput handle _w _h = Free (ConfigOutput handle Pure)
 
 
 type OutputApiL = Free OutputApiF

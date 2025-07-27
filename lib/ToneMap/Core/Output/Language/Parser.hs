@@ -36,7 +36,7 @@ parseOutputConfigurationL :: OutputConfigurationL a -> State (Model, EffectL ())
 parseOutputConfigurationL script = foldFree parseOutputConfigurationF script
 
 parseOutputConfigurationF :: OutputConfigurationF a -> State (Model, EffectL ()) a
-parseOutputConfigurationF (ConfigureOutput handle next) = do
+parseOutputConfigurationF (ConfigOutput handle next) = do
   append (assignOutput handle)
   return (next ())
 

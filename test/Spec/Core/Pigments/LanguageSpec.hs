@@ -4,10 +4,10 @@ module Spec.Core.Pigments.LanguageSpec where
 import ToneMap.Core.App ( Model(..), mkID )
 import ToneMap.Core.Pigments.Domain ( Pigment(..) )
 import ToneMap.Core.Pigments.Language
-  ( parsePigmentsStoreDeclarationL
+  ( parsePigmentsStoreConfigurationL
   , parsePigmentsStoreApiL
   , parsePigmentsStoreEventL
-  , declarePigmentsFileStore
+  , configPigmentsFileStore
   , requestLoadPigments
   , requestLoadPigment
   , pigmentLoaded )
@@ -23,12 +23,10 @@ ie:  actualEffects `shouldBe` expectedEffects
 -}
 spec :: Spec
 spec = do
-  describe "parsePigmentsStoreDeclarationL" do
-    it "should parse pigments store declaration without exceptions" do
-      let pigmentsStoreDecl = declarePigmentsFileStore ""
-          (model, _) = execState
-                         (parsePigmentsStoreDeclarationL pigmentsStoreDecl)
-                         (Model, Pure ())
+  describe "parsePigmentsStoreConfigurationL" do
+    it "should parse pigments store configuration without exceptions" do
+      let parse = parsePigmentsStoreConfigurationL pigmentsStoreConfig
+          (model, _) = execState parse initialState
       model `shouldBe` Model
       return ()
 
@@ -39,16 +37,14 @@ spec = do
         Left _ -> return () -- TODO - Fail test
         Right pid -> do
           let pigmentsStoreApi = requestLoadPigment pid
-              (model, _) = execState
-                             (parsePigmentsStoreApiL pigmentsStoreApi)
-                             (Model, Pure ())
+              parse = parsePigmentsStoreApiL pigmentsStoreApi
+              (model, _) = execState parse initialState
           model `shouldBe` Model
 
     it "should parse pigments store api event without exceptions" do
       let pigmentsStoreApi = requestLoadPigments
-          (model, _) = execState
-                         (parsePigmentsStoreApiL pigmentsStoreApi)
-                         (Model, Pure ())
+          parse = parsePigmentsStoreApiL pigmentsStoreApi
+          (model, _) = execState parse initialState
       model `shouldBe` Model
       return ()
 
@@ -59,16 +55,20 @@ spec = do
       case stubId of
         Left _ -> return ()  -- TODO - fail test
         Right id -> do
-          let (model, _) = execState
-                             (parsePigmentsStoreEventL (pigmentLoaded id stubPigment))
-                             (Model, Pure ())
+          let parse = parsePigmentsStoreEventL (pigmentLoaded id stubPigment)
+              (model, _) = execState parse initialState
           model `shouldBe` Model
           return ()
 
 
-  describe "interpretPigmentsDeclarationEffects" do
-    it "should interpret the pigments declaration parse result" do
-      let pigmentsStoreDecl = declarePigmentsFileStore ""
-          (_, effects) = execState (parsePigmentsStoreDeclarationL pigmentsStoreDecl) (Model, Pure ())
+  describe "interpretPigmentsConfigurationEffects" do
+    it "should interpret the pigments configuration parse result" do
+      let pigmentsStoreConfig = configPigmentsFileStore ""
+          parse = parsePigmentsStoreConfigurationL pigmentsStoreConfig
+          (_, effects) = execState parse initialState
       interpretEffectL effects
       return ()
+
+  where
+    pigmentsStoreConfig = configPigmentsFileStore ""
+    initialState = (Model, Pure ())

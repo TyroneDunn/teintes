@@ -52,16 +52,16 @@ interpretInputControlF
       Nothing -> pure (next ())
               -- TODO - Dispatch Input worker failed assignment error
 
-interpretInputControlF
-  (Runtime _eventChan (WorkerRefs inputWorkerRef _))
-  (L.StopListening next) = do
-    mInputWorker <- tryReadMVar inputWorkerRef
-    case mInputWorker of
-      Just (InputWorker _ requestVar)  -> do
-        responseVar <- newEmptyMVar
-        putMVar requestVar (StopListeningRequest responseVar)
-        result <- takeMVar responseVar
-     -- TODO - put result in event queue
-        pure (next result)
-      Nothing -> pure (next ())
-              -- TODO - Dispatch Input worker failed termination error
+interpretInputControlF runtime (L.StopListening next) = do
+  let Runtime { rtWorkerRefs = workerRefs } = runtime
+      WorkerRefs { wrInputWorker = iwRefVar } = workerRefs
+        
+  mInputWorker <- tryReadMVar iwRefVar
+  case mInputWorker of
+    Just (InputWorker _ requestVar)  -> do
+      responseVar <- newEmptyMVar
+      putMVar requestVar (StopListeningRequest responseVar)
+      result <- takeMVar responseVar
+      pure (next result)
+    Nothing -> pure (next ())
+            -- TODO - Dispatch Input worker failed termination error

@@ -1,10 +1,10 @@
 module ToneMap.Cli.Interpreter where
 
 import ToneMap.Core.App.Language.Effect ( EffectL, EffectF(..) )
-import ToneMap.Core.App.Domain ( Error(..), RenderRequestData(..) )
+import ToneMap.Core.App.Domain ( Error(..) )
 import ToneMap.Cli.Runtime ( Runtime(..) )
 import ToneMap.Cli.Input.Interpreter ( interpretInputAssignmentL, interpretInputControlL )
-import ToneMap.Cli.Output.Interpreter ( interpretOutputAssignmentL, interpretOutputControlL )
+import ToneMap.Cli.UI.Interpreter ( interpretOutputAssignmentL )
 import ToneMap.Cli.Pigments.Interpreter ( interpretPigmentsStoreInitialisationL, interpretPigmentsStoreControlL )
 import Control.Monad.Free ( foldFree )
 import System.Exit ( exitSuccess )
@@ -17,19 +17,13 @@ interpretEffectF (Runtime _eventChan _) (DispatchEvent _event next) = do
     putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Dispatch Event"
     pure (next ())
 
-interpretEffectF (Runtime _eventChan _) (Render (RenderView _view) next) = do
-    -- TODO - Dispatch event to output worker and interpreter
-    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Render View"
-    pure (next ())
-
 interpretEffectF (Runtime _eventChan _) (Render _ next) = do
     putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Render"
     pure (next ())
 
-interpretEffectF (Runtime _eventChan _) (TerminateApp next) = do
-    putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Terminate App"
-    _ <- exitSuccess
-    pure (next ())
+-- TODO - Ensure refs are disposed of safely
+interpretEffectF _ (TerminateApp _) = exitSuccess
+
 
 interpretEffectF (Runtime _eventChan _) (ThrowError UnhandledEvent next) = do
     putStrLn "[DEBUG] - ToneMap.Cli.Interpreter - Error - Unhandled Event"
@@ -51,10 +45,6 @@ interpretEffectF runtime (EvalInputControl effect next) = do
 
 interpretEffectF runtime (EvalOutputAssignment effect next) = do
     result <- interpretOutputAssignmentL runtime effect
-    pure (next result)
-
-interpretEffectF runtime (EvalOutputControl effect next) = do
-    result <- interpretOutputControlL runtime effect
     pure (next result)
     
 

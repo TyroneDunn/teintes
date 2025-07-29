@@ -2,7 +2,7 @@ module ToneMap.Core.Output.Language.Parser where
 
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
-import ToneMap.Core.App.Language.Effect.Scripts ( assignOutput, putView )
+import ToneMap.Core.App.Language.Effect.Scripts ( assignOutput )
 import ToneMap.Core.Output.Language.Event
   ( OutputL
   , OutputF(..)
@@ -27,24 +27,10 @@ parseOutputF (ParseOutputConfiguration script next) = do
   result <- parseOutputConfigurationL script
   return (next result)
 
-parseOutputF (ParseOutputApi script next) = do
-  result <- parseOutputApiL script
-  return (next result)
-
-
 parseOutputConfigurationL :: OutputConfigurationL a -> State (Model, EffectL ()) a
 parseOutputConfigurationL script = foldFree parseOutputConfigurationF script
 
 parseOutputConfigurationF :: OutputConfigurationF a -> State (Model, EffectL ()) a
 parseOutputConfigurationF (ConfigOutput handle next) = do
   append (assignOutput handle)
-  return (next ())
-
-
-parseOutputApiL :: OutputApiL a -> State (Model, EffectL ()) a
-parseOutputApiL = foldFree parseOutputApiF
-
-parseOutputApiF :: OutputApiF a -> State (Model, EffectL ()) a
-parseOutputApiF (PutViewRequest view next) = do
-  append (putView view)
   return (next ())

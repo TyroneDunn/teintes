@@ -2,11 +2,7 @@ module ToneMap.Core.Pigments.Language.Parser where
 
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
-import ToneMap.Core.App.Language.Effect.Scripts
-  ( initPigmentsStore
-  , displayPigment
-  , displayPigments
-  , savePigment )
+import ToneMap.Core.App.Language.Effect.Scripts ( initPigmentsStore, savePigment )
 import ToneMap.Core.Pigments.Language.Event
   ( PigmentsStoreL
   , PigmentsStoreF(..)
@@ -31,15 +27,15 @@ parsePigmentsStoreL = foldFree parsePigmentsStoreF
 parsePigmentsStoreF :: PigmentsStoreF a -> State (Model, EffectL ()) a
 parsePigmentsStoreF (ParsePigmentsStoreConfiguration script next) = do
   result <- parsePigmentsStoreConfigurationL script
-  return (next result)
+  pure (next result)
 
 parsePigmentsStoreF (ParsePigmentsStoreApi script next) = do
   result <- parsePigmentsStoreApiL script
-  return (next result)
+  pure (next result)
 
 parsePigmentsStoreF (ParsePigmentsStoreEvent script next) = do
   result <- parsePigmentsStoreEventL script
-  return (next result)
+  pure (next result)
 
 
 parsePigmentsStoreConfigurationL :: PigmentsStoreConfigurationL a -> State (Model, EffectL ()) a
@@ -48,7 +44,7 @@ parsePigmentsStoreConfigurationL = foldFree parsePigmentsStoreConfigurationF
 parsePigmentsStoreConfigurationF :: PigmentsStoreConfigurationF a -> State (Model, EffectL ()) a
 parsePigmentsStoreConfigurationF (ConfigStore schema next) = do
   append (initPigmentsStore schema)
-  return (next ())
+  pure (next ())
 
 
 parsePigmentsStoreApiL :: PigmentsStoreApiL a -> State (Model, EffectL ()) a
@@ -56,16 +52,14 @@ parsePigmentsStoreApiL = foldFree parsePigmentsStoreApiF
 
 parsePigmentsStoreApiF :: PigmentsStoreApiF a -> State (Model, EffectL ()) a
 parsePigmentsStoreApiF (LoadPigmentRequest pid next) = do
-  append (displayPigment pid)
-  return (next ())
- 
+  pure (next ())
+
 parsePigmentsStoreApiF (LoadPigmentsRequest next) = do
-  append displayPigments
-  return (next ())
- 
+  pure (next ())
+
 parsePigmentsStoreApiF (StorePigmentRequest pid pigment next) = do
   append (savePigment pid pigment)
-  return (next ())
+  pure (next ())
 
 
 -- TODO - Define PigmentsStoreEventL parsers
@@ -74,19 +68,19 @@ parsePigmentsStoreEventL = foldFree parsePigmentsStoreEventF
 
 parsePigmentsStoreEventF :: PigmentsStoreEventF a -> State (Model, EffectL ()) a
 parsePigmentsStoreEventF (PigmentLoaded _pid _pigment next) = do
-  return (next ())
+  pure (next ())
 
 parsePigmentsStoreEventF (LoadPigmentFailure _pid _err next) = do
-  return (next ())
+  pure (next ())
 
 parsePigmentsStoreEventF (PigmentsLoaded _pigments next) = do
-  return (next ())
+  pure (next ())
 
 parsePigmentsStoreEventF (LoadPigmentsFailure _err next) = do
-  return (next ())
+  pure (next ())
 
 parsePigmentsStoreEventF (PigmentStored _pid _pigment next) = do
-  return (next ())
+  pure (next ())
 
 parsePigmentsStoreEventF (StorePigmentFailure _pid _pigment _error next) = do
-  return (next ())
+  pure (next ())

@@ -64,33 +64,22 @@ library
                       ToneMap.Core.Colours,
                       ToneMap.Core.Mixtures,
                       ToneMap.Core.Pigments,
-
                       ToneMap.Core.App.Infrustructure,
-
                       ToneMap.Core.Input.Language,
-
                       ToneMap.Core.Output.Domain,
                       ToneMap.Core.Output.Domain.CharGrid,
                       ToneMap.Core.Output.Language,
-
                       ToneMap.Core.Pigments.Domain,
                       ToneMap.Core.Pigments.Language,
 
-
-                      --ToneMap.Cli.Control,
                       ToneMap.Cli.Interpreter,
                       ToneMap.Cli.Runtime,
-
                       ToneMap.Cli.Input.Interpreter,
                       ToneMap.Cli.Input.Worker,
-
-                      ToneMap.Cli.Output.Interpreter,
-                      ToneMap.Cli.Output.Worker,
-                      ToneMap.Cli.Output.IO,
-
                       ToneMap.Cli.Pigments.Interpreter,
                       ToneMap.Cli.Pigments.Worker,
-
+                      ToneMap.Cli.UI.Interpreter,
+                      ToneMap.Cli.UI.Worker,
 
                       ToneMap.Croquis.Interpreter,
                       ToneMap.Croquis.Input.Interpreter,
@@ -153,11 +142,6 @@ library
                       ToneMap.Core.Pigments.Language.Event,
                       ToneMap.Core.Pigments.Language.Parser,
 
-                      --ToneMap.Cli.Input.Interpreter,
-                      --ToneMap.Cli.Input.Worker,
-                      --ToneMap.Cli.CliOutput.Interpreter,
-                      --ToneMap.Cli.Pigments.Interpreter,
-
                       ToneMap.Common.Function,
                     
     -- LANGUAGE extensions used by modules in this package.
@@ -180,6 +164,7 @@ library
                       mtl,
                       random,
                       text
+                      -- TODO - remove unused mtl and text dependencies
 
     -- Directories containing source files.
     hs-source-dirs:   lib

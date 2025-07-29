@@ -6,23 +6,10 @@ import System.IO ( Handle )
 
 type OutputAssignmentL = Free OutputAssignmentF
 
-data OutputAssignmentF next
-  = AssignOutput Handle (() -> next)
+data OutputAssignmentF next = AssignOutput Handle (() -> next)
 
 instance Functor OutputAssignmentF where
-  fmap g (AssignOutput hdl next) = AssignOutput hdl (g . next)
+  fmap g (AssignOutput handle next) = AssignOutput handle (g . next)
 
 assignOutput :: Handle -> OutputAssignmentL ()
-assignOutput hdl = Free (AssignOutput hdl Pure)
-
-
-type OutputControlL = Free OutputControlF
-
-data OutputControlF next
-  = PutView View (() -> next)
-
-instance Functor OutputControlF where
-  fmap g (PutView view next) = PutView view (g . next)
-
-putView :: View -> OutputControlL ()
-putView view = Free (PutView view Pure)
+assignOutput handle = Free (AssignOutput handle Pure)

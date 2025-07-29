@@ -1,5 +1,5 @@
 module ToneMap.Core.App.Domain.Model
-  ( Model(..) ) where
+  ( Model(..), initialModel ) where
 
 data Model = Model
   deriving (Eq, Show)
@@ -22,3 +22,6 @@ data InspectorModel = InspectorModel
   , body     :: String
   }
   deriving (Show,Read)
+
+initialModel :: Model
+initialModel = Model

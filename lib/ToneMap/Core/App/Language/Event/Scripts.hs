@@ -12,7 +12,7 @@ import qualified ToneMap.Core.Mixtures.Language.Event as Mixtures
 import ToneMap.Core.Pigments.Domain ( Pigment )
 import qualified ToneMap.Core.Pigments.Language.Event as Pigments
 import Control.Monad.Free ( Free(..) )
-import System.IO ( Handle, stdin, stdout )
+import System.IO ( Handle, stdout )
 
 
 -- Language Domains
@@ -34,9 +34,6 @@ parseOutput script = Free (ParseOutput script Pure)
 
 parseOutputConfig :: Output.OutputConfigurationL () -> EventL ()
 parseOutputConfig = parseOutput . Output.parseOutputConfiguration
-
-parseOutputApi :: Output.OutputApiL () -> EventL ()
-parseOutputApi = parseOutput . Output.parseOutputApi
 
 
 parseColoursStore :: Colours.ColoursStoreL () -> EventL ()
@@ -100,8 +97,8 @@ configFileStores = do
 
 configureStdIo :: EventL ()
 configureStdIo = do
-  configOutput stdout 500 300
-  configureInput stdin
+  configOutput stdout
+  --configureInput stdin
 
 
 -- Input Events
@@ -119,11 +116,8 @@ keyPressed = parseInputEvent . Input.keyPressed
 
 
 -- Output Events
-configOutput :: Handle -> Int -> Int -> EventL ()
-configOutput handle w h = parseOutputConfig (Output.configOutput handle w h)
-
-requestPutView :: View -> EventL ()
-requestPutView = parseOutputApi . Output.requestPutView
+configOutput :: Handle -> EventL ()
+configOutput = parseOutputConfig . Output.configOutput
 
 
 -- Colours Events

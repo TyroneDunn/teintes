@@ -9,17 +9,12 @@ type OutputL = Free OutputF
 
 data OutputF next
   = forall a. ParseOutputConfiguration (OutputConfigurationL a) (a -> next)
-  | forall a. ParseOutputApi (OutputApiL a) (a -> next)
 
 instance Functor OutputF where
   fmap g (ParseOutputConfiguration script next) = ParseOutputConfiguration script (g . next)
-  fmap g (ParseOutputApi script next) = ParseOutputApi script (g . next)
 
 parseOutputConfiguration :: OutputConfigurationL a -> OutputL a
 parseOutputConfiguration script = Free (ParseOutputConfiguration script Pure) 
-
-parseOutputApi :: OutputApiL a -> OutputL a
-parseOutputApi script = Free (ParseOutputApi script Pure) 
 
 
 type OutputConfigurationL = Free OutputConfigurationF
@@ -29,8 +24,8 @@ data OutputConfigurationF next = ConfigOutput Handle (() -> next)
 instance Functor OutputConfigurationF where
   fmap g (ConfigOutput h next) = ConfigOutput h (g . next) 
 
-configOutput :: Handle -> Width -> Height -> OutputConfigurationL ()
-configOutput handle _w _h = Free (ConfigOutput handle Pure)
+configOutput :: Handle -> OutputConfigurationL ()
+configOutput handle = Free (ConfigOutput handle Pure)
 
 
 type OutputApiL = Free OutputApiF

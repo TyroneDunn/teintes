@@ -5,7 +5,7 @@ import ToneMap.Core.App.Language.Effect ( EffectF (..), EffectL )
 import ToneMap.Core.App.Language.Event ( EventL )
 import ToneMap.Core.Input.Language.Effect ( InputAssignmentL, InputControlL )
 import qualified ToneMap.Core.Input.Language.Effect as Input
-import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL, OutputControlL )
+import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
 import qualified ToneMap.Core.Output.Language.Effect as Output
 import ToneMap.Core.Output.Domain ( View )
 import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment, PigmentsRenderRequestData(..) ) 
@@ -30,23 +30,6 @@ throwError err
 
 unhandledEvent :: EffectL ()
 unhandledEvent = throwError UnhandledEvent
-
-
--- Render
-render :: RenderRequestData -> EffectL ()
-render rd = Free (Render rd Pure)
-
-renderError :: Error -> EffectL ()
-renderError = render . RenderError
-
-renderView :: View -> EffectL ()
-renderView = render . RenderView
-
-renderPigment :: Pigment -> EffectL ()
-renderPigment = render . RenderPigmentsData . RequestPigmentRender
-
-renderPigments :: PigmentsMap -> EffectL ()
-renderPigments = render . RenderPigmentsData . RequestPigmentsRender
 
 
 -- Input
@@ -74,12 +57,6 @@ evalOutputAssignment script
 assignOutput :: Handle -> EffectL ()
 assignOutput handle = evalOutputAssignment (Output.assignOutput handle)
 
-evalOutputControl :: OutputControlL a -> EffectL a
-evalOutputControl script = Free (EvalOutputControl script Pure)
-
-putView :: View -> EffectL ()
-putView view = evalOutputControl (Output.putView view)
-
 
 -- Pigments Store
 evalPigmentsStoreInitialisation :: PigmentsStoreInitialisationL a -> EffectL a
@@ -100,26 +77,13 @@ loadPigment pid = evalPigmentsStoreControl (PE.loadPigment pid)
 storePigment :: ID -> Pigment -> EffectL (Result ())
 storePigment pid pigment = evalPigmentsStoreControl (PE.storePigment pid pigment)
 
-displayPigment :: ID -> EffectL ()
-displayPigment pid = do
-  ep <- loadPigment pid
-  case ep of
-    Left  err -> throwError err
-    Right p   -> renderPigment p
-
-displayPigments :: EffectL ()
-displayPigments = do
-  eps <- loadPigments
-  case eps of
-    Left  err -> throwError err
-    Right ps  -> renderPigments ps
-
 savePigment :: ID -> Pigment -> EffectL ()
 savePigment pid p = do
   eresult <- storePigment pid p 
   case eresult of
     Left err -> throwError err
-    Right _  -> renderPigment p
+    Right _  -> -- renderPigment p
+                return ()
 
 
 -- ...

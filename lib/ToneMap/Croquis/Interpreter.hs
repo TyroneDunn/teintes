@@ -4,7 +4,7 @@ import ToneMap.Core.App.Language.Effect ( EffectL, EffectF(..) )
 import ToneMap.Croquis.Input.Interpreter
   ( interpretInputAssignmentL, interpretInputControlL )
 import ToneMap.Croquis.Output.Interpreter
-  ( interpretOutputAssignmentL, interpretOutputControlL )
+  ( interpretOutputAssignmentL )
 import ToneMap.Croquis.Pigments.Interpreter
   ( interpretPigmentsStoreInitialisationL, interpretPigmentsStoreControlL )
 import Control.Monad.Free ( foldFree )
@@ -39,10 +39,6 @@ interpretEffectF (EvalInputControl effect next) = do
 
 interpretEffectF (EvalOutputAssignment effect next) = do
   result <- interpretOutputAssignmentL effect
-  pure (next result)
-
-interpretEffectF (EvalOutputControl effect next) = do
-  result <- interpretOutputControlL effect
   pure (next result)
 
 interpretEffectF (EvalPigmentsStoreInitialisation effect next) = do

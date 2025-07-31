@@ -45,13 +45,13 @@ optsParser =  CommandOption <$> commandParser
 commandParser :: Parser Command
 commandParser = hsubparser
   (  command "init"   (info (pure Init)       (progDesc "Create an empty Teites repository"))
-  <> command "add"    (info addResourceParser (progDesc "Add resource to repository"))
-  <> command "rm"     (info addResourceParser (progDesc "Remove resource to repository")) -- TODO - use remove resource parser
-  <> command "update" (info addResourceParser (progDesc "Update resource"))
-  <> command "show"   (info addResourceParser (progDesc "Show resource"))  )
+  <> command "add"    (info addCommandParser (progDesc "Add resource to repository"))
+  <> command "rm"     (info addCommandParser (progDesc "Remove resource to repository")) -- TODO - use remove resource parser
+  <> command "update" (info addCommandParser (progDesc "Update resource"))
+  <> command "show"   (info addCommandParser (progDesc "Show resource"))  )
 
-addResourceParser :: Parser Command
-addResourceParser = Command <$> argument parseResource
+addCommandParser :: Parser Command
+addCommandParser = Command <$> argument parseResource
   (  metavar "RESOURCE"
   <> help "Resource to select: pigment | mixture | colour" )
 

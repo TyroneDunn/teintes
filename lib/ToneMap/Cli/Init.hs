@@ -1,8 +1,7 @@
-module ToneMap.Cli.Init where
+module ToneMap.Cli.Init ( initialiseRepository ) where
 
 import System.Directory ( createDirectory, doesDirectoryExist )
 import System.IO ( writeFile )
-
 
 teintesDir = ".teintes/"
 dataDir    = ".teintes/data/"

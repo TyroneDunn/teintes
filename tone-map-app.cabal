@@ -74,6 +74,12 @@ library
 
                       ToneMap.Cli.Interpreter,
                       ToneMap.Cli.Runtime,
+                      ToneMap.Cli.Commands,
+                      ToneMap.Cli.Commands.Init,
+                      ToneMap.Cli.Domain,
+                      ToneMap.Cli.Options,
+                      ToneMap.Cli.Utils,
+                      
                       ToneMap.Cli.Input.Interpreter,
                       ToneMap.Cli.Input.Worker,
                       ToneMap.Cli.Pigments.Interpreter,
@@ -156,12 +162,14 @@ library
                       vty >= 6.0,
                       vty-crossplatform,
                       containers,
+                      directory,
                       free,
                       either,
                       linear,
                       microlens,
                       microlens-th,
                       mtl,
+                      optparse-applicative,
                       random,
                       text
                       -- TODO - remove unused mtl and text dependencies
@@ -189,8 +197,6 @@ executable tone-map-app
     build-depends:
         base ^>=4.17.2.1,
         tone-map-app,
-        optparse-applicative,
-        
 
     -- Directories containing source files.
     hs-source-dirs:   app

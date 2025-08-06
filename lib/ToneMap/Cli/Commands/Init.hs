@@ -1,14 +1,14 @@
 module ToneMap.Cli.Commands.Init ( initialiseRepository ) where
 
-import System.Directory ( createDirectory, doesDirectoryExist )
+import ToneMap.Cli.Utils ( teintesDir, dataDir, repositoryExists )
+import Data.Map ( Map )
+import qualified Data.Map as M ( empty ) 
+import System.Directory ( createDirectory )
 import System.IO ( writeFile )
-
-teintesDir = ".teintes/"
-dataDir    = ".teintes/data/"
 
 initialiseRepository :: IO ()
 initialiseRepository = do
-  exists <- doesDirectoryExist teintesDir
+  exists <- repositoryExists
   if not exists
     then createTeintesRepository
     else showRepositoryAlreadyExistsError
@@ -20,9 +20,9 @@ createTeintesRepository = do
   writeFile (dataDir ++ "colours.dat")  e
   writeFile (dataDir ++ "mixtures.dat") e
   writeFile (dataDir ++ "pigments.dat") e
-  putStrLn "Teintes repository initialised"
+  putStrLn "[INFO] - Teintes repository initialised"
     where
       e = show (M.empty :: Map Int Int)
 
 showRepositoryAlreadyExistsError :: IO ()
-showRepositoryAlreadyExistsError = putStrLn "[Error] - Repository already exists"
+showRepositoryAlreadyExistsError = putStrLn "[ERROR] - Repository already exists"

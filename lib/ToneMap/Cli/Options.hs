@@ -1,6 +1,11 @@
 module ToneMap.Cli.Options where
 
+import ToneMap.Cli.Domain ( Command(..), Resource(..) )
 import Options.Applicative
+import Data.Char ( toUpper )
+
+parseOptions :: IO Command
+parseOptions = execParser optionsInfo
 
 optionsInfo :: ParserInfo Command
 optionsInfo = info (commandParser <**> helper <**> simpleVersioner "0.0.1")

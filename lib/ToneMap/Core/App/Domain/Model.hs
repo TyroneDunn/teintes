@@ -1,7 +1,10 @@
 module ToneMap.Core.App.Domain.Model
   ( Model(..), initialModel ) where
 
-data Model = Model
+-- todo - Improve Model data type naming
+--          suggestions: State, AppState, ...
+data Model
+  = Model
   deriving (Eq, Show)
 {-  { statusMessage  :: String
   , errorMessage   :: String

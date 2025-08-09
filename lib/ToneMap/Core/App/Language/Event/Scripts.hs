@@ -7,7 +7,7 @@ import qualified ToneMap.Core.Input.Language.Event as Input
 import qualified ToneMap.Core.Output.Language.Event as Output
 import ToneMap.Core.Colours.Domain ( Colour )
 import qualified ToneMap.Core.Colours.Language.Event as Colours
-import ToneMap.Core.Mixtures.Domain ( Mixture )
+import ToneMap.Core.Mixtures.Domain ( Mixture, MixtureUnit )
 import qualified ToneMap.Core.Mixtures.Language.Event as Mixtures
 import ToneMap.Core.Pigments.Domain ( Pigment )
 import qualified ToneMap.Core.Pigments.Language.Event as Pigments
@@ -146,6 +146,9 @@ requestLoadMixture = parseMixturesStoreApi . Mixtures.requestLoadMixture
 
 requestStoreMixture :: ID -> Mixture -> EventL ()
 requestStoreMixture mid mixture = parseMixturesStoreApi (Mixtures.requestStoreMixture mid mixture)
+
+requestAppendMixtureUnit :: ID -> MixtureUnit -> EventL ()
+requestAppendMixtureUnit mid mu = parseMixturesStoreApi (Mixtures.requestAppendMixtureUnit mid mu)
 
 
 -- Pigments Events

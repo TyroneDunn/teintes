@@ -45,7 +45,7 @@ removeCommandParser = Remove <$> hsubparser
 updateCommandParser :: Parser Command
 updateCommandParser = Update <$> hsubparser
   (  command "colour"  (info (Colour      <$> colourArgsParser)      (progDesc "Update colour resource"))
-  <> command "mixture" (info (Mixture     <$> mixtureArgsParser)     (progDesc "Update mixture resource"))
+  --  <> command "mixture" (info (Mixture     <$> mixtureArgsParser)     (progDesc "Update mixture resource"))
   --  <> command "munit"   (info (MixtureUnit <$> mixtureUnitArgsParser) (progDesc "Append mixture unit resource"))
   <> command "pigment" (info (Pigment     <$> pigmentArgsParser)     (progDesc "Update pigment resource"))
   <> help "Update resource: pigment | mixture | colour" )

@@ -133,6 +133,12 @@ requestLoadColour = parseColoursStoreApi . Colours.requestLoadColour
 requestStoreColour :: ID -> Colour -> EventL ()
 requestStoreColour mid colour = parseColoursStoreApi (Colours.requestStoreColour mid colour)
 
+requestModifyColour :: ID -> Colour -> EventL ()
+requestModifyColour mid colour = parseColoursStoreApi (Colours.requestModifyColour mid colour)
+
+requestRemoveColour :: ID -> EventL ()
+requestRemoveColour = parseColoursStoreApi . Colours.requestRemoveColour
+
 
 -- Mixtures Events
 configMixturesFileStore :: FilePath -> EventL ()

@@ -7,21 +7,20 @@ import Control.Concurrent.MVar ( newEmptyMVar, putMVar, tryReadMVar, takeMVar, t
 import Control.Monad.Free ( foldFree )
 
 interpretInputAssignmentL :: Runtime -> L.InputAssignmentL a -> IO a
-interpretInputAssignmentL runtime script
-  = foldFree (interpretInputAssignmentF runtime) script
+interpretInputAssignmentL runtime script = foldFree (interpretInputAssignmentF runtime) script
 
 interpretInputAssignmentF :: Runtime -> L.InputAssignmentF a -> IO a
 interpretInputAssignmentF
   (Runtime eventChan workerRefs)
   (L.AssignInput handle next) = do
-    -- TODO - improve logic, ensure worker not already assigned before creating a new worker
+    -- TODO - Ensure worker not already assigned before creating a new worker
     putStrLn ("[DEBUG] - Cli.Input.Interpreter - Assign Input")
     eInputWorker <- newInputWorker handle eventChan
     case eInputWorker of
       Right iw -> do putInputWorker workerRefs iw
-                     return (next ())
+                     pure (next ())
       Left _err -> do -- TODO - dispatch init iw failure error event to queue
-                     return (next ())
+                     pure (next ())
 
 putInputWorker :: WorkerRefs -> InputWorker -> IO ()
 putInputWorker workerRefs inputWorker = do
@@ -30,7 +29,7 @@ putInputWorker workerRefs inputWorker = do
   case mIwRef of
     Nothing -> putMVar iwRefVar inputWorker
     Just _  -> do -- TODO - dispatch iw already exists error event to queue
-                  return ()
+                  pure ()
 
 
 interpretInputControlL :: Runtime -> L.InputControlL a -> IO a
@@ -39,7 +38,7 @@ interpretInputControlL runtime script
 
 interpretInputControlF :: Runtime -> L.InputControlF a -> IO a
 interpretInputControlF
-  (Runtime _eventChan (WorkerRefs inputWorkerRef _))
+  (Runtime _eventChan (WorkerRefs inputWorkerRef)) -- TODO - Replace signature level destructuring with inline destructuring
   (L.StartListening next) = do
     mInputWorker <- tryReadMVar inputWorkerRef
     case mInputWorker of

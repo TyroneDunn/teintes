@@ -44,11 +44,16 @@ data ColoursStoreApiF next
   = LoadColoursRequest (() -> next)
   | LoadColourRequest ID (() -> next)
   | StoreColourRequest ID Colour (() -> next)
+  | ModifyColourRequest ID Colour (() -> next)
+  | RemoveColourRequest ID (() -> next)
 
 instance Functor ColoursStoreApiF where
   fmap g (LoadColoursRequest next) = LoadColoursRequest (g . next)
   fmap g (LoadColourRequest cid next) = LoadColourRequest cid (g . next)
   fmap g (StoreColourRequest cid c next) = StoreColourRequest cid c (g . next)
+  fmap g (ModifyColourRequest cid c next) = ModifyColourRequest cid c (g . next)
+  fmap g (RemoveColourRequest cid next) = RemoveColourRequest cid (g . next)
+
 
 type ColoursStoreApiL = Free ColoursStoreApiF
 
@@ -60,6 +65,12 @@ requestLoadColour cid = Free (LoadColourRequest cid Pure)
 
 requestStoreColour :: ID -> Colour -> ColoursStoreApiL ()
 requestStoreColour cid c = Free (StoreColourRequest cid c Pure)
+
+requestModifyColour :: ID -> Colour -> ColoursStoreApiL ()
+requestModifyColour cid c = Free (ModifyColourRequest cid c Pure)
+
+requestRemoveColour :: ID -> ColoursStoreApiL ()
+requestRemoveColour cid = Free (RemoveColourRequest cid Pure)
 
 
 data ColoursStoreEventF next

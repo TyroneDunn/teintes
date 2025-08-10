@@ -45,11 +45,16 @@ data PigmentsStoreApiF next
   = LoadPigmentsRequest (() -> next)
   | LoadPigmentRequest ID (() -> next)
   | StorePigmentRequest ID Pigment (() -> next)
+  | UpdatePigmentRequest ID Pigment (() -> next)
+  | RemovePigmentRequest ID (() -> next)
 
 instance Functor PigmentsStoreApiF where
   fmap g (LoadPigmentsRequest next) = LoadPigmentsRequest (g . next)
   fmap g (LoadPigmentRequest pid next) = LoadPigmentRequest pid (g . next)
   fmap g (StorePigmentRequest pid p next) = StorePigmentRequest pid p (g . next)
+  fmap g (UpdatePigmentRequest pid p next) = UpdatePigmentRequest pid p (g . next)
+  fmap g (RemovePigmentRequest pid next) = RemovePigmentRequest pid (g . next)
+  
 
 requestLoadPigments :: PigmentsStoreApiL ()
 requestLoadPigments = Free (LoadPigmentsRequest Pure)
@@ -59,6 +64,12 @@ requestLoadPigment pid = Free (LoadPigmentRequest pid Pure)
 
 requestStorePigment :: ID -> Pigment -> PigmentsStoreApiL ()
 requestStorePigment pid p = Free (StorePigmentRequest pid p Pure)
+
+requestUpdatePigment :: ID -> Pigment -> PigmentsStoreApiL ()
+requestUpdatePigment pid p = Free (StorePigmentRequest pid p Pure)
+
+requestRemovePigment :: ID -> PigmentsStoreApiL ()
+requestRemovePigment pid = Free (StorePigmentRequest pid p Pure)
 
 
 type PigmentsStoreEventL = Free PigmentsStoreEventF

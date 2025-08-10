@@ -1,7 +1,7 @@
 module ToneMap.Cli.Pigments.Interpreter where
 
 import ToneMap.Cli.Runtime ( Runtime )
-import ToneMap.Core.App ( success )
+import ToneMap.Core.App ( success, getID )
 import ToneMap.Core.Pigments.Domain ( Pigment(..) )
 import ToneMap.Core.Pigments.Language.Effect
   ( PigmentsStoreControlL
@@ -32,6 +32,7 @@ interpretPigmentsStoreControlF _runtime (LoadPigment _pid next) = do
   return (next (success (Pigment "" "" "" "")))
 
 interpretPigmentsStoreControlF _runtime (StorePigment _pid _p next) = do
+  putStrLn ("interpret store pigment: " ++ (getID _pid) ++ " " ++ (show _p))
   return (next (success ()))
 
 interpretPigmentsStoreControlF _runtime (CheckPigmentExists _pid next) = do

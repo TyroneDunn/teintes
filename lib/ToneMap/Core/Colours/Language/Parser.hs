@@ -14,6 +14,8 @@ import ToneMap.Core.Colours.Language.Event
 import Control.Monad.Free ( foldFree )
 import Control.Monad.State ( State )
 
+-- TODO - Complete Implementation
+
 
 parseColoursStoreL :: ColoursStoreL a -> State (Model, EffectL ()) a
 parseColoursStoreL = foldFree parseColoursStoreF 

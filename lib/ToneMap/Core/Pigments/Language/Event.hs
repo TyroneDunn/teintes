@@ -66,10 +66,10 @@ requestStorePigment :: ID -> Pigment -> PigmentsStoreApiL ()
 requestStorePigment pid p = Free (StorePigmentRequest pid p Pure)
 
 requestUpdatePigment :: ID -> Pigment -> PigmentsStoreApiL ()
-requestUpdatePigment pid p = Free (StorePigmentRequest pid p Pure)
+requestUpdatePigment pid p = Free (UpdatePigmentRequest pid p Pure)
 
 requestRemovePigment :: ID -> PigmentsStoreApiL ()
-requestRemovePigment pid = Free (StorePigmentRequest pid p Pure)
+requestRemovePigment pid = Free (RemovePigmentRequest pid Pure)
 
 
 type PigmentsStoreEventL = Free PigmentsStoreEventF

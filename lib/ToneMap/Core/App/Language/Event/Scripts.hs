@@ -163,3 +163,9 @@ requestLoadPigment = parsePigmentsStoreApiEvent . Pigments.requestLoadPigment
 
 requestStorePigment :: ID -> Pigment -> EventL ()
 requestStorePigment pid p = parsePigmentsStoreApiEvent (Pigments.requestStorePigment pid p)
+
+requestUpdatePigment :: ID -> Pigment -> EventL ()
+requestUpdatePigment pid p = parsePigmentsStoreApiEvent (Pigments.requestUpdatePigment pid p)
+
+requestRemovePigment :: ID -> EventL ()
+requestRemovePigment = parsePigmentsStoreApiEvent . Pigments.requestRemovePigment

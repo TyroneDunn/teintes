@@ -150,6 +150,9 @@ requestStoreMixture mid mixture = parseMixturesStoreApi (Mixtures.requestStoreMi
 requestAppendMixtureUnit :: ID -> MixtureUnit -> EventL ()
 requestAppendMixtureUnit mid mu = parseMixturesStoreApi (Mixtures.requestAppendMixtureUnit mid mu)
 
+requestRemoveMixture :: ID -> EventL ()
+requestRemoveMixture = parseMixturesStoreApi . Mixtures.requestRemoveMixture
+
 
 -- Pigments Events
 configPigmentsFileStore :: FilePath -> EventL ()

@@ -2,7 +2,7 @@
 module ToneMap.Core.Mixtures.Language.Event where
 
 import ToneMap.Core.App.Domain ( Error, ID, StoreSchema(..) )
-import ToneMap.Core.Mixtures.Domain ( Mixture, MixturesMap )
+import ToneMap.Core.Mixtures.Domain ( Mixture, MixtureUnit, MixturesMap )
 import Control.Monad.Free ( Free(..) )
 
 type MixturesStoreL = Free MixturesStoreF
@@ -45,11 +45,15 @@ data MixturesStoreApiF next
   = LoadMixturesRequest (() -> next)
   | LoadMixtureRequest ID (() -> next)
   | StoreMixtureRequest ID Mixture (() -> next)
+  | AppendMixtureUnitRequest ID MixtureUnit (() -> next)
+  | RemoveMixtureRequest ID (() -> next)
 
 instance Functor MixturesStoreApiF where
   fmap g (LoadMixturesRequest next) = LoadMixturesRequest (g . next)
   fmap g (LoadMixtureRequest mid next) = LoadMixtureRequest mid (g . next)
   fmap g (StoreMixtureRequest mid m next) = StoreMixtureRequest mid m (g . next)
+  fmap g (AppendMixtureUnitRequest mid mu next) = AppendMixtureUnitRequest mid mu (g . next)
+  fmap g (RemoveMixtureRequest mid next) = RemoveMixtureRequest mid (g . next)
 
 requestLoadMixtures :: MixturesStoreApiL ()
 requestLoadMixtures = Free (LoadMixturesRequest Pure)
@@ -59,6 +63,12 @@ requestLoadMixture mid = Free (LoadMixtureRequest mid Pure)
 
 requestStoreMixture :: ID -> Mixture -> MixturesStoreApiL ()
 requestStoreMixture mid m = Free (StoreMixtureRequest mid m Pure)
+
+requestAppendMixtureUnit :: ID -> MixtureUnit -> MixturesStoreApiL ()
+requestAppendMixtureUnit mid mu = Free (AppendMixtureUnitRequest mid mu Pure)
+
+requestRemoveMixture :: ID -> MixturesStoreApiL ()
+requestRemoveMixture mid = Free (RemoveMixtureRequest mid Pure)
 
 
 type MixturesStoreEventL = Free MixturesStoreEventF

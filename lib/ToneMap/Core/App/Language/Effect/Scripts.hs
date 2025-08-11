@@ -153,6 +153,9 @@ showMixture = evalMixturesStoreControl . ME.showMixture
 showMixtures :: MixturesMap -> EffectL ()
 showMixtures = evalMixturesStoreControl . ME.showMixtures
 
+appendMixtureUnit :: ID -> MixtureUnit -> EffectL (Result ()) 
+appendMixtureUnit mid mu = evalMixturesStoreControl (ME.appendMixtureUnit mid mu)
+
 addMixtureWorkflow :: ID -> Mixture -> EffectL ()
 addMixtureWorkflow mid m = do
   eresult <- storeMixture mid m 
@@ -179,4 +182,11 @@ showMixturesWorkflow = do
   ems <- loadMixtures
   case ems of
     Right ms -> showMixtures ms
+    Left err -> throwError err
+
+appendMixtureUnitWorkflow :: ID -> MixtureUnit -> EffectL ()
+appendMixtureUnitWorkflow mid mu = do
+  eresult <- appendMixtureUnit mid mu
+  case eresult of
+    Right _  -> return ()
     Left err -> throwError err

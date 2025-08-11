@@ -1,7 +1,7 @@
 module ToneMap.Core.Mixtures.Language.Effect where
 
 import ToneMap.Core.App.Domain ( ID, Result, StoreSchema )
-import ToneMap.Core.Mixtures.Domain ( Mixture, MixturesMap )
+import ToneMap.Core.Mixtures.Domain
 import Control.Monad.Free ( Free(..) )
 
 type MixturesStoreControlL = Free MixturesStoreControlF
@@ -13,6 +13,7 @@ data MixturesStoreControlF next
   | RemoveMixture ID (Result () -> next)
   | ShowMixture Mixture (() -> next)
   | ShowMixtures MixturesMap (() -> next)
+  | AppendMixtureUnit ID MixtureUnit (Result () -> next)
 
 instance Functor MixturesStoreControlF where
   fmap g (LoadMixtures next) = LoadMixtures (g . next)
@@ -21,6 +22,7 @@ instance Functor MixturesStoreControlF where
   fmap g (RemoveMixture pid next) = RemoveMixture pid (g . next)
   fmap g (ShowMixture p next) = ShowMixture p (g . next)
   fmap g (ShowMixtures ps next) = ShowMixtures ps (g . next)
+  fmap g (AppendMixtureUnit mid mu next) = AppendMixtureUnit mid mu (g . next)
 
 loadMixtures :: MixturesStoreControlL (Result MixturesMap)
 loadMixtures = Free (LoadMixtures Pure)
@@ -39,3 +41,6 @@ showMixture p = Free (ShowMixture p Pure)
 
 showMixtures :: MixturesMap -> MixturesStoreControlL ()
 showMixtures ps = Free (ShowMixtures ps Pure)
+
+appendMixtureUnit :: ID -> MixtureUnit -> MixturesStoreControlL (Result ())
+appendMixtureUnit mid mu = Free (AppendMixtureUnit mid mu Pure) 

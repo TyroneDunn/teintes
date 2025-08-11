@@ -8,7 +8,10 @@ import qualified ToneMap.Core.Input.Language.Effect as Input
 import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
 import qualified ToneMap.Core.Output.Language.Effect as Output
 import ToneMap.Core.Output.Domain ( View )
-import ToneMap.Core.Pigments.Domain ( PigmentsMap , Pigment, PigmentsRenderRequestData(..) ) 
+import ToneMap.Core.Mixtures.Domain
+import ToneMap.Core.Mixtures.Language.Effect ( MixturesStoreControlL )
+import qualified ToneMap.Core.Mixtures.Language.Effect as ME
+import ToneMap.Core.Pigments.Domain
 import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreInitialisationL, PigmentsStoreControlL )
 import qualified ToneMap.Core.Pigments.Language.Effect as PE
 import Control.Monad.Free ( Free(..) )
@@ -96,9 +99,84 @@ addPigmentWorkflow :: ID -> Pigment -> EffectL ()
 addPigmentWorkflow pid p = do
   eresult <- storePigment pid p 
   case eresult of
-    Left err -> throwError err
     Right _  -> return ()
+    Left err -> throwError err
+
+removePigmentWorkflow :: ID -> EffectL ()
+removePigmentWorkflow pid = do
+  eresult <- removePigment pid
+  case eresult of
+    Right _  -> return ()
+    Left err -> throwError err
+    
+modifyPigmentWorkflow :: ID -> Pigment -> EffectL ()
+modifyPigmentWorkflow pid p = do
+  eres <- modifyPigment pid p
+  case eres of
+    Right _ -> return ()
+    Left err -> throwError err
+
+showPigmentWorkflow :: ID -> EffectL ()
+showPigmentWorkflow pid = do
+  ep <- loadPigment pid
+  case ep of
+    Right p -> showPigment p
+    Left err -> throwError err
+
+showPigmentsWorkflow :: EffectL ()
+showPigmentsWorkflow = do
+  eps <- loadPigments
+  case eps of
+    Right ps -> showPigments ps
+    Left err -> throwError err
 
 
--- ...
--- modify pigment, removePigment
+-- Mixtures
+evalMixturesStoreControl :: MixturesStoreControlL a -> EffectL a
+evalMixturesStoreControl script = Free (EvalMixturesStoreControl script Pure)
+
+loadMixtures :: EffectL (Result MixturesMap)
+loadMixtures = evalMixturesStoreControl ME.loadMixtures
+
+loadMixture :: ID -> EffectL (Result Mixture)
+loadMixture = evalMixturesStoreControl . ME.loadMixture
+
+storeMixture :: ID -> Mixture -> EffectL (Result ())
+storeMixture mid mixture = evalMixturesStoreControl (ME.storeMixture mid mixture)
+
+removeMixture :: ID -> EffectL (Result ())
+removeMixture = evalMixturesStoreControl . ME.removeMixture
+
+showMixture :: Mixture -> EffectL ()
+showMixture = evalMixturesStoreControl . ME.showMixture
+
+showMixtures :: MixturesMap -> EffectL ()
+showMixtures = evalMixturesStoreControl . ME.showMixtures
+
+addMixtureWorkflow :: ID -> Mixture -> EffectL ()
+addMixtureWorkflow mid m = do
+  eresult <- storeMixture mid m 
+  case eresult of
+    Right _  -> return ()
+    Left err -> throwError err
+
+removeMixtureWorkflow :: ID -> EffectL ()
+removeMixtureWorkflow mid = do
+  eresult <- removeMixture mid
+  case eresult of
+    Right _  -> return ()
+    Left err -> throwError err
+    
+showMixtureWorkflow :: ID -> EffectL ()
+showMixtureWorkflow mid = do
+  em <- loadMixture mid
+  case em of
+    Right m -> showMixture m
+    Left err -> throwError err
+
+showMixturesWorkflow :: EffectL ()
+showMixturesWorkflow = do
+  ems <- loadMixtures
+  case ems of
+    Right ms -> showMixtures ms
+    Left err -> throwError err

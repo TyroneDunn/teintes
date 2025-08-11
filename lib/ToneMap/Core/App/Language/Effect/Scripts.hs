@@ -77,6 +77,21 @@ loadPigment pid = evalPigmentsStoreControl (PE.loadPigment pid)
 storePigment :: ID -> Pigment -> EffectL (Result ())
 storePigment pid pigment = evalPigmentsStoreControl (PE.storePigment pid pigment)
 
+modifyPigment :: ID -> Pigment -> EffectL (Result ())
+modifyPigment pid pigment = evalPigmentsStoreControl (PE.modifyPigment pid pigment)
+
+removePigment :: ID -> EffectL (Result ())
+removePigment pid = evalPigmentsStoreControl (PE.removePigment pid)
+
+showPigment :: Pigment -> EffectL ()
+showPigment = evalPigmentsStoreControl . PE.showPigment
+
+showPigments :: PigmentsMap -> EffectL ()
+showPigments = evalPigmentsStoreControl . PE.showPigments
+
+pigmentExists :: ID -> EffectL (Result Bool)
+pigmentExists = evalPigmentsStoreControl . PE.checkPigmentExists
+
 addPigmentWorkflow :: ID -> Pigment -> EffectL ()
 addPigmentWorkflow pid p = do
   eresult <- storePigment pid p 

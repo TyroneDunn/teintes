@@ -42,24 +42,24 @@ configMixturesFileStore filePath = Free (ConfigStore (FileStoreSchema filePath) 
 type MixturesStoreApiL = Free MixturesStoreApiF
 
 data MixturesStoreApiF next
-  = LoadMixturesRequest (() -> next)
-  | LoadMixtureRequest ID (() -> next)
+  = ShowMixturesRequest (() -> next)
+  | ShowMixtureRequest ID (() -> next)
   | StoreMixtureRequest ID Mixture (() -> next)
   | AppendMixtureUnitRequest ID MixtureUnit (() -> next)
   | RemoveMixtureRequest ID (() -> next)
 
 instance Functor MixturesStoreApiF where
-  fmap g (LoadMixturesRequest next) = LoadMixturesRequest (g . next)
-  fmap g (LoadMixtureRequest mid next) = LoadMixtureRequest mid (g . next)
+  fmap g (ShowMixturesRequest next) = ShowMixturesRequest (g . next)
+  fmap g (ShowMixtureRequest mid next) = ShowMixtureRequest mid (g . next)
   fmap g (StoreMixtureRequest mid m next) = StoreMixtureRequest mid m (g . next)
   fmap g (AppendMixtureUnitRequest mid mu next) = AppendMixtureUnitRequest mid mu (g . next)
   fmap g (RemoveMixtureRequest mid next) = RemoveMixtureRequest mid (g . next)
 
-requestLoadMixtures :: MixturesStoreApiL ()
-requestLoadMixtures = Free (LoadMixturesRequest Pure)
+requestShowMixtures :: MixturesStoreApiL ()
+requestShowMixtures = Free (ShowMixturesRequest Pure)
 
-requestLoadMixture :: ID -> MixturesStoreApiL ()
-requestLoadMixture mid = Free (LoadMixtureRequest mid Pure)
+requestShowMixture :: ID -> MixturesStoreApiL ()
+requestShowMixture mid = Free (ShowMixtureRequest mid Pure)
 
 requestStoreMixture :: ID -> Mixture -> MixturesStoreApiL ()
 requestStoreMixture mid m = Free (StoreMixtureRequest mid m Pure)

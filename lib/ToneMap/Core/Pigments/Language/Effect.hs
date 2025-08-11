@@ -4,6 +4,8 @@ import ToneMap.Core.App.Domain ( ID, Result, StoreSchema )
 import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
 import Control.Monad.Free ( Free(..) )
 
+type PigmentsStoreInitialisationL = Free PigmentsStoreInitialisationF
+
 data PigmentsStoreInitialisationF next
   = InitialisePigmentsStore StoreSchema (() -> next)
 
@@ -11,11 +13,11 @@ instance Functor PigmentsStoreInitialisationF where
   fmap g (InitialisePigmentsStore schema next)
     = InitialisePigmentsStore schema (g . next) 
 
-type PigmentsStoreInitialisationL = Free PigmentsStoreInitialisationF
-
 initPigmentsStore :: StoreSchema -> PigmentsStoreInitialisationL ()
 initPigmentsStore schema = Free (InitialisePigmentsStore schema Pure)
 
+
+type PigmentsStoreControlL = Free PigmentsStoreControlF
 
 data PigmentsStoreControlF next
   = LoadPigments (Result PigmentsMap -> next)
@@ -24,6 +26,8 @@ data PigmentsStoreControlF next
   | ModifyPigment ID Pigment (Result () -> next)
   | RemovePigment ID (Result () -> next)
   | CheckPigmentExists ID (Result Bool -> next)
+  | ShowPigment Pigment (() -> next)
+  | ShowPigments PigmentsMap (() -> next)
 
 instance Functor PigmentsStoreControlF where
   fmap g (LoadPigments next) = LoadPigments (g . next)
@@ -31,9 +35,9 @@ instance Functor PigmentsStoreControlF where
   fmap g (StorePigment pid p next) = StorePigment pid p (g . next)
   fmap g (ModifyPigment pid p next) = ModifyPigment pid p (g . next)
   fmap g (RemovePigment pid next) = RemovePigment pid (g . next)
-  fmap g (CheckPigmentExists pid next) = CheckPigmentExists pid (g . next) 
-
-type PigmentsStoreControlL = Free PigmentsStoreControlF
+  fmap g (CheckPigmentExists pid next) = CheckPigmentExists pid (g . next)
+  fmap g (ShowPigment p next) = ShowPigment p (g . next)
+  fmap g (ShowPigments ps next) = ShowPigments ps (g . next)
 
 loadPigments :: PigmentsStoreControlL (Result PigmentsMap)
 loadPigments = Free (LoadPigments Pure)
@@ -47,5 +51,14 @@ storePigment pid p = Free (StorePigment pid p Pure)
 modifyPigment :: ID -> Pigment -> PigmentsStoreControlL (Result ())
 modifyPigment pid p = Free (ModifyPigment pid p Pure)
 
+removePigment :: ID -> PigmentsStoreControlL (Result ())
+removePigment pid = Free (RemovePigment pid Pure)
+
 checkPigmentExists :: ID -> PigmentsStoreControlL (Result Bool)
 checkPigmentExists pid = Free (CheckPigmentExists pid Pure)
+
+showPigment :: Pigment -> PigmentsStoreControlL ()
+showPigment p = Free (ShowPigment p Pure)
+
+showPigments :: PigmentsMap -> PigmentsStoreControlL ()
+showPigments ps = Free (ShowPigments ps Pure)

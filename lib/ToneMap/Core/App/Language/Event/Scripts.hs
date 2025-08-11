@@ -124,11 +124,11 @@ configOutput = parseOutputConfig . Output.configOutput
 configColoursFileStore :: FilePath -> EventL ()
 configColoursFileStore = parseColoursStoreConfig . Colours.configColoursFileStore
 
-requestLoadColours :: EventL ()
-requestLoadColours = parseColoursStoreApi Colours.requestLoadColours
+requestShowColours :: EventL ()
+requestShowColours = parseColoursStoreApi Colours.requestShowColours
 
-requestLoadColour :: ID -> EventL ()
-requestLoadColour = parseColoursStoreApi . Colours.requestLoadColour
+requestShowColour :: ID -> EventL ()
+requestShowColour = parseColoursStoreApi . Colours.requestShowColour
 
 requestStoreColour :: ID -> Colour -> EventL ()
 requestStoreColour mid colour = parseColoursStoreApi (Colours.requestStoreColour mid colour)

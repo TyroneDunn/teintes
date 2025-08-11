@@ -77,13 +77,12 @@ loadPigment pid = evalPigmentsStoreControl (PE.loadPigment pid)
 storePigment :: ID -> Pigment -> EffectL (Result ())
 storePigment pid pigment = evalPigmentsStoreControl (PE.storePigment pid pigment)
 
-savePigment :: ID -> Pigment -> EffectL ()
-savePigment pid p = do
+addPigmentWorkflow :: ID -> Pigment -> EffectL ()
+addPigmentWorkflow pid p = do
   eresult <- storePigment pid p 
   case eresult of
     Left err -> throwError err
-    Right _  -> -- renderPigment p
-                return ()
+    Right _  -> return ()
 
 
 -- ...

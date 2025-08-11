@@ -42,25 +42,25 @@ configPigmentsFileStore filePath = Free (ConfigStore (FileStoreSchema filePath) 
 type PigmentsStoreApiL = Free PigmentsStoreApiF
 
 data PigmentsStoreApiF next
-  = LoadPigmentsRequest (() -> next)
-  | LoadPigmentRequest ID (() -> next)
+  = ShowPigmentsRequest (() -> next)
+  | ShowPigmentRequest ID (() -> next)
   | StorePigmentRequest ID Pigment (() -> next)
   | ModifyPigmentRequest ID Pigment (() -> next)
   | RemovePigmentRequest ID (() -> next)
 
 instance Functor PigmentsStoreApiF where
-  fmap g (LoadPigmentsRequest next) = LoadPigmentsRequest (g . next)
-  fmap g (LoadPigmentRequest pid next) = LoadPigmentRequest pid (g . next)
+  fmap g (ShowPigmentsRequest next) = ShowPigmentsRequest (g . next)
+  fmap g (ShowPigmentRequest pid next) = ShowPigmentRequest pid (g . next)
   fmap g (StorePigmentRequest pid p next) = StorePigmentRequest pid p (g . next)
   fmap g (ModifyPigmentRequest pid p next) = ModifyPigmentRequest pid p (g . next)
   fmap g (RemovePigmentRequest pid next) = RemovePigmentRequest pid (g . next)
   
 
-requestLoadPigments :: PigmentsStoreApiL ()
-requestLoadPigments = Free (LoadPigmentsRequest Pure)
+requestShowPigments :: PigmentsStoreApiL ()
+requestShowPigments = Free (ShowPigmentsRequest Pure)
 
-requestLoadPigment :: ID -> PigmentsStoreApiL ()
-requestLoadPigment pid = Free (LoadPigmentRequest pid Pure)
+requestShowPigment :: ID -> PigmentsStoreApiL ()
+requestShowPigment pid = Free (ShowPigmentRequest pid Pure)
 
 requestStorePigment :: ID -> Pigment -> PigmentsStoreApiL ()
 requestStorePigment pid p = Free (StorePigmentRequest pid p Pure)

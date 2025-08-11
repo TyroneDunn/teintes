@@ -1,0 +1,46 @@
+module ToneMap.Core.Colours.Language.Effect where
+
+import ToneMap.Core.App.Domain ( ID, Result, StoreSchema )
+import ToneMap.Core.Colours.Domain ( Colour, ColoursMap )
+import Control.Monad.Free ( Free(..) )
+
+type ColoursStoreControlL = Free ColoursStoreControlF
+
+data ColoursStoreControlF next
+  = LoadColours (Result ColoursMap -> next)
+  | LoadColour ID (Result Colour -> next)
+  | StoreColour ID Colour (Result () -> next)
+  | ModifyColour ID Colour (Result () -> next)
+  | RemoveColour ID (Result () -> next)
+  | ShowColour Colour (() -> next)
+  | ShowColours ColoursMap (() -> next)
+
+instance Functor ColoursStoreControlF where
+  fmap g (LoadColours next) = LoadColours (g . next)
+  fmap g (LoadColour cid next) = LoadColour cid (g . next)
+  fmap g (StoreColour cid c next) = StoreColour cid c (g . next)
+  fmap g (ModifyColour cid c next) = ModifyColour cid c (g . next)
+  fmap g (RemoveColour cid next) = RemoveColour cid (g . next)
+  fmap g (ShowColour c next) = ShowColour c (g . next)
+  fmap g (ShowColours cs next) = ShowColours cs (g . next)
+
+loadColours :: ColoursStoreControlL (Result ColoursMap)
+loadColours = Free (LoadColours Pure)
+
+loadColour :: ID -> ColoursStoreControlL (Result Colour)
+loadColour cid = Free (LoadColour cid Pure)
+
+storeColour :: ID -> Colour -> ColoursStoreControlL (Result ())
+storeColour cid c = Free (StoreColour cid c Pure)
+
+modifyColour :: ID -> Colour -> ColoursStoreControlL (Result ())
+modifyColour cid c = Free (ModifyColour cid c Pure)
+
+removeColour :: ID -> ColoursStoreControlL (Result ())
+removeColour cid = Free (RemoveColour cid Pure)
+
+showColour :: Colour -> ColoursStoreControlL ()
+showColour c = Free (ShowColour c Pure)
+
+showColours :: ColoursMap -> ColoursStoreControlL ()
+showColours cs = Free (ShowColours cs Pure)

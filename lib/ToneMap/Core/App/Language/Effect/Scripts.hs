@@ -8,6 +8,9 @@ import qualified ToneMap.Core.Input.Language.Effect as Input
 import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
 import qualified ToneMap.Core.Output.Language.Effect as Output
 import ToneMap.Core.Output.Domain ( View )
+import ToneMap.Core.Colours.Domain ( Colour, ColoursMap )
+import ToneMap.Core.Colours.Language.Effect ( ColoursStoreControlL )
+import qualified ToneMap.Core.Colours.Language.Effect as CE
 import ToneMap.Core.Mixtures.Domain
 import ToneMap.Core.Mixtures.Language.Effect ( MixturesStoreControlL )
 import qualified ToneMap.Core.Mixtures.Language.Effect as ME
@@ -189,4 +192,65 @@ appendMixtureUnitWorkflow mid mu = do
   eresult <- appendMixtureUnit mid mu
   case eresult of
     Right _  -> return ()
+    Left err -> throwError err
+
+
+-- Colours Store
+evalColoursStoreControl :: ColoursStoreControlL a -> EffectL a
+evalColoursStoreControl script = Free (EvalColoursStoreControl script Pure)
+
+loadColours :: EffectL (Result ColoursMap)
+loadColours = evalColoursStoreControl (CE.loadColours)
+
+loadColour :: ID -> EffectL (Result Colour)
+loadColour cid = evalColoursStoreControl (CE.loadColour cid)
+
+storeColour :: ID -> Colour -> EffectL (Result ())
+storeColour cid colour = evalColoursStoreControl (CE.storeColour cid colour)
+
+modifyColour :: ID -> Colour -> EffectL (Result ())
+modifyColour cid colour = evalColoursStoreControl (CE.modifyColour cid colour)
+
+removeColour :: ID -> EffectL (Result ())
+removeColour cid = evalColoursStoreControl (CE.removeColour cid)
+
+showColour :: Colour -> EffectL ()
+showColour = evalColoursStoreControl . CE.showColour
+
+showColours :: ColoursMap -> EffectL ()
+showColours = evalColoursStoreControl . CE.showColours
+
+addColourWorkflow :: ID -> Colour -> EffectL ()
+addColourWorkflow cid c = do
+  eresult <- storeColour cid c 
+  case eresult of
+    Right _  -> return ()
+    Left err -> throwError err
+
+removeColourWorkflow :: ID -> EffectL ()
+removeColourWorkflow cid = do
+  eresult <- removeColour cid
+  case eresult of
+    Right _  -> return ()
+    Left err -> throwError err
+    
+modifyColourWorkflow :: ID -> Colour -> EffectL ()
+modifyColourWorkflow cid c = do
+  eres <- modifyColour cid c
+  case eres of
+    Right _ -> return ()
+    Left err -> throwError err
+
+showColourWorkflow :: ID -> EffectL ()
+showColourWorkflow cid = do
+  ec <- loadColour cid
+  case ec of
+    Right c -> showColour c
+    Left err -> throwError err
+
+showColoursWorkflow :: EffectL ()
+showColoursWorkflow = do
+  ecs <- loadColours
+  case ecs of
+    Right cs -> showColours cs
     Left err -> throwError err

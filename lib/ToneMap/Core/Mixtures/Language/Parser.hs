@@ -2,6 +2,7 @@ module ToneMap.Core.Mixtures.Language.Parser where
 
 import ToneMap.Core.App.Domain.Model ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
+import ToneMap.Core.App.Language.Effect.Scripts
 import ToneMap.Core.Mixtures.Language.Event
   ( MixturesStoreL
   , MixturesStoreF(..)
@@ -12,7 +13,7 @@ import ToneMap.Core.Mixtures.Language.Event
   , MixturesStoreEventL
   , MixturesStoreEventF(..) )
 import Control.Monad.Free ( foldFree )
-import Control.Monad.State ( State )
+import Control.Monad.State ( State, get, put )
 
 
 parseMixturesStoreL :: MixturesStoreL a -> State (Model, EffectL ()) a
@@ -44,13 +45,24 @@ parseMixturesStoreApiL :: MixturesStoreApiL a -> State (Model, EffectL ()) a
 parseMixturesStoreApiL = foldFree parseMixturesStoreApiF
 
 parseMixturesStoreApiF :: MixturesStoreApiF a -> State (Model, EffectL ()) a
-parseMixturesStoreApiF (LoadMixturesRequest next) = do
+parseMixturesStoreApiF (ShowMixturesRequest next) = do
+  append showMixturesWorkflow
   return (next ())
   
-parseMixturesStoreApiF (LoadMixtureRequest _mid next) = do
+parseMixturesStoreApiF (ShowMixtureRequest mid next) = do
+  append (showMixtureWorkflow mid)
   return (next ())
   
-parseMixturesStoreApiF (StoreMixtureRequest _mid _mixture next) = do
+parseMixturesStoreApiF (StoreMixtureRequest mid mixture next) = do
+  append (addMixtureWorkflow mid mixture)
+  return (next ())
+  
+parseMixturesStoreApiF (RemoveMixtureRequest mid next) = do
+  append (removeMixtureWorkflow mid)
+  return (next ())
+
+parseMixturesStoreApiF (AppendMixtureUnitRequest mid mu next) = do
+  append (appendMixtureUnitWorkflow mid mu)
   return (next ())
 
 
@@ -75,3 +87,9 @@ parseMixturesStoreEventF (MixtureStored _mid _mixture next) = do
 
 parseMixturesStoreEventF (StoreMixtureFailure _mid _mixture _err next) = do
   return (next ())
+
+
+append :: EffectL () -> State (Model, EffectL ()) ()
+append e = do 
+  (model, effects) <- get
+  put (model, effects >> e)

@@ -71,7 +71,7 @@ library
                       ToneMap.Core.Output.Language,
                       ToneMap.Core.Pigments.Domain,
                       ToneMap.Core.Pigments.Language,
-
+                      
                       ToneMap.Cli.Interpreter,
                       ToneMap.Cli.Runtime,
                       ToneMap.Cli.Commands,
@@ -136,6 +136,7 @@ library
                       ToneMap.Core.Mixtures.Domain.Mixture,
                       ToneMap.Core.Mixtures.Domain.Store,
                       ToneMap.Core.Mixtures.Language,
+                      ToneMap.Core.Mixtures.Language.Effect,
                       ToneMap.Core.Mixtures.Language.Event,
                       ToneMap.Core.Mixtures.Language.Parser,
                       

@@ -144,11 +144,11 @@ requestRemoveColour = parseColoursStoreApi . Colours.requestRemoveColour
 configMixturesFileStore :: FilePath -> EventL ()
 configMixturesFileStore = parseMixturesStoreConfig . Mixtures.configMixturesFileStore
 
-requestLoadMixtures :: EventL ()
-requestLoadMixtures = parseMixturesStoreApi Mixtures.requestLoadMixtures
+requestShowMixtures :: EventL ()
+requestShowMixtures = parseMixturesStoreApi Mixtures.requestShowMixtures
 
-requestLoadMixture :: ID -> EventL ()
-requestLoadMixture = parseMixturesStoreApi . Mixtures.requestLoadMixture
+requestShowMixture :: ID -> EventL ()
+requestShowMixture = parseMixturesStoreApi . Mixtures.requestShowMixture
 
 requestStoreMixture :: ID -> Mixture -> EventL ()
 requestStoreMixture mid mixture = parseMixturesStoreApi (Mixtures.requestStoreMixture mid mixture)
@@ -164,11 +164,11 @@ requestRemoveMixture = parseMixturesStoreApi . Mixtures.requestRemoveMixture
 configPigmentsFileStore :: FilePath -> EventL ()
 configPigmentsFileStore = parsePigmentsStoreConfig . Pigments.configPigmentsFileStore
 
-requestLoadPigments :: EventL ()
-requestLoadPigments = parsePigmentsStoreApiEvent Pigments.requestLoadPigments
+requestShowPigments :: EventL ()
+requestShowPigments = parsePigmentsStoreApiEvent Pigments.requestShowPigments
 
-requestLoadPigment :: ID -> EventL ()
-requestLoadPigment = parsePigmentsStoreApiEvent . Pigments.requestLoadPigment
+requestShowPigment :: ID -> EventL ()
+requestShowPigment = parsePigmentsStoreApiEvent . Pigments.requestShowPigment
 
 requestStorePigment :: ID -> Pigment -> EventL ()
 requestStorePigment pid p = parsePigmentsStoreApiEvent (Pigments.requestStorePigment pid p)

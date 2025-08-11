@@ -2,6 +2,7 @@ module ToneMap.Core.Colours.Language.Parser where
 
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
+import ToneMap.Core.App.Language.Effect.Scripts
 import ToneMap.Core.Colours.Language.Event
   ( ColoursStoreL
   , ColoursStoreF(..)
@@ -12,7 +13,7 @@ import ToneMap.Core.Colours.Language.Event
   , ColoursStoreEventL
   , ColoursStoreEventF(..) )
 import Control.Monad.Free ( foldFree )
-import Control.Monad.State ( State )
+import Control.Monad.State ( State, get, put )
 
 -- TODO - Complete Implementation
 
@@ -46,13 +47,24 @@ parseColoursStoreApiL :: ColoursStoreApiL a -> State (Model, EffectL ()) a
 parseColoursStoreApiL = foldFree parseColoursStoreApiF
 
 parseColoursStoreApiF :: ColoursStoreApiF a -> State (Model, EffectL ()) a
-parseColoursStoreApiF (LoadColoursRequest next) = do
+parseColoursStoreApiF (ShowColoursRequest next) = do
+  append showColoursWorkflow
   return (next ())
 
-parseColoursStoreApiF (LoadColourRequest _cid next) = do
+parseColoursStoreApiF (ShowColourRequest cid next) = do
+  append (showColourWorkflow cid)
   return (next ())
 
-parseColoursStoreApiF (StoreColourRequest _cid _c next) = do
+parseColoursStoreApiF (StoreColourRequest cid c next) = do
+  append (addColourWorkflow cid c)
+  return (next ())
+
+parseColoursStoreApiF (ModifyColourRequest cid c next) = do
+  append (modifyColourWorkflow cid c)
+  return (next ())
+  
+parseColoursStoreApiF (RemoveColourRequest cid next) = do
+  append (removeColourWorkflow cid)
   return (next ())
 
 
@@ -77,3 +89,9 @@ parseColoursStoreEventF (ColourStored _cid _c next) = do
 
 parseColoursStoreEventF (StoreColourFailed _cid _c _err next) = do
   return (next ())
+
+
+append :: EffectL () -> State (Model, EffectL ()) ()
+append e = do 
+  (model, effects) <- get
+  put (model, effects >> e)

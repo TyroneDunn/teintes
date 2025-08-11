@@ -2,7 +2,7 @@ module ToneMap.Core.Pigments.Language.Parser where
 
 import ToneMap.Core.App.Domain ( Model )
 import ToneMap.Core.App.Language.Effect ( EffectL )
-import ToneMap.Core.App.Language.Effect.Scripts ( initPigmentsStore, savePigment )
+import ToneMap.Core.App.Language.Effect.Scripts
 import ToneMap.Core.Pigments.Language.Event
   ( PigmentsStoreL
   , PigmentsStoreF(..)
@@ -51,14 +51,24 @@ parsePigmentsStoreApiL :: PigmentsStoreApiL a -> State (Model, EffectL ()) a
 parsePigmentsStoreApiL = foldFree parsePigmentsStoreApiF
 
 parsePigmentsStoreApiF :: PigmentsStoreApiF a -> State (Model, EffectL ()) a
-parsePigmentsStoreApiF (LoadPigmentRequest pid next) = do
+parsePigmentsStoreApiF (ShowPigmentRequest pid next) = do
+  append (showPigmentWorkflow pid)
   pure (next ())
 
-parsePigmentsStoreApiF (LoadPigmentsRequest next) = do
+parsePigmentsStoreApiF (ShowPigmentsRequest next) = do
+  append showPigmentsWorkflow
   pure (next ())
 
 parsePigmentsStoreApiF (StorePigmentRequest pid pigment next) = do
-  append (savePigment pid pigment)
+  append (addPigmentWorkflow pid pigment)
+  pure (next ())
+
+parsePigmentsStoreApiF (RemovePigmentRequest pid next) = do
+  append (removePigmentWorkflow pid)
+  pure (next ())
+
+parsePigmentsStoreApiF (ModifyPigmentRequest pid pigment next) = do
+  append (modifyPigmentWorkflow pid pigment)
   pure (next ())
 
 

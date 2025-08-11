@@ -61,7 +61,7 @@ dispatchCommand (Add (MixtureUnit args)) -- = putStrLn (show args)
 
 dispatchCommand (Add (Pigment args))
   = case mkID' (pid args) of
-      Success id -> interpret (requestStorePigment (id) pigment)
+      Success id -> interpret (requestStorePigment id pigment)
       Failure errs -> mapM_ (putStrLn . show) errs
       where
         pigment = Core.Pigment (name args) (code args) (manufacturer args) (series args)
@@ -101,23 +101,23 @@ dispatchCommand (Update (Pigment args))
         pigment = Core.Pigment (name args) (code args) (manufacturer args) (series args)
 
 
-dispatchCommand (Show (ShowColoursArgs)) = interpret requestLoadColours
+dispatchCommand (Show (ShowColoursArgs)) = interpret requestShowColours
 
 dispatchCommand (Show (ShowColourArgs cid))
   = case mkID' cid of
-      Success cid' -> interpret (requestLoadColour cid')
+      Success cid' -> interpret (requestShowColour cid')
       Failure errs -> mapM_ (putStrLn . show) errs
 
-dispatchCommand (Show (ShowMixturesArgs))     = interpret requestLoadMixtures
+dispatchCommand (Show (ShowMixturesArgs)) = interpret requestShowMixtures
 
 dispatchCommand (Show (ShowMixtureArgs mid))
   = case mkID' mid of
-      Success mid' -> interpret (requestLoadColour mid')
+      Success mid' -> interpret (requestShowColour mid')
       Failure errs -> mapM_ (putStrLn . show) errs
 
-dispatchCommand (Show (ShowPigmentsArgs)) = interpret requestLoadPigments
+dispatchCommand (Show (ShowPigmentsArgs)) = interpret requestShowPigments
 
 dispatchCommand (Show (ShowPigmentArgs pid))
   = case mkID' pid of
-      Success pid' -> interpret (requestLoadPigment pid')
+      Success pid' -> interpret (requestShowPigment pid')
       Failure errs -> mapM_ (putStrLn . show) errs

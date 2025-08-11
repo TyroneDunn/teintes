@@ -7,6 +7,7 @@ import ToneMap.Core.App.Language.Event ( EventL )
 import ToneMap.Core.Input.Language.Effect ( InputAssignmentL, InputControlL )
 import ToneMap.Core.Output.Language.Effect ( OutputAssignmentL )
 import ToneMap.Core.Pigments.Language.Effect ( PigmentsStoreInitialisationL, PigmentsStoreControlL )
+import ToneMap.Core.Mixtures.Language.Effect ( MixturesStoreControlL )
 import Control.Monad.Free ( Free(..) )
 
 type EffectL = Free EffectF
@@ -25,6 +26,8 @@ data EffectF next
   | forall a. EvalPigmentsStoreInitialisation (PigmentsStoreInitialisationL a) (a -> next)
   | forall a. EvalPigmentsStoreControl (PigmentsStoreControlL a) (a -> next)
 
+  | forall a. EvalMixturesStoreControl (MixturesStoreControlL a) (a -> next)
+
 instance Functor EffectF where
   fmap g (DispatchEvent e next) = DispatchEvent e (g . next)
   fmap g (Render s next) = Render s (g . next)
@@ -38,3 +41,5 @@ instance Functor EffectF where
 
   fmap g (EvalPigmentsStoreInitialisation script next) = EvalPigmentsStoreInitialisation script (g . next)
   fmap g (EvalPigmentsStoreControl script next) = EvalPigmentsStoreControl script (g . next)
+
+  fmap g (EvalMixturesStoreControl script next) = EvalMixturesStoreControl script (g . next)

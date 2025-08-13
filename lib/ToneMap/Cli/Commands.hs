@@ -25,10 +25,10 @@ interpret script = do
     where
       parse e = execState (parseEventL e) (initialModel, Pure ())
 
-runCommand :: Command -> IO ()
-runCommand Init = initialiseRepository
+run :: Command -> IO ()
+run Init = initialiseRepository
 
-runCommand c = do
+run c = do
   exists <- repositoryExists
   if exists
     then dispatchCommand c
@@ -112,7 +112,7 @@ dispatchCommand (Show (ShowMixturesArgs)) = interpret requestShowMixtures
 
 dispatchCommand (Show (ShowMixtureArgs mid))
   = case mkID' mid of
-      Success mid' -> interpret (requestShowColour mid')
+      Success mid' -> interpret (requestShowMixture mid')
       Failure errs -> mapM_ (putStrLn . show) errs
 
 dispatchCommand (Show (ShowPigmentsArgs)) = interpret requestShowPigments

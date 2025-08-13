@@ -35,7 +35,3 @@ interpretPigmentsStoreControlF (LoadPigment _pid next) = do
 interpretPigmentsStoreControlF (StorePigment _pid _pigment next) = do
   putStrLn "[DEBUG] - Effect - Pigments Store Control - Store Pigment"
   pure (next (success ()))
-
-interpretPigmentsStoreControlF (CheckPigmentExists _pid next) = do
-  putStrLn "[DEBUG] - Effect - Pigments Store Control - Check Pigment Exists"
-  pure (next (success True))

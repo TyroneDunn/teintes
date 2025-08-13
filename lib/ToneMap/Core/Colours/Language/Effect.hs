@@ -1,8 +1,9 @@
 module ToneMap.Core.Colours.Language.Effect where
 
-import ToneMap.Core.App.Domain ( ID, Result, StoreSchema )
+import ToneMap.Core.App.Domain ( ID, Result, StoreSchema, Error )
 import ToneMap.Core.Colours.Domain ( Colour, ColoursMap )
 import Control.Monad.Free ( Free(..) )
+import Data.Either.Validation
 
 type ColoursStoreControlL = Free ColoursStoreControlF
 
@@ -14,6 +15,8 @@ data ColoursStoreControlF next
   | RemoveColour ID (Result () -> next)
   | ShowColour Colour (() -> next)
   | ShowColours ColoursMap (() -> next)
+  | ColoursDependOnMixture ID (Validation [Error] Bool -> next)
+  | ColoursDependOnPigment ID (Validation [Error] Bool -> next)
 
 instance Functor ColoursStoreControlF where
   fmap g (LoadColours next) = LoadColours (g . next)
@@ -23,6 +26,8 @@ instance Functor ColoursStoreControlF where
   fmap g (RemoveColour cid next) = RemoveColour cid (g . next)
   fmap g (ShowColour c next) = ShowColour c (g . next)
   fmap g (ShowColours cs next) = ShowColours cs (g . next)
+  fmap g (ColoursDependOnMixture mid next) = ColoursDependOnMixture mid (g . next)
+  fmap g (ColoursDependOnPigment pid next) = ColoursDependOnPigment pid (g . next)
 
 loadColours :: ColoursStoreControlL (Result ColoursMap)
 loadColours = Free (LoadColours Pure)
@@ -44,3 +49,9 @@ showColour c = Free (ShowColour c Pure)
 
 showColours :: ColoursMap -> ColoursStoreControlL ()
 showColours cs = Free (ShowColours cs Pure)
+
+coloursDependOnMixture :: ID -> ColoursStoreControlL (Validation [Error] Bool)
+coloursDependOnMixture mid = Free (ColoursDependOnMixture mid Pure)
+
+coloursDependOnPigment :: ID -> ColoursStoreControlL (Validation [Error] Bool)
+coloursDependOnPigment pid = Free (ColoursDependOnPigment pid Pure)

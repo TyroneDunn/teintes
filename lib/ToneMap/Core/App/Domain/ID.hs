@@ -7,7 +7,7 @@ import Data.Either.Validation
   , validationToEither )
 
 newtype ID = ID String
-  deriving (Ord,Eq,Show)
+  deriving (Ord,Eq,Show,Read)
 
 mkID :: String -> Either [Error] ID
 mkID s = eID

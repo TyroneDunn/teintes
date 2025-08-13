@@ -1,5 +1,5 @@
 {-# LANGUAGE BlockArguments #-}
-module Data.File.Mixtures.Store
+module ToneMap.Data.File.Mixtures.Store
   ( mkFileMixturesStore
   , fileGetMixtures
   , fileGetMixture
@@ -7,33 +7,21 @@ module Data.File.Mixtures.Store
   , fileModifyMixture
   , fileRemoveMixture
   , fileMixtureExists
+  , fileAppendMixtureUnit
   ) where
 
-import Core.Mixtures.Domain
-  ( Mixture
-  , GetMixtures
-  , GetMixture
-  , AddMixture
-  , ModifyMixture
-  , RemoveMixture
-  , MixtureExists
-  , MixturesStore(..)
-  , MixtureMap
-  , deleteMixture
-  , insertMixture
-  , lookupMixture
-  , updateMixture
-  )
-import Data.File.IO (fRead, fWrite)
-import Common.Result (Result, AppError(..))
+import ToneMap.Core.Mixtures.Domain
+import ToneMap.Data.File.IO (fRead, fWrite)
+import ToneMap.Core.App.Domain
 import Control.Monad.Trans.Except (ExceptT(..), runExceptT)
 import Control.Monad.Except
 import Text.Read (readEither)
+import Data.Map ( adjust )
 
 fileGetMixtures :: FilePath -> GetMixtures
 fileGetMixtures fp = runExceptT do
   msData <- ExceptT (fRead fp)
-  let eMs = readEither msData :: Either String MixtureMap
+  let eMs = readEither msData :: Either String MixturesMap
   case eMs of
     Left e   -> throwError (IOError "Failed to parse mixtures data.")
     Right ms -> return ms
@@ -69,7 +57,13 @@ fileMixtureExists fp id = runExceptT do
     Left  _ -> return False
     Right _ -> return True
 
-writeMixtures :: FilePath -> MixtureMap -> IO (Result ())
+fileAppendMixtureUnit :: FilePath -> AppendMixtureUnit
+fileAppendMixtureUnit fp mid mu = runExceptT do
+  ms  <- ExceptT (fileGetMixtures fp)
+  let ms' = adjust (simplify . (mu:)) mid ms
+  ExceptT (writeMixtures fp ms')
+
+writeMixtures :: FilePath -> MixturesMap -> IO (Result ())
 writeMixtures fp ms = fWrite fp (show ms)
 
 mkFileMixturesStore :: FilePath -> MixturesStore
@@ -81,3 +75,4 @@ mkFileMixturesStore fp =
      (fileModifyMixture fp)
      (fileRemoveMixture fp)
      (fileMixtureExists fp)
+     (fileAppendMixtureUnit fp)

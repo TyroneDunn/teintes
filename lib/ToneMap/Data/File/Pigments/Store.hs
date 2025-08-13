@@ -1,33 +1,20 @@
 {-# LANGUAGE BlockArguments #-}
-module Data.File.Pigments.Store
+module ToneMap.Data.File.Pigments.Store
   ( mkFilePigmentsStore
   , fileGetPigments
   , fileGetPigment
   , fileAddPigment
   , fileModifyPigment
   , fileRemovePigment
+  , filePigmentExists
   ) where
 
-import Common.Except (liftEither)
-import Common.Result (Result, AppError(..))
-import Control.Monad.Trans.Except (ExceptT(..), runExceptT)
-import Data.File.IO (fRead, fWrite)
-import Core.Pigments.Domain
-  ( Pigment
-  , GetPigments
-  , GetPigment
-  , AddPigment
-  , ModifyPigment
-  , RemovePigment
-  , PigmentExists
-  , PigmentsStore(..)
-  , PigmentsMap
-  , deletePigment
-  , insertPigment
-  , lookupPigment
-  , updatePigment
-  )
-import Text.Read (readEither)
+import ToneMap.Core.App.Domain ( Result, Error(..) )
+import Control.Monad.Except ( liftEither )
+import Control.Monad.Trans.Except ( ExceptT(..), runExceptT )
+import ToneMap.Data.File.IO
+import ToneMap.Core.Pigments.Domain
+import Text.Read ( readEither )
 
 mkFilePigmentsStore :: FilePath -> PigmentsStore
 mkFilePigmentsStore fp =
@@ -42,7 +29,7 @@ mkFilePigmentsStore fp =
 fileGetPigments :: FilePath -> GetPigments
 fileGetPigments fp = runExceptT do
   psData <- ExceptT (fRead fp)
-  liftEither (mapToAppError (readEither psData :: Either String PigmentsMap))
+  liftEither (mapToError (readEither psData :: Either String PigmentsMap))
 
 fileGetPigment :: FilePath -> GetPigment
 fileGetPigment fp id = runExceptT do
@@ -53,20 +40,26 @@ fileGetPigment fp id = runExceptT do
 fileAddPigment :: FilePath -> AddPigment
 fileAddPigment fp id m = runExceptT do
   ps  <- ExceptT (fileGetPigments fp)
-  ps' <- liftEither (insertPigment id m ps)
-  ExceptT (writePigments fp ps')
+  ps' <- pure (insertPigment id m ps)
+  case ps' of
+    Right ps'' -> ExceptT (writePigments fp ps'')
+    Left err -> liftEither (Left err)
 
 fileModifyPigment :: FilePath -> ModifyPigment
 fileModifyPigment fp id m = runExceptT do
   ps  <- ExceptT (fileGetPigments fp)
-  ps' <- liftEither (updatePigment id m ps)
-  ExceptT (writePigments fp ps')
+  ps' <- pure (updatePigment id m ps)
+  case ps' of
+    Right ps'' -> ExceptT (writePigments fp ps'')
+    Left err -> liftEither (Left err)
 
 fileRemovePigment :: FilePath -> RemovePigment
 fileRemovePigment fp id = runExceptT do
   ps  <- ExceptT (fileGetPigments fp)
-  ps' <- liftEither (deletePigment id ps)
-  ExceptT (writePigments fp ps')
+  ps' <- pure (deletePigment id ps)
+  case ps' of
+    Right ps'' -> ExceptT (writePigments fp ps'')
+    Left err -> liftEither (Left err)
 
 filePigmentExists :: FilePath -> PigmentExists
 filePigmentExists fp id = do
@@ -85,6 +78,6 @@ writePigments fp ps = do
     Left  e -> return (Left e)
     Right _ -> return (Right ())
 
-mapToAppError :: Either String PigmentsMap -> Either AppError PigmentsMap
-mapToAppError (Left  s) = Left (IOError s)
-mapToAppError (Right x) = Right x
+mapToError :: Either String PigmentsMap -> Either Error PigmentsMap
+mapToError (Left  s) = Left (IOError s)
+mapToError (Right x) = Right x

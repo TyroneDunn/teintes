@@ -1,5 +1,5 @@
 {-# LANGUAGE BlockArguments #-}
-module Data.File.Colours.Store
+module ToneMap.Data.File.Colours.Store
   ( mkFileColoursStore
   , fileGetColours
   , fileGetColour
@@ -8,26 +8,11 @@ module Data.File.Colours.Store
   , fileRemoveColour
   ) where
 
-import Common.Except (liftEither)
-import Common.Result (Result, AppError(..))
-import Control.Monad.Trans.Except (ExceptT(..), runExceptT)
-import Control.Monad.Except (throwError)
-import Data.File.IO (fRead, fWrite)
-import Core.Colours.Domain
-  ( Colour
-  , ColoursStore(..)
-  , GetColours
-  , GetColour
-  , AddColour
-  , ModifyColour
-  , RemoveColour
-  , ColourExists
-  , ColoursMap
-  , deleteColour
-  , insertColour
-  , lookupColour
-  , updateColour
-  )
+import ToneMap.Core.App.Domain
+import Control.Monad.Trans.Except
+import Control.Monad.Except
+import ToneMap.Data.File.IO (fRead, fWrite)
+import ToneMap.Core.Colours.Domain
 import Text.Read (readEither)
 
 mkFileColoursStore :: FilePath -> ColoursStore

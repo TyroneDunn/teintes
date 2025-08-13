@@ -11,9 +11,7 @@ import ToneMap.Core.Pigments.Language.Effect
 import ToneMap.Data.File.Pigments.Store
 import Control.Monad.Free ( foldFree )
 import ToneMap.Cli.Utils
-
-d :: FilePath
-d = dataDir ++ "pigments.dat"
+import Data.Either.Validation
 
 interpretPigmentsStoreInitialisationL :: Runtime -> PigmentsStoreInitialisationL a -> IO a
 interpretPigmentsStoreInitialisationL runtime script
@@ -29,25 +27,25 @@ interpretPigmentsStoreControlL runtime script
 
 interpretPigmentsStoreControlF :: Runtime -> PigmentsStoreControlF a -> IO a
 interpretPigmentsStoreControlF _runtime (LoadPigments next) = do
-  eps <- fileGetPigments d
+  eps <- fileGetPigments pigmentsDat
   return (next eps)
 
 interpretPigmentsStoreControlF _runtime (LoadPigment pid next) = do
-  ep <- fileGetPigment d pid
+  ep <- fileGetPigment pigmentsDat pid
   case ep of
     Right p -> return (next (success (snd p)))
     Left err -> return (next (failure err))
   
 interpretPigmentsStoreControlF _runtime (StorePigment pid p next) = do
-  res <- fileAddPigment d pid p
+  res <- fileAddPigment pigmentsDat pid p
   return (next res)
   
 interpretPigmentsStoreControlF _runtime (ModifyPigment pid p next) = do
-  res <- fileModifyPigment d pid p
+  res <- fileModifyPigment pigmentsDat pid p
   return (next res)
 
 interpretPigmentsStoreControlF _runtime (RemovePigment pid next) = do
-  res <- fileRemovePigment d pid
+  res <- fileRemovePigment pigmentsDat pid
   return (next res)
 
 interpretPigmentsStoreControlF _runtime (ShowPigment p next) = do
@@ -58,3 +56,9 @@ interpretPigmentsStoreControlF _runtime (ShowPigment p next) = do
 interpretPigmentsStoreControlF _runtime (ShowPigments ps next) = do
   putStrLn (show ps)
   return (next ())
+
+interpretPigmentsStoreControlF _runtime (CheckPigmentExists pid next) = do
+  res <- filePigmentExists pigmentsDat pid
+  case res of
+    Right e -> return (next (Success e))
+    Left err -> return (next (Failure [err]))

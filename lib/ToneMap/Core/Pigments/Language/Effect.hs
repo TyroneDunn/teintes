@@ -1,8 +1,9 @@
 module ToneMap.Core.Pigments.Language.Effect where
 
-import ToneMap.Core.App.Domain ( ID, Result, StoreSchema )
+import ToneMap.Core.App.Domain ( Error, ID, Result, StoreSchema )
 import ToneMap.Core.Pigments.Domain ( Pigment, PigmentsMap )
 import Control.Monad.Free ( Free(..) )
+import Data.Either.Validation
 
 type PigmentsStoreInitialisationL = Free PigmentsStoreInitialisationF
 
@@ -25,9 +26,9 @@ data PigmentsStoreControlF next
   | StorePigment ID Pigment (Result () -> next)
   | ModifyPigment ID Pigment (Result () -> next)
   | RemovePigment ID (Result () -> next)
-  | CheckPigmentExists ID (Result Bool -> next)
   | ShowPigment Pigment (() -> next)
   | ShowPigments PigmentsMap (() -> next)
+  | CheckPigmentExists ID (Validation [Error] Bool -> next)
 
 instance Functor PigmentsStoreControlF where
   fmap g (LoadPigments next) = LoadPigments (g . next)
@@ -35,9 +36,9 @@ instance Functor PigmentsStoreControlF where
   fmap g (StorePigment pid p next) = StorePigment pid p (g . next)
   fmap g (ModifyPigment pid p next) = ModifyPigment pid p (g . next)
   fmap g (RemovePigment pid next) = RemovePigment pid (g . next)
-  fmap g (CheckPigmentExists pid next) = CheckPigmentExists pid (g . next)
   fmap g (ShowPigment p next) = ShowPigment p (g . next)
   fmap g (ShowPigments ps next) = ShowPigments ps (g . next)
+  fmap g (CheckPigmentExists pid next) = CheckPigmentExists pid (g . next)
 
 loadPigments :: PigmentsStoreControlL (Result PigmentsMap)
 loadPigments = Free (LoadPigments Pure)
@@ -54,11 +55,11 @@ modifyPigment pid p = Free (ModifyPigment pid p Pure)
 removePigment :: ID -> PigmentsStoreControlL (Result ())
 removePigment pid = Free (RemovePigment pid Pure)
 
-checkPigmentExists :: ID -> PigmentsStoreControlL (Result Bool)
-checkPigmentExists pid = Free (CheckPigmentExists pid Pure)
-
 showPigment :: Pigment -> PigmentsStoreControlL ()
 showPigment p = Free (ShowPigment p Pure)
 
 showPigments :: PigmentsMap -> PigmentsStoreControlL ()
 showPigments ps = Free (ShowPigments ps Pure)
+
+checkPigmentExists :: ID -> PigmentsStoreControlL (Validation [Error] Bool)
+checkPigmentExists pid = Free (CheckPigmentExists pid Pure)

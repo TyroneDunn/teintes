@@ -41,7 +41,7 @@ author:             Tyrone B. Dunn
 maintainer:         tyronebdunn@gmail.com
 
 -- A copyright notice.
--- copyright:
+copyright:          Tyrone B. Dunn
 build-type:         Simple
 
 -- Extra doc files to be distributed with the package, such as a CHANGELOG or a README.
@@ -82,6 +82,8 @@ library
                       
                       ToneMap.Cli.Input.Interpreter,
                       ToneMap.Cli.Input.Worker,
+                      ToneMap.Cli.Colours.Interpreter,
+                      ToneMap.Cli.Mixtures.Interpreter,
                       ToneMap.Cli.Pigments.Interpreter,
                       ToneMap.Cli.Pigments.Worker,
                       ToneMap.Cli.UI.Interpreter,
@@ -127,6 +129,7 @@ library
                       ToneMap.Core.Colours.Domain.Map,
                       ToneMap.Core.Colours.Domain.Store,
                       ToneMap.Core.Colours.Language,
+                      ToneMap.Core.Colours.Language.Effect,
                       ToneMap.Core.Colours.Language.Event,
                       ToneMap.Core.Colours.Language.Parser,
 
@@ -140,7 +143,6 @@ library
                       ToneMap.Core.Mixtures.Language.Event,
                       ToneMap.Core.Mixtures.Language.Parser,
                       
-                      ToneMap.Core.Pigments.Domain.Error,
                       ToneMap.Core.Pigments.Domain.Map,
                       ToneMap.Core.Pigments.Domain.Pigment,
                       ToneMap.Core.Pigments.Domain.Render,
@@ -150,6 +152,11 @@ library
                       ToneMap.Core.Pigments.Language.Parser,
 
                       ToneMap.Common.Function,
+                      
+                      ToneMap.Data.File.IO,
+                      ToneMap.Data.File.Colours.Store,
+                      ToneMap.Data.File.Mixtures.Store,
+                      ToneMap.Data.File.Pigments.Store,
                     
     -- LANGUAGE extensions used by modules in this package.
     default-extensions: BlockArguments,
@@ -171,7 +178,7 @@ library
                       microlens-th,
                       mtl,
                       optparse-applicative,
-                      random,
+                      transformers,
                       text
                       -- TODO - remove unused mtl and text dependencies
 

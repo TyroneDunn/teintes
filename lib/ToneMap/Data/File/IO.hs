@@ -1,6 +1,6 @@
-module Data.File.IO where
+module ToneMap.Data.File.IO where
 
-import Common.Result ( Result, failure, success, AppError(..) )
+import ToneMap.Core.App.Domain ( Result, failure, success, Error(..) )
 import Control.Exception ( IOException, try, displayException )
 import System.IO
   ( IOMode(ReadMode, WriteMode)

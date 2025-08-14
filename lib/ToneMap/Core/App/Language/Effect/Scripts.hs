@@ -92,8 +92,8 @@ modifyPigment pid pigment = evalPigmentsStoreControl (PE.modifyPigment pid pigme
 removePigment :: ID -> EffectL (Result ())
 removePigment pid = evalPigmentsStoreControl (PE.removePigment pid)
 
-showPigment :: Pigment -> EffectL ()
-showPigment = evalPigmentsStoreControl . PE.showPigment
+showPigment :: ID -> Pigment -> EffectL ()
+showPigment pid p = evalPigmentsStoreControl (PE.showPigment pid p)
 
 showPigments :: PigmentsMap -> EffectL ()
 showPigments = evalPigmentsStoreControl . PE.showPigments
@@ -145,7 +145,7 @@ showPigmentWorkflow :: ID -> EffectL ()
 showPigmentWorkflow pid = do
   ep <- loadPigment pid
   case ep of
-    Right p -> showPigment p
+    Right p -> showPigment pid p
     Left err -> throwError err
 
 showPigmentsWorkflow :: EffectL ()
@@ -172,8 +172,8 @@ storeMixture mid mixture = evalMixturesStoreControl (ME.storeMixture mid mixture
 removeMixture :: ID -> EffectL (Result ())
 removeMixture = evalMixturesStoreControl . ME.removeMixture
 
-showMixture :: Mixture -> EffectL ()
-showMixture = evalMixturesStoreControl . ME.showMixture
+showMixture :: ID -> Mixture -> EffectL ()
+showMixture mid m = evalMixturesStoreControl (ME.showMixture mid m)
 
 showMixtures :: MixturesMap -> EffectL ()
 showMixtures = evalMixturesStoreControl . ME.showMixtures
@@ -239,7 +239,7 @@ showMixtureWorkflow :: ID -> EffectL ()
 showMixtureWorkflow mid = do
   em <- loadMixture mid
   case em of
-    Right m -> showMixture m
+    Right m -> showMixture mid m
     Left err -> throwError err
 
 showMixturesWorkflow :: EffectL ()
@@ -295,8 +295,8 @@ modifyColour cid colour = evalColoursStoreControl (CE.modifyColour cid colour)
 removeColour :: ID -> EffectL (Result ())
 removeColour cid = evalColoursStoreControl (CE.removeColour cid)
 
-showColour :: Colour -> EffectL ()
-showColour = evalColoursStoreControl . CE.showColour
+showColour :: ID -> Colour -> EffectL ()
+showColour cid c = evalColoursStoreControl (CE.showColour cid c)
 
 showColours :: ColoursMap -> EffectL ()
 showColours = evalColoursStoreControl . CE.showColours
@@ -348,7 +348,7 @@ showColourWorkflow :: ID -> EffectL ()
 showColourWorkflow cid = do
   ec <- loadColour cid
   case ec of
-    Right c -> showColour c
+    Right c -> showColour cid c
     Left err -> throwError err
 
 showColoursWorkflow :: EffectL ()

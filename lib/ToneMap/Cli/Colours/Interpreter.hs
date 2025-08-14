@@ -1,7 +1,6 @@
 module ToneMap.Cli.Colours.Interpreter where
 
-import ToneMap.Core.App ( success, failure )
-
+import ToneMap.Core.App
 import ToneMap.Core.Colours
 import qualified ToneMap.Core.Colours as Col ( Colour(Pure) )
 import ToneMap.Cli.Runtime
@@ -38,12 +37,12 @@ interpretColoursStoreControlF _runtime (RemoveColour cid next) = do
   result <- fileRemoveColour coloursDat cid
   return (next result)
 
-interpretColoursStoreControlF _runtime (ShowColour c next) = do
-  putStrLn (show c)
+interpretColoursStoreControlF _runtime (ShowColour cid c next) = do
+  putStr (formatColour cid c)
   return (next ())
 
 interpretColoursStoreControlF _runtime (ShowColours cs next) = do
-  putStrLn (show cs)
+  putStr (formatColours cs)
   return (next ())
 
 interpretColoursStoreControlF _runtime (ColoursDependOnMixture mid next) = do
@@ -67,3 +66,14 @@ interpretColoursStoreControlF _runtime (ColoursDependOnPigment pid next) = do
   where
     isPure (Col.Pure _) = True
     isPure _ = False
+
+formatColours :: ColoursMap -> String
+formatColours cs = foldl (<>) "" $ map (\(cid,c) -> formatColour cid c) $ toList cs
+
+formatColour :: ID -> Colour -> String
+formatColour cid (Col.Pure pcid) =
+     "Colour '" ++ getID cid ++ "'\n"
+  ++ "  Pure: '" ++ getID pcid ++ "'\n"
+formatColour cid (Impure icid) =
+     "Colour '" ++ getID cid ++ "'\n"
+  ++ "  Impure: '" ++ getID icid ++ "'\n"

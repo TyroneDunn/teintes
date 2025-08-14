@@ -2,11 +2,11 @@ module ToneMap.Cli.Mixtures.Interpreter where
 
 import ToneMap.Cli.Runtime ( Runtime )
 import ToneMap.Cli.Utils
-import ToneMap.Core.App ( success, failure, getID )
-import ToneMap.Core.Mixtures.Domain ( Mixture(..), MixtureUnit(..), MixtureUnitType(..) )
-import ToneMap.Core.Mixtures.Language.Effect ( MixturesStoreControlL, MixturesStoreControlF(..) )
+import ToneMap.Core.App
+import ToneMap.Core.Mixtures.Domain
+import ToneMap.Core.Mixtures.Language.Effect
 import ToneMap.Data.File.Mixtures.Store
-import Control.Monad.Free ( foldFree )
+import Control.Monad.Free
 import Data.Either.Validation
 import Data.Map ( toList )
 
@@ -33,12 +33,12 @@ interpretMixturesStoreControlF _runtime (RemoveMixture mid next) = do
   res <- fileRemoveMixture mixturesDat mid
   return (next res)
 
-interpretMixturesStoreControlF _runtime (ShowMixture m next) = do
-  putStrLn (show m)
+interpretMixturesStoreControlF _runtime (ShowMixture mid m next) = do
+  putStr (formatMixture mid m)
   return (next ())
 
 interpretMixturesStoreControlF _runtime (ShowMixtures ms next) = do
-  putStrLn (show ms)
+  putStr (formatMixtures ms)
   return (next ())
 
 interpretMixturesStoreControlF _runtime (AppendMixtureUnit mid mu next) = do
@@ -74,3 +74,17 @@ interpretMixturesStoreControlF _runtime (MixturesDependOnPigment pid next) = do
   where
     isPigment (MUPigment _) = True
     isPigment _ = False
+
+formatMixtures :: MixturesMap -> String
+formatMixtures ms = foldl (<>) "" $ map (\(mid,m) -> formatMixture mid m) $ toList ms
+
+formatMixture :: ID -> Mixture -> String
+formatMixture mid mus =
+     "Mixture '" ++ getID mid ++ "'\n"
+  ++ (foldl (<>) "" (map formatMixtureUnit mus))
+
+formatMixtureUnit :: MixtureUnit -> String
+formatMixtureUnit (MixtureUnit (MUMixture mid) q) =
+  "  " ++ show q ++ ": " ++ "Mixture '" ++ getID mid ++ "'\n"
+formatMixtureUnit (MixtureUnit (MUPigment pid) q) =
+  "  " ++ show q ++ ": " ++ "Pigment '" ++ getID pid ++ "'\n"

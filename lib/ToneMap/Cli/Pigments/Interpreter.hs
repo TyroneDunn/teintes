@@ -1,17 +1,14 @@
 module ToneMap.Cli.Pigments.Interpreter where
 
 import ToneMap.Cli.Runtime ( Runtime )
-import ToneMap.Core.App ( success, failure )
+import ToneMap.Core.App ( ID, getID, success, failure )
 import ToneMap.Core.Pigments.Domain ( Pigment(..) )
 import ToneMap.Core.Pigments.Language.Effect
-  ( PigmentsStoreControlL
-  , PigmentsStoreControlF(..)
-  , PigmentsStoreInitialisationL
-  , PigmentsStoreInitialisationF(..) )
 import ToneMap.Data.File.Pigments.Store
-import Control.Monad.Free ( foldFree )
+import Control.Monad.Free
 import ToneMap.Cli.Utils
 import Data.Either.Validation
+import Data.Map ( toList )
 
 interpretPigmentsStoreInitialisationL :: Runtime -> PigmentsStoreInitialisationL a -> IO a
 interpretPigmentsStoreInitialisationL runtime script
@@ -48,13 +45,12 @@ interpretPigmentsStoreControlF _runtime (RemovePigment pid next) = do
   res <- fileRemovePigment pigmentsDat pid
   return (next res)
 
-interpretPigmentsStoreControlF _runtime (ShowPigment p next) = do
-  -- TODO - Define pigment formatter
-  putStrLn (show p)
+interpretPigmentsStoreControlF _runtime (ShowPigment pid p next) = do
+  putStrLn (formatPigment pid p)
   return (next ())
 
 interpretPigmentsStoreControlF _runtime (ShowPigments ps next) = do
-  putStrLn (show ps)
+  mapM_ (\(pid, p) -> putStrLn (formatPigment pid p)) (toList ps)
   return (next ())
 
 interpretPigmentsStoreControlF _runtime (CheckPigmentExists pid next) = do
@@ -62,3 +58,11 @@ interpretPigmentsStoreControlF _runtime (CheckPigmentExists pid next) = do
   case res of
     Right e -> return (next (Success e))
     Left err -> return (next (Failure [err]))
+
+formatPigment :: ID -> Pigment -> String
+formatPigment pid (Pigment name code man ser) =
+     "Pigment '" ++ getID pid ++ "'\n"
+  ++ "  Name: " ++ name ++ "\n"
+  ++ "  Code: " ++ code ++ "\n"
+  ++ "  Manufacturer: " ++ man ++ "\n"
+  ++ "  Series: " ++ ser

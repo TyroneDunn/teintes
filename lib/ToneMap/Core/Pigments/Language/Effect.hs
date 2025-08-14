@@ -26,7 +26,7 @@ data PigmentsStoreControlF next
   | StorePigment ID Pigment (Result () -> next)
   | ModifyPigment ID Pigment (Result () -> next)
   | RemovePigment ID (Result () -> next)
-  | ShowPigment Pigment (() -> next)
+  | ShowPigment ID Pigment (() -> next)
   | ShowPigments PigmentsMap (() -> next)
   | CheckPigmentExists ID (Validation [Error] Bool -> next)
 
@@ -36,7 +36,7 @@ instance Functor PigmentsStoreControlF where
   fmap g (StorePigment pid p next) = StorePigment pid p (g . next)
   fmap g (ModifyPigment pid p next) = ModifyPigment pid p (g . next)
   fmap g (RemovePigment pid next) = RemovePigment pid (g . next)
-  fmap g (ShowPigment p next) = ShowPigment p (g . next)
+  fmap g (ShowPigment pid p next) = ShowPigment pid p (g . next)
   fmap g (ShowPigments ps next) = ShowPigments ps (g . next)
   fmap g (CheckPigmentExists pid next) = CheckPigmentExists pid (g . next)
 
@@ -55,8 +55,8 @@ modifyPigment pid p = Free (ModifyPigment pid p Pure)
 removePigment :: ID -> PigmentsStoreControlL (Result ())
 removePigment pid = Free (RemovePigment pid Pure)
 
-showPigment :: Pigment -> PigmentsStoreControlL ()
-showPigment p = Free (ShowPigment p Pure)
+showPigment :: ID -> Pigment -> PigmentsStoreControlL ()
+showPigment pid p = Free (ShowPigment pid p Pure)
 
 showPigments :: PigmentsMap -> PigmentsStoreControlL ()
 showPigments ps = Free (ShowPigments ps Pure)

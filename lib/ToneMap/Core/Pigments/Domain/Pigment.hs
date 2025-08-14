@@ -9,6 +9,7 @@ data Pigment =
     }
   deriving (Eq, Show, Read)
 
+
 {-
 mkPigment :: String -> String -> String -> String -> Result Pigment
 mkPigment name code man ser =

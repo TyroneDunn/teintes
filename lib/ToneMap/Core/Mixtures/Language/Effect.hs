@@ -12,7 +12,7 @@ data MixturesStoreControlF next
   | LoadMixture ID (Result Mixture -> next)
   | StoreMixture ID Mixture (Result () -> next)
   | RemoveMixture ID (Result () -> next)
-  | ShowMixture Mixture (() -> next)
+  | ShowMixture ID Mixture (() -> next)
   | ShowMixtures MixturesMap (() -> next)
   | AppendMixtureUnit ID MixtureUnit (Result () -> next)
   | CheckMixtureExists ID (Validation [Error] Bool -> next)
@@ -21,33 +21,33 @@ data MixturesStoreControlF next
 
 instance Functor MixturesStoreControlF where
   fmap g (LoadMixtures next) = LoadMixtures (g . next)
-  fmap g (LoadMixture pid next) = LoadMixture pid (g . next)
-  fmap g (StoreMixture pid p next) = StoreMixture pid p (g . next)
-  fmap g (RemoveMixture pid next) = RemoveMixture pid (g . next)
-  fmap g (ShowMixture p next) = ShowMixture p (g . next)
-  fmap g (ShowMixtures ps next) = ShowMixtures ps (g . next)
+  fmap g (LoadMixture mid next) = LoadMixture mid (g . next)
+  fmap g (StoreMixture mid m next) = StoreMixture mid m (g . next)
+  fmap g (RemoveMixture mid next) = RemoveMixture mid (g . next)
+  fmap g (ShowMixture mid m next) = ShowMixture mid m (g . next)
+  fmap g (ShowMixtures ms next) = ShowMixtures ms (g . next)
   fmap g (AppendMixtureUnit mid mu next) = AppendMixtureUnit mid mu (g . next)
   fmap g (CheckMixtureExists mid next) = CheckMixtureExists mid (g . next)
   fmap g (MixturesDependOnMixture mid next) = MixturesDependOnMixture mid (g . next)
-  fmap g (MixturesDependOnPigment pid next) = MixturesDependOnPigment pid (g . next)
+  fmap g (MixturesDependOnPigment mid next) = MixturesDependOnPigment mid (g . next)
 
 loadMixtures :: MixturesStoreControlL (Result MixturesMap)
 loadMixtures = Free (LoadMixtures Pure)
 
 loadMixture :: ID -> MixturesStoreControlL (Result Mixture)
-loadMixture pid = Free (LoadMixture pid Pure)
+loadMixture mid = Free (LoadMixture mid Pure)
 
 storeMixture :: ID -> Mixture -> MixturesStoreControlL (Result ())
-storeMixture pid p = Free (StoreMixture pid p Pure)
+storeMixture mid m = Free (StoreMixture mid m Pure)
 
 removeMixture :: ID -> MixturesStoreControlL (Result ())
-removeMixture pid = Free (RemoveMixture pid Pure)
+removeMixture mid = Free (RemoveMixture mid Pure)
 
-showMixture :: Mixture -> MixturesStoreControlL ()
-showMixture p = Free (ShowMixture p Pure)
+showMixture :: ID -> Mixture -> MixturesStoreControlL ()
+showMixture mid m = Free (ShowMixture mid m Pure)
 
 showMixtures :: MixturesMap -> MixturesStoreControlL ()
-showMixtures ps = Free (ShowMixtures ps Pure)
+showMixtures ms = Free (ShowMixtures ms Pure)
 
 appendMixtureUnit :: ID -> MixtureUnit -> MixturesStoreControlL (Result ())
 appendMixtureUnit mid mu = Free (AppendMixtureUnit mid mu Pure) 
@@ -59,4 +59,4 @@ mixturesDependOnMixture :: ID -> MixturesStoreControlL (Validation [Error] Bool)
 mixturesDependOnMixture mid = Free (MixturesDependOnMixture mid Pure)
 
 mixturesDependOnPigment :: ID -> MixturesStoreControlL (Validation [Error] Bool)
-mixturesDependOnPigment pid = Free (MixturesDependOnPigment pid Pure)
+mixturesDependOnPigment mid = Free (MixturesDependOnPigment mid Pure)

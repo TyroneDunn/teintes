@@ -21,11 +21,11 @@ optionsInfo = info (commandParser <**> helper <**> simpleVersioner "0.0.1")
 
 commandParser :: Parser Command
 commandParser = hsubparser
-  (  command "init"   (info (pure Init)         (progDesc "Create Teites repository"))
-  <> command "add"    (info addCommandParser    (progDesc "Add resource"))
-  <> command "rm"     (info removeCommandParser (progDesc "Remove resource"))
-  <> command "update" (info updateCommandParser (progDesc "Update resource"))
-  <> command "show"   (info showCommandParser   (progDesc "Show resource"))  )
+  (  command "init" (info (pure Init)         (progDesc "Create Teites repository"))
+  <> command "add"  (info addCommandParser    (progDesc "Add resource"))
+  <> command "rm"   (info removeCommandParser (progDesc "Remove resource"))
+  <> command "mod"  (info modifyCommandParser (progDesc "Modify resource"))
+  <> command "show" (info showCommandParser   (progDesc "Show resource"))  )
 
 addCommandParser :: Parser Command
 addCommandParser = Add <$> hsubparser
@@ -42,13 +42,13 @@ removeCommandParser = Remove <$> hsubparser
   <> command "pigment" (info (PigmentId <$> idParser) (progDesc "Remove pigment resource"))
   <> help "Remove resource: pigment | mixture | colour" )
 
-updateCommandParser :: Parser Command
-updateCommandParser = Update <$> hsubparser
-  (  command "colour"  (info (Colour      <$> colourArgsParser)      (progDesc "Update colour resource"))
-  --  <> command "mixture" (info (Mixture     <$> mixtureArgsParser)     (progDesc "Update mixture resource"))
+modifyCommandParser :: Parser Command
+modifyCommandParser = Modify <$> hsubparser
+  (  command "colour"  (info (Colour      <$> colourArgsParser)      (progDesc "Modify colour resource"))
+  --  <> command "mixture" (info (Mixture     <$> mixtureArgsParser)     (progDesc "Modify mixture resource"))
   --  <> command "munit"   (info (MixtureUnit <$> mixtureUnitArgsParser) (progDesc "Append mixture unit resource"))
-  <> command "pigment" (info (Pigment     <$> pigmentArgsParser)     (progDesc "Update pigment resource"))
-  <> help "Update resource: pigment | mixture | colour" )
+  <> command "pigment" (info (Pigment     <$> pigmentArgsParser)     (progDesc "Modify pigment resource"))
+  <> help "Modify resource: pigment | mixture | colour" )
 
 showCommandParser :: Parser Command
 showCommandParser = Show <$> hsubparser

@@ -83,17 +83,17 @@ dispatchCommand (Remove (PigmentId id))
       Failure errs -> mapM_ (putStrLn . show) errs
 
 
-dispatchCommand (Update (Colour (PureArgs pcid pid)))
+dispatchCommand (Modify (Colour (PureArgs pcid pid)))
   = case (sequenceA [mkID' pcid, mkID' pid]) of
       Success ids -> interpret (requestModifyColour (ids!!0) (Core.Pure (ids!!1)))
       Failure errs -> mapM_ (putStrLn . show) errs
 
-dispatchCommand (Update (Colour (ImpureArgs icid mid)))
+dispatchCommand (Modify (Colour (ImpureArgs icid mid)))
   = case (sequenceA [mkID' icid, mkID' mid]) of
       Success ids -> interpret (requestModifyColour (ids!!0) (Core.Impure (ids!!1)))
       Failure errs -> mapM_ (putStrLn . show) errs
 
-dispatchCommand (Update (Pigment args))
+dispatchCommand (Modify (Pigment args))
   = case mkID' (pid args) of
       Success pid' -> interpret (requestModifyPigment pid' pigment)
       Failure errs -> mapM_ (putStrLn . show) errs

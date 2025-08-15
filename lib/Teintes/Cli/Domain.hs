@@ -6,7 +6,7 @@ data Command
   = Init
   | Add Resource
   | Remove ResourceId
-  | Update Resource
+  | Modify Resource
   | Show ShowResourceArgs 
   deriving (Read,Show)
 

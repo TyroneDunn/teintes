@@ -15,8 +15,6 @@ import Control.Monad.Free ( Free( Pure ) )
 import Control.Monad.State ( execState )
 import Data.Either.Validation ( Validation(..) )
 
--- TODO - *** Improve error logging format
-
 interpret :: EventL () -> IO ()
 interpret script = do
   let (_, effects) = parse script
@@ -50,7 +48,7 @@ dispatchCommand (Add (Mixture args))
       Success id -> interpret (requestStoreMixture id [])
       Failure errs -> printErrors errs
   
-dispatchCommand (Add (MixtureUnit args)) -- = putStrLn (show args)
+dispatchCommand (Add (MixtureUnit args))
   = case (sequenceA [mkID' (targetId args), mkID' (unitId args)]) of
       Success ids -> do
         case unitType args of

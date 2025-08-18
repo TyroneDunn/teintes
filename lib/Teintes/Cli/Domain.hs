@@ -1,7 +1,5 @@
 module Teintes.Cli.Domain where
 
-import Teintes.Core.Mixtures ( MixtureUnitType )
-
 data Command
   = Init
   | Add Resource
@@ -48,10 +46,10 @@ data PigmentArgs = PigmentArgs
   deriving (Read,Show)
 
 data ShowResourceArgs
-  = ShowColoursArgs -- filter, sort, page, ...
+  = ShowColoursArgs
   | ShowColourArgs { id :: String }
-  | ShowMixturesArgs -- filter, sort, page, ...
+  | ShowMixturesArgs
   | ShowMixtureArgs { id :: String }
-  | ShowPigmentsArgs -- filter, sort, page, ...
+  | ShowPigmentsArgs
   | ShowPigmentArgs  { id :: String }
   deriving (Read,Show)

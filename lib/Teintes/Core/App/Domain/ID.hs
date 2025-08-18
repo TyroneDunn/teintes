@@ -1,5 +1,5 @@
 module Teintes.Core.App.Domain.ID
-  ( ID, mkID, mkID', getID ) where
+  ( ID, mkID, getID, module Data.Either.Validation ) where
 
 import Teintes.Core.App.Domain.Error ( Error(..) )
 import Data.Either.Validation
@@ -7,14 +7,8 @@ import Data.Either.Validation
 newtype ID = ID String
   deriving (Ord,Eq,Show,Read)
 
-mkID :: String -> Either [Error] ID
-mkID s = eID
-  where
-    vID = validateLength s *> Success (ID s)
-    eID = validationToEither vID
-
-mkID' :: String -> Validation [Error] ID
-mkID' s = validateLength s *> Success (ID s)
+mkID :: String -> Validation [Error] ID
+mkID s = validateLength s *> Success (ID s)
   
 validateLength :: String -> Validation [Error] ()
 validateLength s =

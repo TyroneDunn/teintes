@@ -1,33 +1,17 @@
 module Teintes.Core.App.Language.Parser ( parseEventL ) where
 
-import Teintes.Core.App.Domain ( Model )
-import Teintes.Core.App.Language.Event ( EventL, EventF(..) )
-import Teintes.Core.App.Language.Effect ( EffectL )
-import Teintes.Core.App.Language.Effect.Scripts ( terminateApp, throwError )
-import Teintes.Core.Colours.Language ( parseColoursStoreL )
-import Teintes.Core.Mixtures.Language ( parseMixturesStoreL )
-import Teintes.Core.Pigments.Language ( parsePigmentsStoreL )
-import Control.Monad.Free ( foldFree )
-import Control.Monad.State ( State, get, put )
+import Teintes.Core.App.Language.Event
+import Teintes.Core.App.Language.Effect
+import Teintes.Core.Colours.Language
+import Teintes.Core.Mixtures.Language
+import Teintes.Core.Pigments.Language
+import Control.Monad.Free
+import Control.Monad.State
 
-append :: EffectL () -> State (Model, EffectL ()) ()
-append e = do 
-  (model, effects) <- get
-  put (model, effects >> e)
-
-
-parseEventL :: EventL a -> State (Model, EffectL ()) a
+parseEventL :: EventL a -> State (EffectL ()) a
 parseEventL = foldFree parseEventF
 
-parseEventF :: EventF a -> State (Model, EffectL ()) a
-parseEventF (ErrorOccurred err next) = do
-  append (throwError err)
-  return (next ())
-
-parseEventF (TerminateAppRequest next) = do
-  append (terminateApp)
-  return (next ())
-
+parseEventF :: EventF a -> State (EffectL ()) a
 parseEventF (ParseColoursStore script next) = do
   result <- parseColoursStoreL script
   return (next result)  

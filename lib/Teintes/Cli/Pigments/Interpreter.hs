@@ -1,21 +1,11 @@
 module Teintes.Cli.Pigments.Interpreter where
 
-import Teintes.Core.App ( ID, getID, success, failure )
-import Teintes.Core.Pigments.Domain ( Pigment(..) )
-import Teintes.Core.Pigments.Language.Effect
+import Teintes.Core.App
+import Teintes.Core.Pigments
 import Teintes.Data.File.Pigments.Store
 import Teintes.Cli.Utils
 import Control.Monad.Free
-import Data.Either.Validation
 import Data.Map ( toList )
-
-interpretPigmentsStoreInitialisationL :: PigmentsStoreInitialisationL a -> IO a
-interpretPigmentsStoreInitialisationL script
-  = foldFree interpretPigmentsStoreInitialisationF script
-
-interpretPigmentsStoreInitialisationF :: PigmentsStoreInitialisationF a -> IO a
-interpretPigmentsStoreInitialisationF (InitialisePigmentsStore _schema next) = do
-  return (next ())
 
 interpretPigmentsStoreControlL :: PigmentsStoreControlL a -> IO a
 interpretPigmentsStoreControlL script

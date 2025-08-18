@@ -6,7 +6,6 @@ import qualified Teintes.Core.Colours as Col ( Colour(Pure) )
 import Teintes.Cli.Utils
 import Teintes.Data.File.Colours.Store
 import Control.Monad.Free
-import Data.Either.Validation
 import Data.Map ( toList )
 
 interpretColoursStoreControlL :: ColoursStoreControlL a -> IO a

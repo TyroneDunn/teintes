@@ -1,22 +1,9 @@
 module Teintes.Core.Pigments.Language.Effect where
 
-import Teintes.Core.App.Domain ( Error, ID, Result, StoreSchema )
+import Teintes.Core.App.Domain ( Error, ID, Result )
 import Teintes.Core.Pigments.Domain ( Pigment, PigmentsMap )
 import Control.Monad.Free ( Free(..) )
 import Data.Either.Validation
-
-type PigmentsStoreInitialisationL = Free PigmentsStoreInitialisationF
-
-data PigmentsStoreInitialisationF next
-  = InitialisePigmentsStore StoreSchema (() -> next)
-
-instance Functor PigmentsStoreInitialisationF where
-  fmap g (InitialisePigmentsStore schema next)
-    = InitialisePigmentsStore schema (g . next) 
-
-initPigmentsStore :: StoreSchema -> PigmentsStoreInitialisationL ()
-initPigmentsStore schema = Free (InitialisePigmentsStore schema Pure)
-
 
 type PigmentsStoreControlL = Free PigmentsStoreControlF
 

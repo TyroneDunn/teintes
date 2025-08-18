@@ -2,8 +2,7 @@ module Teintes.Cli.Mixtures.Interpreter where
 
 import Teintes.Cli.Utils
 import Teintes.Core.App
-import Teintes.Core.Mixtures.Domain
-import Teintes.Core.Mixtures.Language.Effect
+import Teintes.Core.Mixtures
 import Teintes.Data.File.Mixtures.Store
 import Control.Monad.Free
 import Data.Either.Validation

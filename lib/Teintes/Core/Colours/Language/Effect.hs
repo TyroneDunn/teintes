@@ -1,6 +1,6 @@
 module Teintes.Core.Colours.Language.Effect where
 
-import Teintes.Core.App.Domain ( ID, Result, StoreSchema, Error )
+import Teintes.Core.App.Domain ( ID, Result, Error )
 import Teintes.Core.Colours.Domain ( Colour, ColoursMap )
 import Control.Monad.Free ( Free(..) )
 import Data.Either.Validation

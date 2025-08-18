@@ -1,14 +1,6 @@
 module Teintes.Cli.Options ( parseOptions ) where
 
 import Teintes.Cli.Domain
-  ( Command(..)
-  , Resource(..)
-  , ColourArgs(..)
-  , MixtureArgs(..)
-  , MixtureUnitArgs(..)
-  , PigmentArgs(..)
-  , ResourceId(..)
-  , ShowResourceArgs(..) )
 import Options.Applicative
 
 parseOptions :: IO Command
@@ -46,8 +38,6 @@ removeCommandParser = Remove <$> hsubparser
 modifyCommandParser :: Parser Command
 modifyCommandParser = Modify <$> hsubparser
   (  command "colour"  (info (Colour      <$> colourArgsParser)      (progDesc "Modify colour resource"))
-  --  <> command "mixture" (info (Mixture     <$> mixtureArgsParser)     (progDesc "Modify mixture resource"))
-  --  <> command "munit"   (info (MixtureUnit <$> mixtureUnitArgsParser) (progDesc "Append mixture unit resource"))
   <> command "pigment" (info (Pigment     <$> pigmentArgsParser)     (progDesc "Modify pigment resource"))
   <> help "Modify resource: pigment | mixture | colour" )
 

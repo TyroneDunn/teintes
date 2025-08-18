@@ -1,8 +1,7 @@
 module Teintes.Core.App.Language.Effect.Scripts where
 
-import Teintes.Core.App.Domain ( Error(..), ID, getID, RenderRequestData(..), Result, StoreSchema )
+import Teintes.Core.App.Domain ( Error(..), ID, getID, Result )
 import Teintes.Core.App.Language.Effect ( EffectF (..), EffectL )
-import Teintes.Core.App.Language.Event ( EventL )
 import Teintes.Core.Colours.Domain ( Colour, ColoursMap )
 import qualified Teintes.Core.Colours.Domain as C ( Colour(..) )
 import Teintes.Core.Colours.Language.Effect ( ColoursStoreControlL )
@@ -11,39 +10,21 @@ import Teintes.Core.Mixtures.Domain
 import Teintes.Core.Mixtures.Language.Effect ( MixturesStoreControlL )
 import qualified Teintes.Core.Mixtures.Language.Effect as ME
 import Teintes.Core.Pigments.Domain
-import Teintes.Core.Pigments.Language.Effect ( PigmentsStoreInitialisationL, PigmentsStoreControlL )
+import Teintes.Core.Pigments.Language.Effect ( PigmentsStoreControlL )
 import qualified Teintes.Core.Pigments.Language.Effect as PE
 import Control.Monad.Free ( Free(..) )
 import Data.Either.Validation
-import System.IO ( Handle )
 import Data.List ( intercalate )
 
 -- App
-dispatchEvent :: EventL () -> EffectL ()
-dispatchEvent event = Free (DispatchEvent event Pure)
-
 invalidInput :: String -> EffectL ()
 invalidInput msg = throwError (InvalidInput msg)
 
-terminateApp :: EffectL ()
-terminateApp = Free (TerminateApp Pure)
-
 throwError :: Error -> EffectL ()
-throwError err
-  = Free (ThrowError err Pure)
-
-unhandledEvent :: EffectL ()
-unhandledEvent = throwError UnhandledEvent
-
+throwError err = Free (ThrowError err Pure)
 
 
 -- Pigments Store
-evalPigmentsStoreInitialisation :: PigmentsStoreInitialisationL a -> EffectL a
-evalPigmentsStoreInitialisation script = Free (EvalPigmentsStoreInitialisation script Pure)
-
-initPigmentsStore :: StoreSchema -> EffectL ()
-initPigmentsStore schema = evalPigmentsStoreInitialisation (PE.initPigmentsStore schema)
-
 evalPigmentsStoreControl :: PigmentsStoreControlL a -> EffectL a
 evalPigmentsStoreControl script = Free (EvalPigmentsStoreControl script Pure)
 

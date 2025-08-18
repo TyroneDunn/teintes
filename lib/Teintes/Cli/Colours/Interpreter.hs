@@ -3,49 +3,48 @@ module Teintes.Cli.Colours.Interpreter where
 import Teintes.Core.App
 import Teintes.Core.Colours
 import qualified Teintes.Core.Colours as Col ( Colour(Pure) )
-import Teintes.Cli.Runtime
 import Teintes.Cli.Utils
 import Teintes.Data.File.Colours.Store
 import Control.Monad.Free
 import Data.Either.Validation
 import Data.Map ( toList )
 
-interpretColoursStoreControlL :: Runtime -> ColoursStoreControlL a -> IO a
-interpretColoursStoreControlL runtime script
-  = foldFree (interpretColoursStoreControlF runtime) script
+interpretColoursStoreControlL :: ColoursStoreControlL a -> IO a
+interpretColoursStoreControlL script
+  = foldFree interpretColoursStoreControlF script
 
-interpretColoursStoreControlF :: Runtime -> ColoursStoreControlF a -> IO a
-interpretColoursStoreControlF _runtime (LoadColours next) = do
+interpretColoursStoreControlF :: ColoursStoreControlF a -> IO a
+interpretColoursStoreControlF (LoadColours next) = do
   cs <- fileGetColours coloursDat
   return (next cs)
 
-interpretColoursStoreControlF _runtime (LoadColour cid next) = do
+interpretColoursStoreControlF (LoadColour cid next) = do
   result <- fileGetColour coloursDat cid
   case result of
     Right (_,c) -> return (next (success c))
     Left err -> return (next (failure err))
 
-interpretColoursStoreControlF _runtime (StoreColour cid c next) = do
+interpretColoursStoreControlF (StoreColour cid c next) = do
   result <- fileAddColour coloursDat cid c
   return (next result)
 
-interpretColoursStoreControlF _runtime (ModifyColour cid c next) = do
+interpretColoursStoreControlF (ModifyColour cid c next) = do
   result <- fileModifyColour coloursDat cid c
   return (next result)
 
-interpretColoursStoreControlF _runtime (RemoveColour cid next) = do
+interpretColoursStoreControlF (RemoveColour cid next) = do
   result <- fileRemoveColour coloursDat cid
   return (next result)
 
-interpretColoursStoreControlF _runtime (ShowColour cid c next) = do
+interpretColoursStoreControlF (ShowColour cid c next) = do
   putStr (formatColour cid c)
   return (next ())
 
-interpretColoursStoreControlF _runtime (ShowColours cs next) = do
+interpretColoursStoreControlF (ShowColours cs next) = do
   putStr (formatColours cs)
   return (next ())
 
-interpretColoursStoreControlF _runtime (ColoursDependOnMixture mid next) = do
+interpretColoursStoreControlF (ColoursDependOnMixture mid next) = do
   ecs <- fileGetColours coloursDat
   case ecs of
     Right cs -> do
@@ -56,7 +55,7 @@ interpretColoursStoreControlF _runtime (ColoursDependOnMixture mid next) = do
     isImpure (Impure _) = True
     isImpure _ = False
 
-interpretColoursStoreControlF _runtime (ColoursDependOnPigment pid next) = do
+interpretColoursStoreControlF (ColoursDependOnPigment pid next) = do
   ecs <- fileGetColours coloursDat
   case ecs of
     Right cs -> do

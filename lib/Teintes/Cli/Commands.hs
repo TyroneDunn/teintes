@@ -2,10 +2,8 @@ module Teintes.Cli.Commands where
 
 import Teintes.Cli.Domain
 import Teintes.Cli.Utils ( repositoryExists )
-import Teintes.Cli.Runtime ( newRuntime )
 import Teintes.Cli.Commands.Init ( initialiseRepository )
 import Teintes.Cli.Interpreter ( interpretEffectL )
-import Teintes.Cli.Runtime ( Runtime(..), newRuntime )
 import Teintes.Cli.Error
 import Teintes.Core.App
 import qualified Teintes.Core.Colours as Core
@@ -18,8 +16,7 @@ import Data.Either.Validation ( Validation(..) )
 interpret :: EventL () -> IO ()
 interpret script = do
   let (_, effects) = parse script
-  runtime <- newRuntime
-  interpretEffectL runtime effects
+  interpretEffectL effects
     where
       parse e = execState (parseEventL e) (initialModel, Pure ())
 

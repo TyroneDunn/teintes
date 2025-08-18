@@ -1,6 +1,5 @@
 module Teintes.Cli.Pigments.Interpreter where
 
-import Teintes.Cli.Runtime ( Runtime )
 import Teintes.Core.App ( ID, getID, success, failure )
 import Teintes.Core.Pigments.Domain ( Pigment(..) )
 import Teintes.Core.Pigments.Language.Effect
@@ -10,50 +9,50 @@ import Control.Monad.Free
 import Data.Either.Validation
 import Data.Map ( toList )
 
-interpretPigmentsStoreInitialisationL :: Runtime -> PigmentsStoreInitialisationL a -> IO a
-interpretPigmentsStoreInitialisationL runtime script
-  = foldFree (interpretPigmentsStoreInitialisationF runtime) script
+interpretPigmentsStoreInitialisationL :: PigmentsStoreInitialisationL a -> IO a
+interpretPigmentsStoreInitialisationL script
+  = foldFree interpretPigmentsStoreInitialisationF script
 
-interpretPigmentsStoreInitialisationF :: Runtime -> PigmentsStoreInitialisationF a -> IO a
-interpretPigmentsStoreInitialisationF _runtime (InitialisePigmentsStore _schema next) = do
+interpretPigmentsStoreInitialisationF :: PigmentsStoreInitialisationF a -> IO a
+interpretPigmentsStoreInitialisationF (InitialisePigmentsStore _schema next) = do
   return (next ())
 
-interpretPigmentsStoreControlL :: Runtime -> PigmentsStoreControlL a -> IO a
-interpretPigmentsStoreControlL runtime script
-  = foldFree (interpretPigmentsStoreControlF runtime) script
+interpretPigmentsStoreControlL :: PigmentsStoreControlL a -> IO a
+interpretPigmentsStoreControlL script
+  = foldFree interpretPigmentsStoreControlF script
 
-interpretPigmentsStoreControlF :: Runtime -> PigmentsStoreControlF a -> IO a
-interpretPigmentsStoreControlF _runtime (LoadPigments next) = do
+interpretPigmentsStoreControlF :: PigmentsStoreControlF a -> IO a
+interpretPigmentsStoreControlF (LoadPigments next) = do
   eps <- fileGetPigments pigmentsDat
   return (next eps)
 
-interpretPigmentsStoreControlF _runtime (LoadPigment pid next) = do
+interpretPigmentsStoreControlF (LoadPigment pid next) = do
   ep <- fileGetPigment pigmentsDat pid
   case ep of
     Right p -> return (next (success (snd p)))
     Left err -> return (next (failure err))
   
-interpretPigmentsStoreControlF _runtime (StorePigment pid p next) = do
+interpretPigmentsStoreControlF (StorePigment pid p next) = do
   res <- fileAddPigment pigmentsDat pid p
   return (next res)
   
-interpretPigmentsStoreControlF _runtime (ModifyPigment pid p next) = do
+interpretPigmentsStoreControlF (ModifyPigment pid p next) = do
   res <- fileModifyPigment pigmentsDat pid p
   return (next res)
 
-interpretPigmentsStoreControlF _runtime (RemovePigment pid next) = do
+interpretPigmentsStoreControlF (RemovePigment pid next) = do
   res <- fileRemovePigment pigmentsDat pid
   return (next res)
 
-interpretPigmentsStoreControlF _runtime (ShowPigment pid p next) = do
+interpretPigmentsStoreControlF (ShowPigment pid p next) = do
   putStrLn (formatPigment pid p)
   return (next ())
 
-interpretPigmentsStoreControlF _runtime (ShowPigments ps next) = do
+interpretPigmentsStoreControlF (ShowPigments ps next) = do
   mapM_ (\(pid, p) -> putStrLn (formatPigment pid p)) (toList ps)
   return (next ())
 
-interpretPigmentsStoreControlF _runtime (CheckPigmentExists pid next) = do
+interpretPigmentsStoreControlF (CheckPigmentExists pid next) = do
   res <- filePigmentExists pigmentsDat pid
   case res of
     Right e -> return (next (Success e))

@@ -17,7 +17,8 @@ parseOptions = execParser optionsInfo
 optionsInfo :: ParserInfo Command
 optionsInfo = info (commandParser <**> helper <**> simpleVersioner "0.0.1")
   (  fullDesc
-  <> progDesc "Pour la recherche de demi-teintes"  )
+  <> progDesc "Pour la recherche de demi-teintes"
+  <> header "teintes"  )
 
 commandParser :: Parser Command
 commandParser = hsubparser

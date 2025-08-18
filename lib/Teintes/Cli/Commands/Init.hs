@@ -1,5 +1,7 @@
 module Teintes.Cli.Commands.Init ( initialiseRepository ) where
 
+import Teintes.Core.App ( Error(InvalidInput) )
+import Teintes.Cli.Error
 import Teintes.Cli.Utils ( teintesDir, dataDir, repositoryExists )
 import Data.Map ( Map )
 import qualified Data.Map as M ( empty ) 
@@ -25,4 +27,4 @@ createTeintesRepository = do
       e = show (M.empty :: Map Int Int)
 
 showRepositoryAlreadyExistsError :: IO ()
-showRepositoryAlreadyExistsError = putStrLn "[ERROR] - Repository already exists"
+showRepositoryAlreadyExistsError = putStrLn (formatError (InvalidInput "Repository already exists"))

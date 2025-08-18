@@ -20,7 +20,7 @@ name:               teintes
 -- PVP summary:     +-+------- breaking API changes
 --                  | | +----- non-breaking API additions
 --                  | | | +--- code changes with no API change
-version:            0.1.0.0
+version:            0.1.0.1
 
 -- A short (one-line) description of the package.
 -- synopsis:
@@ -62,22 +62,10 @@ library
                       Teintes.Core.Colours,
                       Teintes.Core.Mixtures,
                       Teintes.Core.Pigments,
-                      Teintes.Core.App.Infrustructure,
-                      Teintes.Core.Pigments.Domain,
-                      Teintes.Core.Pigments.Language,
-                      
-                      Teintes.Cli.Interpreter,
-                      Teintes.Cli.Runtime,
-                      Teintes.Cli.Commands,
-                      Teintes.Cli.Commands.Init,
-                      Teintes.Cli.Domain,
-                      Teintes.Cli.Options,
-                      Teintes.Cli.Utils,
-                      
-                      Teintes.Cli.Colours.Interpreter,
-                      Teintes.Cli.Mixtures.Interpreter,
-                      Teintes.Cli.Pigments.Interpreter,
 
+                      Teintes.Cli.Commands,
+                      Teintes.Cli.Options,
+                      
                       Teintes.Croquis.Interpreter,
                       Teintes.Croquis.Pigments.Interpreter,
 
@@ -85,10 +73,7 @@ library
     other-modules:    Teintes.Core.App.Domain,
                       Teintes.Core.App.Domain.Error,
                       Teintes.Core.App.Domain.ID,
-                      Teintes.Core.App.Domain.Model,
-                      Teintes.Core.App.Domain.Render,
                       Teintes.Core.App.Domain.Result,
-                      Teintes.Core.App.Domain.Store,
 
                       Teintes.Core.App.Language,
                       Teintes.Core.App.Language.Event,
@@ -96,9 +81,6 @@ library
                       Teintes.Core.App.Language.Effect,
                       Teintes.Core.App.Language.Effect.Scripts,
                       Teintes.Core.App.Language.Parser,
-
-                      Teintes.Core.App.Infrustructure.EventChan,
-                      Teintes.Core.App.Infrustructure.Update,
 
                       Teintes.Core.Colours.Domain,
                       Teintes.Core.Colours.Domain.Colour,
@@ -120,16 +102,25 @@ library
                       Teintes.Core.Mixtures.Language.Event,
                       Teintes.Core.Mixtures.Language.Parser,
                       
+                      Teintes.Core.Pigments.Domain,
                       Teintes.Core.Pigments.Domain.Map,
                       Teintes.Core.Pigments.Domain.Pigment,
                       Teintes.Core.Pigments.Domain.Render,
                       Teintes.Core.Pigments.Domain.Store,
+                      Teintes.Core.Pigments.Language,
                       Teintes.Core.Pigments.Language.Effect,
                       Teintes.Core.Pigments.Language.Event,
                       Teintes.Core.Pigments.Language.Parser,
 
-                      Teintes.Common.Function,
-                      
+                      Teintes.Cli.Commands.Init,
+                      Teintes.Cli.Domain,
+                      Teintes.Cli.Error,
+                      Teintes.Cli.Interpreter,
+                      Teintes.Cli.Utils,
+                      Teintes.Cli.Colours.Interpreter,
+                      Teintes.Cli.Mixtures.Interpreter,
+                      Teintes.Cli.Pigments.Interpreter,                    
+                                            
                       Teintes.Data.File.IO,
                       Teintes.Data.File.Colours.Store,
                       Teintes.Data.File.Mixtures.Store,
@@ -143,21 +134,16 @@ library
 
     -- Other library packages from which modules are imported.
     build-depends:    base ^>=4.17.2.1,
-                      brick,
-                      vty >= 6.0,
-                      vty-crossplatform,
-                      containers,
-                      directory,
-                      free,
-                      either,
-                      linear,
-                      microlens,
-                      microlens-th,
-                      mtl,
-                      optparse-applicative,
-                      transformers,
-                      text
-                      -- TODO - remove unused mtl and text dependencies
+                      containers >= 0.6.7 && < 0.7,
+                      directory >= 1.3.7 && < 1.4,
+                      either >= 5.0.3 && < 5.1,
+                      free >= 5.2 && < 5.3,
+                      mtl >= 2.2.2 && < 2.3,
+                      optparse-applicative >= 0.19.0 && < 0.20,
+                      transformers >= 0.5.6 && < 0.6,
+                      vty >= 6.4 && < 6.5,
+                      vty-crossplatform >= 0.4.0 && < 0.5,
+ 
 
     -- Directories containing source files.
     hs-source-dirs:   lib
@@ -189,7 +175,7 @@ executable teintes
     -- Base language which the package is written in.
     default-language: Haskell2010
 
-    ghc-options:    -Wall -O2 -threaded -rtsopts
+    ghc-options:    -Wall -O2
 
 test-suite teintes-test
     -- Import common warning flags.
@@ -200,7 +186,6 @@ test-suite teintes-test
 
     -- Modules included in this executable, other than Main.
     other-modules:    CharGridSpec,
-                      --CliOutputWorkerSpec,
                       Spec.Core.Input.LanguageSpec,
                       Spec.Croquis.InterpreterSpec,
                       Spec.Croquis.Input.InterpreterSpec,

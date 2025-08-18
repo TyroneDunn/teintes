@@ -3,6 +3,7 @@ module Teintes.Cli.Interpreter where
 import Teintes.Core.App.Language.Effect ( EffectL, EffectF(..) )
 import Teintes.Core.App.Domain ( Error(..) )
 import Teintes.Cli.Runtime ( Runtime(..) )
+import Teintes.Cli.Error
 import Teintes.Cli.Colours.Interpreter ( interpretColoursStoreControlL )
 import Teintes.Cli.Mixtures.Interpreter ( interpretMixturesStoreControlL )
 import Teintes.Cli.Pigments.Interpreter ( interpretPigmentsStoreInitialisationL, interpretPigmentsStoreControlL )
@@ -24,13 +25,8 @@ interpretEffectF (Runtime _eventChan _) (Render _ next) = do
 -- TODO - Ensure refs are disposed of safely
 interpretEffectF _ (TerminateApp _) = exitSuccess
 
-interpretEffectF (Runtime _eventChan _) (ThrowError UnhandledEvent next) = do
-  putStrLn "[DEBUG] - Teintes.Cli.Interpreter - Error - Unhandled Event"
-  pure (next ())
-
 interpretEffectF (Runtime _eventChan _) (ThrowError err next) = do
-    --putStrLn "[DEBUG] - Teintes.Cli.Interpreter - Error"
-  putStrLn (show err)
+  putStrLn (formatError err)
   pure (next ())
     
 interpretEffectF runtime (EvalColoursStoreControl effect next) = do

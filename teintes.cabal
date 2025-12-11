@@ -71,7 +71,6 @@ library
                       Teintes.Core.Pigments.Domain,
                       Teintes.Core.Pigments.Domain.Map,
                       Teintes.Core.Pigments.Domain.Pigment,
-                      Teintes.Core.Pigments.Domain.Render,
                       Teintes.Core.Pigments.Domain.Store,
                       Teintes.Core.Pigments.Language,
                       Teintes.Core.Pigments.Language.Effect,

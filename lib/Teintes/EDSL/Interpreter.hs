@@ -1,10 +1,10 @@
-module Teintes.Cli.Interpreter where
+module Teintes.EDSL.Interpreter where
 
 import Teintes.EDSL.App
 import Teintes.EDSL.Colours.Interpreter
 import Teintes.EDSL.Mixtures.Interpreter
 import Teintes.EDSL.Pigments.Interpreter
-import Teintes.Cli.Error
+import Teintes.EDSL.Error
 import Control.Monad.Free ( foldFree )
 
 interpretEffectL :: EffectL a -> IO a

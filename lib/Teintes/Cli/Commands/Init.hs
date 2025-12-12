@@ -1,7 +1,7 @@
 module Teintes.Cli.Commands.Init ( initialiseRepository ) where
 
 import Teintes.Core.App ( Error(InvalidInput) )
-import Teintes.Cli.Error
+import Teintes.EDSL.Error
 import Teintes.Cli.Utils
 import Data.Map ( Map )
 import qualified Data.Map as M ( empty ) 

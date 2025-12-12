@@ -30,8 +30,7 @@ library
                       Teintes.Core.Mixtures,
                       Teintes.Core.Pigments,
 
-                      Teintes.Cli.Commands,
-                      Teintes.Cli.Options,
+                      Teintes.Cli,
                       
                       Teintes.Croquis.Interpreter,
                       Teintes.Croquis.Pigments.Interpreter,
@@ -54,6 +53,8 @@ library
                       Teintes.Core.Pigments.Pigment,
                       Teintes.Core.Pigments.Store,
 
+                      Teintes.Cli.Commands,
+                      Teintes.Cli.Options,
                       Teintes.Cli.Commands.Init,
                       Teintes.Cli.Domain,
                                             

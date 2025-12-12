@@ -6,5 +6,5 @@ module Teintes.Core
 
 import Teintes.Core.App
 import Teintes.Core.Colours
-import Teintes.Core.Mixtues
+import Teintes.Core.Mixtures
 import Teintes.Core.Pigments

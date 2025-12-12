@@ -25,27 +25,27 @@ common shared-options
                         
 library
     import:           shared-options
-    exposed-modules:  Teintes.Core.App,
-                      Teintes.Core.Colours,
-                      Teintes.Core.Mixtures,
-                      Teintes.Core.Pigments,
-
+    exposed-modules:  Teintes.Core,
                       Teintes.Cli,
                       
-    other-modules:    Teintes.Core.App.Error,
+    other-modules:    Teintes.Core.App,
+                      Teintes.Core.App.Error,
                       Teintes.Core.App.ID,
                       Teintes.Core.App.Result,
 
+                      Teintes.Core.Colours,
                       Teintes.Core.Colours.Colour,
                       Teintes.Core.Colours.Error,
                       Teintes.Core.Colours.Map,
                       Teintes.Core.Colours.Store,
 
+                      Teintes.Core.Mixtures,
                       Teintes.Core.Mixtures.Error,
                       Teintes.Core.Mixtures.Map,
                       Teintes.Core.Mixtures.Mixture,
                       Teintes.Core.Mixtures.Store,
                       
+                      Teintes.Core.Pigments,
                       Teintes.Core.Pigments.Map,
                       Teintes.Core.Pigments.Pigment,
                       Teintes.Core.Pigments.Store,

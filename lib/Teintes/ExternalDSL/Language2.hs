@@ -1,8 +1,8 @@
-module Teintes.DSL.Language2 where
+module Teintes.ExternalDSL.Language2 where
 
 import Control.Applicative
-import Teintes.DSL.Parser (Parser, alphanum, integer, letter, lineSeparator, symbol, token,    parse)
-import qualified Teintes.DSL.Parser as P (keyword)
+import Teintes.ExternalDSL.Parser (Parser, alphanum, integer, letter, lineSeparator, symbol, token,    parse)
+import qualified Teintes.ExternalDSL.Parser as P (keyword)
 
 
 {- Language Spec Esquisse
@@ -74,7 +74,7 @@ terminal = do keyword
           <|> operator
           <|> identifierToken
           <|> proportionToken
-          <|> Teintes.DSL.Language2.lineSeparator
+          <|> Teintes.ExternalDSL.Language2.lineSeparator
 
 keyword :: Parser Terminal
 keyword = do allKeywordToken
@@ -119,7 +119,7 @@ proportionToken :: Parser Terminal
 proportionToken = Proportion <$> integer
 
 lineSeparator :: Parser Terminal
-lineSeparator = const LineSeparator <$> Teintes.DSL.Parser.lineSeparator
+lineSeparator = const LineSeparator <$> Teintes.ExternalDSL.Parser.lineSeparator
 
 
 

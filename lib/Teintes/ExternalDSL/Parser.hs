@@ -1,4 +1,4 @@
-module Teintes.DSL.Parser where
+module Teintes.ExternalDSL.Parser where
 
 import Control.Applicative
 import Data.Char

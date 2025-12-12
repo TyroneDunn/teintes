@@ -2,6 +2,8 @@ module Teintes.DSL.Language2 where
 
 import Control.Applicative
 import Teintes.DSL.Parser (Parser, alphanum, integer, letter, lineSeparator, symbol, token,    parse)
+import qualified Teintes.DSL.Parser as P (keyword)
+
 
 {- Language Spec Esquisse
 Program        -> Stmts
@@ -40,9 +42,10 @@ WhiteSpace    -> ...
 -}
 
 {- TODO
-Create tokenizer
 Determine error handling strategy
 Make parser inputs generic
+Define AST interpreter
+  Might be able to leverage Free Interpreter if we translate Program into Free Effect Lang script
 -}
 
 
@@ -68,9 +71,9 @@ tokenize = many terminal
 
 terminal :: Parser Terminal
 terminal = do keyword
-       -- <|> operator
-       -- <|> identifier
-       -- <|> proportion
+          <|> operator
+          <|> identifierToken
+          <|> proportionToken
           <|> Teintes.DSL.Language2.lineSeparator
 
 keyword :: Parser Terminal
@@ -80,16 +83,40 @@ keyword = do allKeywordToken
          <|> showKeywordToken
 
 allKeywordToken :: Parser Terminal
-allKeywordToken = const AllKeyword <$> symbol "all"
+allKeywordToken = do P.keyword "all"
+                     pure AllKeyword
 
 newKeywordToken :: Parser Terminal
-newKeywordToken = const NewKeyword <$> symbol "new"
+newKeywordToken = const NewKeyword <$> P.keyword "new"
 
 removeKeywordToken :: Parser Terminal
-removeKeywordToken = const RemoveKeyword <$> symbol "rm"
+removeKeywordToken = const RemoveKeyword <$> P.keyword "rm"
 
 showKeywordToken :: Parser Terminal
-showKeywordToken = const ShowKeyword <$> symbol "show"
+showKeywordToken = const ShowKeyword <$> P.keyword "show"
+
+operator :: Parser Terminal
+operator = do componentOpToken
+          <|> insertComponentOpToken
+          <|> removeComponentOpToken
+
+componentOpToken :: Parser Terminal
+componentOpToken = const CmpOp <$> (symbol ":")
+
+insertComponentOpToken :: Parser Terminal
+insertComponentOpToken = const InsertCmpOp <$> (symbol "+>")
+
+removeComponentOpToken :: Parser Terminal
+removeComponentOpToken = const RemoveCmpOp <$> (symbol "<*")
+
+identifierToken :: Parser Terminal
+identifierToken = token identifier'
+  where
+    identifier' = cons <$> letter <*> many alphanum
+    cons x xs = Identifier (x:xs) 
+
+proportionToken :: Parser Terminal
+proportionToken = Proportion <$> integer
 
 lineSeparator :: Parser Terminal
 lineSeparator = const LineSeparator <$> Teintes.DSL.Parser.lineSeparator

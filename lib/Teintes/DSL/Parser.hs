@@ -81,6 +81,10 @@ space :: Parser ()
 space = do many (satisfies (\c -> generalCategory c == Space))
            return ()
 
+somespace :: Parser ()
+somespace = do some (satisfies (\c -> generalCategory c == Space))
+               return ()
+
 -- Control chars are for testing, remove in production
 lineSeparator :: Parser ()
 lineSeparator = do some (satisfies (\c -> generalCategory c == LineSeparator
@@ -123,3 +127,9 @@ integer = token integer'
 
 symbol :: String -> Parser String
 symbol xs = token (string xs)
+
+keyword :: String -> Parser String
+keyword xs = do space
+                s <- string xs
+                somespace
+                return s

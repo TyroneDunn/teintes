@@ -1,7 +1,8 @@
-module Teintes.Cli.Colours.Interpreter where
+module Teintes.EDSL.Colours.Interpreter where
 
 import Teintes.Core.App
 import Teintes.Core.Colours
+import Teintes.EDSL.Colours.Effect
 import qualified Teintes.Core.Colours as Col ( Colour(Pure) )
 import Teintes.Cli.Utils
 import Teintes.Data.File.Colours.Store

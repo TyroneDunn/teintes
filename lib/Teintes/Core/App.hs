@@ -1,7 +1,4 @@
 module Teintes.Core.App
-  ( module Teintes.Core.App.Domain
-  , module Teintes.Core.App.Language
-  ) where
+  ( module Teintes.Core.App.Domain ) where
 
 import Teintes.Core.App.Domain
-import Teintes.Core.App.Language

@@ -1,17 +1,17 @@
-module Teintes.Core.App.Language.Effect.Scripts where
+module Teintes.EDSL.App.Effect.Scripts where
 
 import Teintes.Core.App.Domain ( Error(..), ID, getID, Result )
-import Teintes.Core.App.Language.Effect ( EffectF (..), EffectL )
+import Teintes.EDSL.App.Effect ( EffectF (..), EffectL )
 import Teintes.Core.Colours.Domain ( Colour, ColoursMap )
 import qualified Teintes.Core.Colours.Domain as C ( Colour(..) )
-import Teintes.Core.Colours.Language.Effect ( ColoursStoreControlL )
-import qualified Teintes.Core.Colours.Language.Effect as CE
+import Teintes.EDSL.Colours.Effect ( ColoursStoreControlL )
+import qualified Teintes.EDSL.Colours.Effect as CE
 import Teintes.Core.Mixtures.Domain
-import Teintes.Core.Mixtures.Language.Effect ( MixturesStoreControlL )
-import qualified Teintes.Core.Mixtures.Language.Effect as ME
+import Teintes.EDSL.Mixtures.Effect ( MixturesStoreControlL )
+import qualified Teintes.EDSL.Mixtures.Effect as ME
 import Teintes.Core.Pigments.Domain
-import Teintes.Core.Pigments.Language.Effect ( PigmentsStoreControlL )
-import qualified Teintes.Core.Pigments.Language.Effect as PE
+import Teintes.EDSL.Pigments.Effect ( PigmentsStoreControlL )
+import qualified Teintes.EDSL.Pigments.Effect as PE
 import Control.Monad.Free ( Free(..) )
 import Data.Either.Validation
 import Data.List ( intercalate )

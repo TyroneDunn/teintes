@@ -1,13 +1,13 @@
-module Teintes.Core.App.Language.Event.Scripts where
+module Teintes.EDSL.App.Event.Scripts where
 
 import Teintes.Core.App.Domain
-import Teintes.Core.App.Language.Event
+import Teintes.EDSL.App.Event
 import Teintes.Core.Colours.Domain ( Colour )
-import qualified Teintes.Core.Colours.Language.Event as Colours
+import qualified Teintes.EDSL.Colours.Event as Colours
 import Teintes.Core.Mixtures.Domain ( Mixture, MixtureUnit )
-import qualified Teintes.Core.Mixtures.Language.Event as Mixtures
+import qualified Teintes.EDSL.Mixtures.Event as Mixtures
 import Teintes.Core.Pigments.Domain ( Pigment )
-import qualified Teintes.Core.Pigments.Language.Event as Pigments
+import qualified Teintes.EDSL.Pigments.Event as Pigments
 import Control.Monad.Free ( Free(..) )
 
 parseColoursStore :: Colours.ColoursStoreL () -> EventL ()

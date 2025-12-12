@@ -1,4 +1,4 @@
-module Teintes.Core.Colours.Language.Effect where
+module Teintes.EDSL.Colours.Effect where
 
 import Teintes.Core.App.Domain ( ID, Result, Error )
 import Teintes.Core.Colours.Domain ( Colour, ColoursMap )

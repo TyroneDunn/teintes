@@ -1,4 +1,4 @@
-module Teintes.Core.Mixtures.Language.Effect where
+module Teintes.EDSL.Mixtures.Effect where
 
 import Teintes.Core.App.Domain
 import Teintes.Core.Mixtures.Domain

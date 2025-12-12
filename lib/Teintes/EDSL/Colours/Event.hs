@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs #-}
-module Teintes.Core.Colours.Language.Event where
+module Teintes.EDSL.Colours.Event where
 
 import Teintes.Core.App.Domain ( ID, Error )
 import Teintes.Core.Colours.Domain ( Colour, ColoursMap )

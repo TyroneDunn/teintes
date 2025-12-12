@@ -1,10 +1,10 @@
-module Teintes.Core.App.Language.Parser ( parseEventL ) where
+module Teintes.EDSL.App.Parser ( parseEventL ) where
 
-import Teintes.Core.App.Language.Event
-import Teintes.Core.App.Language.Effect
-import Teintes.Core.Colours.Language
-import Teintes.Core.Mixtures.Language
-import Teintes.Core.Pigments.Language
+import Teintes.EDSL.App.Event
+import Teintes.EDSL.App.Effect
+import Teintes.EDSL.Colours
+import Teintes.EDSL.Mixtures
+import Teintes.EDSL.Pigments
 import Control.Monad.Free
 import Control.Monad.State
 

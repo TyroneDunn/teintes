@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs #-}
-module Teintes.Core.Mixtures.Language.Event where
+module Teintes.EDSL.Mixtures.Event where
 
 import Teintes.Core.App.Domain
 import Teintes.Core.Mixtures.Domain

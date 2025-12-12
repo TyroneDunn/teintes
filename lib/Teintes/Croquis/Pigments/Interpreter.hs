@@ -2,7 +2,7 @@ module Teintes.Croquis.Pigments.Interpreter where
 
 import Teintes.Core.App.Domain ( success )
 import Teintes.Core.Pigments.Domain ( Pigment(..) )
-import Teintes.Core.Pigments.Language
+import Teintes.EDSL.Pigments
   ( PigmentsStoreControlL
   , PigmentsStoreControlF(..) )
 import Control.Monad.Free ( foldFree )

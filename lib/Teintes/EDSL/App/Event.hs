@@ -1,10 +1,10 @@
 {-# LANGUAGE GADTs #-}
-module Teintes.Core.App.Language.Event where
+module Teintes.EDSL.App.Event where
 
 import Teintes.Core.App.Domain ( Error )
-import Teintes.Core.Colours.Language.Event
-import Teintes.Core.Mixtures.Language.Event
-import Teintes.Core.Pigments.Language.Event
+import Teintes.EDSL.Colours.Event
+import Teintes.EDSL.Mixtures.Event
+import Teintes.EDSL.Pigments.Event
 import Control.Monad.Free
 
 type EventL = Free EventF

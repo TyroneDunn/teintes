@@ -1,7 +1,8 @@
-module Teintes.Cli.Pigments.Interpreter where
+module Teintes.EDSL.Pigments.Interpreter where
 
 import Teintes.Core.App
 import Teintes.Core.Pigments
+import Teintes.EDSL.Pigments.Effect
 import Teintes.Data.File.Pigments.Store
 import Teintes.Cli.Utils
 import Control.Monad.Free

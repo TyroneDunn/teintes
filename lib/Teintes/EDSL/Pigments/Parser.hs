@@ -1,8 +1,8 @@
-module Teintes.Core.Pigments.Language.Parser where
+module Teintes.EDSL.Pigments.Parser where
 
-import Teintes.Core.App.Language.Effect
-import Teintes.Core.App.Language.Effect.Scripts
-import Teintes.Core.Pigments.Language.Event
+import Teintes.EDSL.App.Effect
+import Teintes.EDSL.App.Effect.Scripts
+import Teintes.EDSL.Pigments.Event
 import Control.Monad.Free
 import Control.Monad.State ( State, get, put )
 

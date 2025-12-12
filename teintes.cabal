@@ -32,9 +32,6 @@ library
 
                       Teintes.Cli,
                       
-                      Teintes.Croquis.Interpreter,
-                      Teintes.Croquis.Pigments.Interpreter,
-
     other-modules:    Teintes.Core.App.Error,
                       Teintes.Core.App.ID,
                       Teintes.Core.App.Result,

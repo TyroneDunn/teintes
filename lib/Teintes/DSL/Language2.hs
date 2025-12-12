@@ -67,35 +67,32 @@ tokenize :: Parser [Terminal]
 tokenize = many terminal
 
 terminal :: Parser Terminal
-terminal = do
-      keyword
-  -- <|> operator
-  -- <|> identifier
-  -- <|> proportion
-  <|> Teintes.DSL.Language2.lineSeparator
-
+terminal = do keyword
+       -- <|> operator
+       -- <|> identifier
+       -- <|> proportion
+          <|> Teintes.DSL.Language2.lineSeparator
 
 keyword :: Parser Terminal
-keyword = do
-       newKeywordToken
-   <|> showKeywordToken
-   <|> removeKeywordToken
+keyword = do allKeywordToken
+         <|> newKeywordToken
+         <|> removeKeywordToken
+         <|> showKeywordToken
 
 allKeywordToken :: Parser Terminal
-allKeywordToken = const AllKeyword <$> (symbol "all")
+allKeywordToken = const AllKeyword <$> symbol "all"
 
 newKeywordToken :: Parser Terminal
-newKeywordToken = const NewKeyword <$> (symbol "new")
-
-showKeywordToken :: Parser Terminal
-showKeywordToken = const ShowKeyword <$> (symbol "show")
+newKeywordToken = const NewKeyword <$> symbol "new"
 
 removeKeywordToken :: Parser Terminal
-removeKeywordToken = const RemoveKeyword <$> (symbol "rm")
+removeKeywordToken = const RemoveKeyword <$> symbol "rm"
+
+showKeywordToken :: Parser Terminal
+showKeywordToken = const ShowKeyword <$> symbol "show"
 
 lineSeparator :: Parser Terminal
 lineSeparator = const LineSeparator <$> Teintes.DSL.Parser.lineSeparator
-
 
 
 
@@ -107,7 +104,8 @@ data Stmts   = Stmts Stmt Stmts
              | SingleStmt Stmt
                deriving (Eq,Show)
 
-data Stmt    = CmdStmt Cmd | DeclStmt Decl
+data Stmt    = CmdStmt Cmd
+             | DeclStmt Decl
                deriving (Eq,Show)
 
 data Cmd     = Remove String
@@ -137,21 +135,18 @@ program :: Parser' Program
 program = Program <$> stmts
 
 stmts :: Parser' Stmts
-stmts = do
-  head <- stmt
-  some lineSeparator'
-  tail <- stmts
-  many lineSeparator'
-  pure (Stmts head tail)
-  <|> do
-  s <- stmt
-  many lineSeparator'
-  pure (SingleStmt s)
+stmts = do head <- stmt
+           some lineSeparator'
+           tail <- stmts
+           many lineSeparator'
+           pure (Stmts head tail)
+    <|> do s <- stmt
+           many lineSeparator'
+           pure (SingleStmt s)
 
 stmt :: Parser' Stmt
-stmt = CmdStmt <$> cmd
+stmt = CmdStmt  <$> cmd
    <|> DeclStmt <$> decl
-
 
 cmd :: Parser' Cmd
 cmd = removeCmd
@@ -161,84 +156,32 @@ cmd = removeCmd
   <|> rmCmpCmd
 
 removeCmd :: Parser' Cmd
-removeCmd = do
-  removeKeyword
-  i <- identifier
-  pure (Remove i)
+removeCmd  = do removeKeyword
+                i <- identifier
+                pure (Remove i)
 
 showAllCmd :: Parser' Cmd
-showAllCmd = do
-  showKeyword
-  allKeyword
-  pure DisplayAll
+showAllCmd = do showKeyword
+                allKeyword
+                pure DisplayAll
 
 showCmd :: Parser' Cmd
-showCmd = do
-  showKeyword
-  i <- identifier
-  pure (Display i)
+showCmd    = do showKeyword
+                i <- identifier
+                pure (Display i)
 
 insCmpCmd :: Parser' Cmd
-insCmpCmd = do
-  p <- proportion
-  i <- identifier
-  insertCmpOp
-  j <- identifier
-  pure (InsCmp p i j)
+insCmpCmd  = do p <- proportion
+                i <- identifier
+                insertCmpOp
+                j <- identifier
+                pure (InsCmp p i j)
 
 rmCmpCmd :: Parser' Cmd
-rmCmpCmd = do
-  i <- identifier
-  removeCmpOp
-  i' <- identifier
-  pure (RmCmp i i')
-
-  
-allKeyword :: Parser' Terminal
-allKeyword = satisfies isAllKeyword
-  where
-    isAllKeyword AllKeyword = True
-    isAllKeyword _          = False
-
-removeKeyword :: Parser' Terminal
-removeKeyword = satisfies isRemoveKeyword
-  where
-    isRemoveKeyword RemoveKeyword = True
-    isRemoveKeyword _             = False
-
-showKeyword :: Parser' Terminal
-showKeyword = satisfies isShowKeyword
-  where
-    isShowKeyword ShowKeyword = True
-    isShowKeyword _           = False
-
-
-assignmentOp :: Parser' Terminal
-assignmentOp = satisfies isAssignmentOp
-  where
-    isAssignmentOp AssignmentOp = True
-    isAssignmentOp _            = False
-
-
-componentOp :: Parser' Terminal
-componentOp = satisfies isCmpOp
-  where
-    isCmpOp CmpOp = True
-    isCmpOp _           = False
-
-insertCmpOp :: Parser' Terminal
-insertCmpOp = satisfies isInsertCmpOp
-  where
-    isInsertCmpOp InsertCmpOp = True
-    isInsertCmpOp _                 = False
-
-
-removeCmpOp :: Parser' Terminal
-removeCmpOp = satisfies isRemoveCmpOp
-  where
-    isRemoveCmpOp RemoveCmpOp = True
-    isRemoveCmpOp _                 = False
-
+rmCmpCmd   = do i <- identifier
+                removeCmpOp
+                i' <- identifier
+                pure (RmCmp i i')
 
 decl :: Parser' Decl
 decl = pureTone
@@ -270,6 +213,49 @@ component  = do p <- proportion
                 i <- identifier
                 pure (Cmp p i)
 
+  
+allKeyword :: Parser' Terminal
+allKeyword = satisfies isAllKeyword
+  where
+    isAllKeyword AllKeyword = True
+    isAllKeyword _          = False
+
+removeKeyword :: Parser' Terminal
+removeKeyword = satisfies isRemoveKeyword
+  where
+    isRemoveKeyword RemoveKeyword = True
+    isRemoveKeyword _             = False
+
+showKeyword :: Parser' Terminal
+showKeyword = satisfies isShowKeyword
+  where
+    isShowKeyword ShowKeyword = True
+    isShowKeyword _           = False
+
+
+assignmentOp :: Parser' Terminal
+assignmentOp = satisfies isAssignmentOp
+  where
+    isAssignmentOp AssignmentOp = True
+    isAssignmentOp _            = False
+
+componentOp :: Parser' Terminal
+componentOp = satisfies isCmpOp
+  where
+    isCmpOp CmpOp = True
+    isCmpOp _           = False
+
+insertCmpOp :: Parser' Terminal
+insertCmpOp = satisfies isInsertCmpOp
+  where
+    isInsertCmpOp InsertCmpOp = True
+    isInsertCmpOp _                 = False
+
+removeCmpOp :: Parser' Terminal
+removeCmpOp = satisfies isRemoveCmpOp
+  where
+    isRemoveCmpOp RemoveCmpOp = True
+    isRemoveCmpOp _                 = False
 
 identifier :: Parser' String
 identifier = do

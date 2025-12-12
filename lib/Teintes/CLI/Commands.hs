@@ -1,7 +1,7 @@
-module Teintes.Cli.Commands where
+module Teintes.CLI.Commands where
 
-import Teintes.Cli.Domain
-import Teintes.Cli.Commands.Init
+import Teintes.CLI.Domain
+import Teintes.CLI.Commands.Init
 import Teintes.Core.App
 import Teintes.InternalDSL.App
 import Teintes.InternalDSL.Error

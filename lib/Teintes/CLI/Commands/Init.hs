@@ -1,4 +1,4 @@
-module Teintes.Cli.Commands.Init ( initialiseRepository ) where
+module Teintes.CLI.Commands.Init ( initialiseRepository ) where
 
 import Teintes.Core.App ( Error(InvalidInput) )
 import Teintes.InternalDSL.Error

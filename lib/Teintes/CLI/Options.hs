@@ -1,6 +1,6 @@
-module Teintes.Cli.Options ( parseOptions ) where
+module Teintes.CLI.Options ( parseOptions ) where
 
-import Teintes.Cli.Domain
+import Teintes.CLI.Domain
 import Options.Applicative
 
 parseOptions :: IO Command

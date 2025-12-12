@@ -1,6 +1,6 @@
 module Main ( main ) where
 
-import Teintes.Cli
+import Teintes.CLI
 
 main :: IO ()
 main = parseOptions >>= run

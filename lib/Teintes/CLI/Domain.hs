@@ -1,4 +1,4 @@
-module Teintes.Cli.Domain where
+module Teintes.CLI.Domain where
 
 data Command
   = Init

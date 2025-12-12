@@ -26,7 +26,7 @@ common shared-options
 library
     import:           shared-options
     exposed-modules:  Teintes.Core,
-                      Teintes.Cli,
+                      Teintes.CLI,
                       
     other-modules:    Teintes.Core.App,
                       Teintes.Core.App.Error,
@@ -50,10 +50,10 @@ library
                       Teintes.Core.Pigments.Pigment,
                       Teintes.Core.Pigments.Store,
 
-                      Teintes.Cli.Commands,
-                      Teintes.Cli.Options,
-                      Teintes.Cli.Commands.Init,
-                      Teintes.Cli.Domain,
+                      Teintes.CLI.Commands,
+                      Teintes.CLI.Options,
+                      Teintes.CLI.Commands.Init,
+                      Teintes.CLI.Domain,
                                             
                       Teintes.Data.File.IO,
                       Teintes.Data.File.Colours.Store,

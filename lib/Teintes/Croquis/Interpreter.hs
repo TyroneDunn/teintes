@@ -1,6 +1,6 @@
 module Teintes.Croquis.Interpreter ( interpretEffectL ) where
 
-import Teintes.EDSL.App.Effect ( EffectL, EffectF(..) )
+import Teintes.InternalDSL.App.Effect ( EffectL, EffectF(..) )
 import Teintes.Croquis.Pigments.Interpreter ( interpretPigmentsStoreControlL )
 import Control.Monad.Free ( foldFree )
 

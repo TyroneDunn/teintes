@@ -1,4 +1,4 @@
-module Teintes.EDSL.Error where
+module Teintes.InternalDSL.Error where
 
 import Teintes.Core.App ( Error(..) )
 

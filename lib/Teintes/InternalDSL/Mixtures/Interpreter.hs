@@ -1,10 +1,10 @@
-module Teintes.EDSL.Mixtures.Interpreter where
+module Teintes.InternalDSL.Mixtures.Interpreter where
 
 
 import Teintes.Core.App
 import Teintes.Core.Mixtures
-import Teintes.EDSL.Utils
-import Teintes.EDSL.Mixtures.Effect
+import Teintes.InternalDSL.Utils
+import Teintes.InternalDSL.Mixtures.Effect
 import Teintes.Data.File.Mixtures.Store
 import Control.Monad.Free
 import Data.Either.Validation

@@ -1,8 +1,8 @@
-module Teintes.EDSL.Pigments.Parser where
+module Teintes.InternalDSL.Pigments.Parser where
 
-import Teintes.EDSL.App.Effect
-import Teintes.EDSL.App.Effect.Scripts
-import Teintes.EDSL.Pigments.Event
+import Teintes.InternalDSL.App.Effect
+import Teintes.InternalDSL.App.Effect.Scripts
+import Teintes.InternalDSL.Pigments.Event
 import Control.Monad.Free
 import Control.Monad.State ( State, get, put )
 

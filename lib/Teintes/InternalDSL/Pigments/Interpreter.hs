@@ -1,10 +1,10 @@
-module Teintes.EDSL.Pigments.Interpreter where
+module Teintes.InternalDSL.Pigments.Interpreter where
 
 import Teintes.Core.App
 import Teintes.Core.Pigments
-import Teintes.EDSL.Pigments.Effect
+import Teintes.InternalDSL.Pigments.Effect
 import Teintes.Data.File.Pigments.Store
-import Teintes.EDSL.Utils
+import Teintes.InternalDSL.Utils
 import Control.Monad.Free
 import Data.Map ( toList )
 

@@ -1,11 +1,11 @@
 {-# LANGUAGE GADTs #-}
-module Teintes.EDSL.App.Effect where
+module Teintes.InternalDSL.App.Effect where
 
 import Teintes.Core.App.Domain ( Error(..) )
-import Teintes.EDSL.App.Event
-import Teintes.EDSL.Pigments.Effect
-import Teintes.EDSL.Mixtures.Effect
-import Teintes.EDSL.Colours.Effect
+import Teintes.InternalDSL.App.Event
+import Teintes.InternalDSL.Pigments.Effect
+import Teintes.InternalDSL.Mixtures.Effect
+import Teintes.InternalDSL.Colours.Effect
 import Control.Monad.Free
 
 type EffectL = Free EffectF

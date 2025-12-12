@@ -1,4 +1,4 @@
-module Teintes.EDSL.Utils where
+module Teintes.InternalDSL.Utils where
 
 import System.Directory
 

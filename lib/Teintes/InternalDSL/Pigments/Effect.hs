@@ -1,4 +1,4 @@
-module Teintes.EDSL.Pigments.Effect where
+module Teintes.InternalDSL.Pigments.Effect where
 
 import Teintes.Core.App.Domain ( Error, ID, Result )
 import Teintes.Core.Pigments.Domain ( Pigment, PigmentsMap )

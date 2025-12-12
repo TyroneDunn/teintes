@@ -1,8 +1,8 @@
-module Teintes.Core.Colours.Domain.Store where
+module Teintes.Core.Colours.Store where
 
 import Teintes.Core.App ( ID, Result )
-import Teintes.Core.Colours.Domain.Colour ( Colour )
-import Teintes.Core.Colours.Domain.Map ( ColoursMap )
+import Teintes.Core.Colours.Colour ( Colour )
+import Teintes.Core.Colours.Map ( ColoursMap )
 
 data ColoursStore
   = ColoursStore { csGetColours   :: GetColours

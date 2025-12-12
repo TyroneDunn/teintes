@@ -2,8 +2,8 @@ module Teintes.InternalDSL.App.Effect.Scripts where
 
 import Teintes.Core.App ( Error(..), ID, getID, Result )
 import Teintes.InternalDSL.App.Effect ( EffectF (..), EffectL )
-import Teintes.Core.Colours.Domain ( Colour, ColoursMap )
-import qualified Teintes.Core.Colours.Domain as C ( Colour(..) )
+import Teintes.Core.Colours ( Colour, ColoursMap )
+import qualified Teintes.Core.Colours as C ( Colour(..) )
 import Teintes.InternalDSL.Colours.Effect ( ColoursStoreControlL )
 import qualified Teintes.InternalDSL.Colours.Effect as CE
 import Teintes.Core.Mixtures.Domain

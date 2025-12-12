@@ -10,7 +10,7 @@ module Teintes.Data.File.Colours.Store
 
 import Teintes.Core.App
 import Teintes.Data.File.IO (fRead, fWrite)
-import Teintes.Core.Colours.Domain
+import Teintes.Core.Colours
 import Control.Monad.Trans.Except
 import Control.Monad.Except
 import Text.Read (readEither)

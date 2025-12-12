@@ -2,7 +2,7 @@ module Teintes.InternalDSL.App.Event.Scripts where
 
 import Teintes.Core.App
 import Teintes.InternalDSL.App.Event
-import Teintes.Core.Colours.Domain ( Colour )
+import Teintes.Core.Colours ( Colour )
 import qualified Teintes.InternalDSL.Colours.Event as Colours
 import Teintes.Core.Mixtures.Domain ( Mixture, MixtureUnit )
 import qualified Teintes.InternalDSL.Mixtures.Event as Mixtures

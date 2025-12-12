@@ -1,4 +1,4 @@
-module Teintes.Core.Colours.Domain.Colour where
+module Teintes.Core.Colours.Colour where
 
 import Teintes.Core.App ( ID )
 

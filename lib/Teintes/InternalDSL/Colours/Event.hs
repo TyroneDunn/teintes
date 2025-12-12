@@ -2,7 +2,7 @@
 module Teintes.InternalDSL.Colours.Event where
 
 import Teintes.Core.App ( ID, Error )
-import Teintes.Core.Colours.Domain ( Colour, ColoursMap )
+import Teintes.Core.Colours ( Colour, ColoursMap )
 import Control.Monad.Free ( Free(..) )
 
 type ColoursStoreL = Free ColoursStoreF

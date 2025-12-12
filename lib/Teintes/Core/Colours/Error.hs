@@ -1,4 +1,4 @@
-module Teintes.Core.Colours.Domain.Error where
+module Teintes.Core.Colours.Error where
 
 import Teintes.Core.App ( Error(..), ID, getID )
 

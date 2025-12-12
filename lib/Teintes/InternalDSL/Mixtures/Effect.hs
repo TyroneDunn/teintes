@@ -1,7 +1,7 @@
 module Teintes.InternalDSL.Mixtures.Effect where
 
 import Teintes.Core.App
-import Teintes.Core.Mixtures.Domain
+import Teintes.Core.Mixtures
 import Control.Monad.Free ( Free(..) )
 import Data.Either.Validation
 

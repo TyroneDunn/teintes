@@ -1,8 +1,8 @@
-module Teintes.Core.Mixtures.Domain.Map where
+module Teintes.Core.Mixtures.Map where
 
 import Teintes.Core.App ( ID, Result, success, failure )
-import Teintes.Core.Mixtures.Domain.Mixture ( Mixture )
-import Teintes.Core.Mixtures.Domain.Error ( mixtureNotFound, mixtureAlreadyExists )
+import Teintes.Core.Mixtures.Mixture ( Mixture )
+import Teintes.Core.Mixtures.Error ( mixtureNotFound, mixtureAlreadyExists )
 import Data.Map ( Map )
 import qualified Data.Map as M
 

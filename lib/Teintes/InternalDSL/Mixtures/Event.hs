@@ -2,7 +2,7 @@
 module Teintes.InternalDSL.Mixtures.Event where
 
 import Teintes.Core.App
-import Teintes.Core.Mixtures.Domain
+import Teintes.Core.Mixtures
 import Control.Monad.Free ( Free(..) )
 
 type MixturesStoreL = Free MixturesStoreF

@@ -4,7 +4,7 @@ import Teintes.Core.App
 import Teintes.InternalDSL.App.Event
 import Teintes.Core.Colours ( Colour )
 import qualified Teintes.InternalDSL.Colours.Event as Colours
-import Teintes.Core.Mixtures.Domain ( Mixture, MixtureUnit )
+import Teintes.Core.Mixtures ( Mixture, MixtureUnit )
 import qualified Teintes.InternalDSL.Mixtures.Event as Mixtures
 import Teintes.Core.Pigments.Domain ( Pigment )
 import qualified Teintes.InternalDSL.Pigments.Event as Pigments

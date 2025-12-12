@@ -1,4 +1,4 @@
-module Teintes.Core.Mixtures.Domain.Mixture where
+module Teintes.Core.Mixtures.Mixture where
 
 import Teintes.Core.App ( ID )
 

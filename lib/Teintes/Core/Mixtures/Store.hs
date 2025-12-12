@@ -1,7 +1,7 @@
-module Teintes.Core.Mixtures.Domain.Store where
+module Teintes.Core.Mixtures.Store where
 
-import Teintes.Core.Mixtures.Domain.Mixture ( Mixture, MixtureUnit )
-import Teintes.Core.Mixtures.Domain.Map ( MixturesMap )
+import Teintes.Core.Mixtures.Mixture ( Mixture, MixtureUnit )
+import Teintes.Core.Mixtures.Map ( MixturesMap )
 import Teintes.Core.App ( ID, Result )
 
 data MixturesStore

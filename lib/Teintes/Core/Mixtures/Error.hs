@@ -1,4 +1,4 @@
-module Teintes.Core.Mixtures.Domain.Error where
+module Teintes.Core.Mixtures.Error where
 
 import Teintes.Core.App ( Error(..), ID, getID )
 

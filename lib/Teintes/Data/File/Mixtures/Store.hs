@@ -10,7 +10,7 @@ module Teintes.Data.File.Mixtures.Store
   , fileAppendMixtureUnit
   ) where
 
-import Teintes.Core.Mixtures.Domain
+import Teintes.Core.Mixtures
 import Teintes.Data.File.IO (fRead, fWrite)
 import Teintes.Core.App
 import Control.Monad.Trans.Except (ExceptT(..), runExceptT)

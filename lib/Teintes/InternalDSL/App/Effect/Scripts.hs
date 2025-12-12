@@ -6,7 +6,7 @@ import Teintes.Core.Colours ( Colour, ColoursMap )
 import qualified Teintes.Core.Colours as C ( Colour(..) )
 import Teintes.InternalDSL.Colours.Effect ( ColoursStoreControlL )
 import qualified Teintes.InternalDSL.Colours.Effect as CE
-import Teintes.Core.Mixtures.Domain
+import Teintes.Core.Mixtures
 import Teintes.InternalDSL.Mixtures.Effect ( MixturesStoreControlL )
 import qualified Teintes.InternalDSL.Mixtures.Effect as ME
 import Teintes.Core.Pigments.Domain

@@ -4,7 +4,7 @@ import Teintes.Core.App
 import Teintes.Core.Pigments
 import Teintes.EDSL.Pigments.Effect
 import Teintes.Data.File.Pigments.Store
-import Teintes.Cli.Utils
+import Teintes.EDSL.Utils
 import Control.Monad.Free
 import Data.Map ( toList )
 

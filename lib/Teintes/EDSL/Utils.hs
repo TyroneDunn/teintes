@@ -1,4 +1,4 @@
-module Teintes.Cli.Utils where
+module Teintes.EDSL.Utils where
 
 import System.Directory
 

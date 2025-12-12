@@ -1,12 +1,12 @@
 module Teintes.Cli.Commands where
 
 import Teintes.Cli.Domain
-import Teintes.Cli.Utils
 import Teintes.Cli.Commands.Init
 import Teintes.Core.App
 import Teintes.EDSL.App
 import Teintes.EDSL.Error
 import Teintes.EDSL.Interpreter
+import Teintes.EDSL.Utils
 import qualified Teintes.Core.Colours as Core
 import qualified Teintes.Core.Mixtures as Core 
 import qualified Teintes.Core.Pigments as Core

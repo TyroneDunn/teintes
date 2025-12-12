@@ -1,8 +1,9 @@
 module Teintes.EDSL.Mixtures.Interpreter where
 
-import Teintes.Cli.Utils
+
 import Teintes.Core.App
 import Teintes.Core.Mixtures
+import Teintes.EDSL.Utils
 import Teintes.EDSL.Mixtures.Effect
 import Teintes.Data.File.Mixtures.Store
 import Control.Monad.Free

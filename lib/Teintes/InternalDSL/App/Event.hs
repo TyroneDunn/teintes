@@ -1,7 +1,7 @@
 {-# LANGUAGE GADTs #-}
 module Teintes.InternalDSL.App.Event where
 
-import Teintes.Core.App.Domain ( Error )
+import Teintes.Core.App ( Error )
 import Teintes.InternalDSL.Colours.Event
 import Teintes.InternalDSL.Mixtures.Event
 import Teintes.InternalDSL.Pigments.Event

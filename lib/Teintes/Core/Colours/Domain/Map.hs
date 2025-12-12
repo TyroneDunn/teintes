@@ -2,7 +2,7 @@ module Teintes.Core.Colours.Domain.Map where
 
 import Teintes.Core.Colours.Domain.Colour ( Colour )
 import Teintes.Core.Colours.Domain.Error ( colourNotFound, colourAlreadyExists )
-import Teintes.Core.App.Domain ( ID, Result, success, failure )
+import Teintes.Core.App ( ID, Result, success, failure )
 import Data.Map ( Map )
 import qualified Data.Map as M ( lookup, insert, update, delete )
 

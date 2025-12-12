@@ -1,6 +1,6 @@
 module Teintes.Core.Mixtures.Domain.Map where
 
-import Teintes.Core.App.Domain ( ID, Result, success, failure )
+import Teintes.Core.App ( ID, Result, success, failure )
 import Teintes.Core.Mixtures.Domain.Mixture ( Mixture )
 import Teintes.Core.Mixtures.Domain.Error ( mixtureNotFound, mixtureAlreadyExists )
 import Data.Map ( Map )

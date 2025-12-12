@@ -12,7 +12,7 @@ module Teintes.Data.File.Mixtures.Store
 
 import Teintes.Core.Mixtures.Domain
 import Teintes.Data.File.IO (fRead, fWrite)
-import Teintes.Core.App.Domain
+import Teintes.Core.App
 import Control.Monad.Trans.Except (ExceptT(..), runExceptT)
 import Control.Monad.Except
 import Text.Read (readEither)

@@ -1,6 +1,6 @@
 module Teintes.InternalDSL.App.Event.Scripts where
 
-import Teintes.Core.App.Domain
+import Teintes.Core.App
 import Teintes.InternalDSL.App.Event
 import Teintes.Core.Colours.Domain ( Colour )
 import qualified Teintes.InternalDSL.Colours.Event as Colours

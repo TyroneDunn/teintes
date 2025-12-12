@@ -1,4 +1,4 @@
-module Teintes.Core.App.Domain.Error where
+module Teintes.Core.App.Error where
 
 data Error
   = ResourceNotFound String

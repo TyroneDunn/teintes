@@ -1,6 +1,6 @@
 module Teintes.Core.Colours.Domain.Store where
 
-import Teintes.Core.App.Domain ( ID, Result )
+import Teintes.Core.App ( ID, Result )
 import Teintes.Core.Colours.Domain.Colour ( Colour )
 import Teintes.Core.Colours.Domain.Map ( ColoursMap )
 

@@ -1,6 +1,6 @@
 module Teintes.Core.Colours.Domain.Error where
 
-import Teintes.Core.App.Domain ( Error(..), ID, getID )
+import Teintes.Core.App ( Error(..), ID, getID )
 
 colourAlreadyExists :: ID -> Error
 colourAlreadyExists cid = InvalidInput ("Colour " ++ getID cid ++ " already exists")

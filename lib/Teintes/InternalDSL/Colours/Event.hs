@@ -1,7 +1,7 @@
 {-# LANGUAGE GADTs #-}
 module Teintes.InternalDSL.Colours.Event where
 
-import Teintes.Core.App.Domain ( ID, Error )
+import Teintes.Core.App ( ID, Error )
 import Teintes.Core.Colours.Domain ( Colour, ColoursMap )
 import Control.Monad.Free ( Free(..) )
 

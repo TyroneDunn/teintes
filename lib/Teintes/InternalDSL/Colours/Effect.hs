@@ -1,6 +1,6 @@
 module Teintes.InternalDSL.Colours.Effect where
 
-import Teintes.Core.App.Domain ( ID, Result, Error )
+import Teintes.Core.App ( ID, Result, Error )
 import Teintes.Core.Colours.Domain ( Colour, ColoursMap )
 import Control.Monad.Free ( Free(..) )
 import Data.Either.Validation

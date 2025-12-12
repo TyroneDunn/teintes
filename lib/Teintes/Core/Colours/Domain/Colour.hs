@@ -1,6 +1,6 @@
 module Teintes.Core.Colours.Domain.Colour where
 
-import Teintes.Core.App.Domain ( ID )
+import Teintes.Core.App ( ID )
 
 data Colour
   = Pure ID

@@ -1,6 +1,6 @@
 module Teintes.Core.Mixtures.Domain.Mixture where
 
-import Teintes.Core.App.Domain ( ID )
+import Teintes.Core.App ( ID )
 
 type Mixture = [MixtureUnit]
 

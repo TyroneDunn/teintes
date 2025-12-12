@@ -8,7 +8,7 @@ module Teintes.Data.File.Colours.Store
   , fileRemoveColour
   ) where
 
-import Teintes.Core.App.Domain
+import Teintes.Core.App
 import Teintes.Data.File.IO (fRead, fWrite)
 import Teintes.Core.Colours.Domain
 import Control.Monad.Trans.Except

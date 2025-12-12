@@ -1,7 +1,7 @@
 {-# LANGUAGE GADTs #-}
 module Teintes.InternalDSL.Mixtures.Event where
 
-import Teintes.Core.App.Domain
+import Teintes.Core.App
 import Teintes.Core.Mixtures.Domain
 import Control.Monad.Free ( Free(..) )
 

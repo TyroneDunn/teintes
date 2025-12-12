@@ -1,6 +1,6 @@
 module Teintes.Croquis.Pigments.Interpreter where
 
-import Teintes.Core.App.Domain ( success )
+import Teintes.Core.App ( success )
 import Teintes.Core.Pigments.Domain ( Pigment(..) )
 import Teintes.InternalDSL.Pigments
   ( PigmentsStoreControlL

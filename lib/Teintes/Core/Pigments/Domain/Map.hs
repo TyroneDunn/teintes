@@ -1,8 +1,8 @@
 module Teintes.Core.Pigments.Domain.Map where
 
-import Teintes.Core.App.Domain.Result ( Result )
-import Teintes.Core.App.Domain.Error ( Error(..) )
-import Teintes.Core.App.Domain.ID ( ID, getID )
+import Teintes.Core.App.Result ( Result )
+import Teintes.Core.App.Error ( Error(..) )
+import Teintes.Core.App.ID ( ID, getID )
 import Teintes.Core.Pigments.Domain.Pigment ( Pigment )
 import Data.Map ( Map )
 import qualified Data.Map as M

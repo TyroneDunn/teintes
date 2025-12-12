@@ -1,7 +1,7 @@
 module Teintes.Core.Pigments.Domain.Store where
 
-import Teintes.Core.App.Domain.ID ( ID )
-import Teintes.Core.App.Domain.Result ( Result )
+import Teintes.Core.App.ID ( ID )
+import Teintes.Core.App.Result ( Result )
 import Teintes.Core.Pigments.Domain.Pigment ( Pigment )
 import Teintes.Core.Pigments.Domain.Map ( PigmentsMap )
 

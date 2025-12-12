@@ -9,7 +9,7 @@ module Teintes.Data.File.Pigments.Store
   , filePigmentExists
   ) where
 
-import Teintes.Core.App.Domain ( Result, Error(..) )
+import Teintes.Core.App ( Result, Error(..) )
 import Teintes.Data.File.IO
 import Teintes.Core.Pigments.Domain
 import Control.Monad.Except ( liftEither )

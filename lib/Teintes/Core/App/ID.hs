@@ -1,7 +1,7 @@
-module Teintes.Core.App.Domain.ID
+module Teintes.Core.App.ID
   ( ID, mkID, getID, module Data.Either.Validation ) where
 
-import Teintes.Core.App.Domain.Error ( Error(..) )
+import Teintes.Core.App.Error ( Error(..) )
 import Data.Either.Validation
 
 newtype ID = ID String

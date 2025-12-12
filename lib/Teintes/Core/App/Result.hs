@@ -1,6 +1,6 @@
-module Teintes.Core.App.Domain.Result where
+module Teintes.Core.App.Result where
 
-import Teintes.Core.App.Domain.Error
+import Teintes.Core.App.Error
 
 type Result a = Either Error a
 

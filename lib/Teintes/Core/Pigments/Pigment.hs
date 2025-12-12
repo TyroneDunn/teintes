@@ -1,4 +1,4 @@
-module Teintes.Core.Pigments.Domain.Pigment where
+module Teintes.Core.Pigments.Pigment where
 
 data Pigment =
   Pigment

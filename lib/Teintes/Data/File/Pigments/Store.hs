@@ -11,7 +11,7 @@ module Teintes.Data.File.Pigments.Store
 
 import Teintes.Core.App ( Result, Error(..) )
 import Teintes.Data.File.IO
-import Teintes.Core.Pigments.Domain
+import Teintes.Core.Pigments
 import Control.Monad.Except ( liftEither )
 import Control.Monad.Trans.Except ( ExceptT(..), runExceptT )
 import Text.Read ( readEither )

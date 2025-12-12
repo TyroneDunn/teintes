@@ -1,9 +1,9 @@
-module Teintes.Core.Pigments.Domain.Map where
+module Teintes.Core.Pigments.Map where
 
 import Teintes.Core.App.Result ( Result )
 import Teintes.Core.App.Error ( Error(..) )
 import Teintes.Core.App.ID ( ID, getID )
-import Teintes.Core.Pigments.Domain.Pigment ( Pigment )
+import Teintes.Core.Pigments.Pigment ( Pigment )
 import Data.Map ( Map )
 import qualified Data.Map as M
   ( lookup

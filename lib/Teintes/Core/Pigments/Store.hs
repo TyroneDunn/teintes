@@ -1,9 +1,9 @@
-module Teintes.Core.Pigments.Domain.Store where
+module Teintes.Core.Pigments.Store where
 
 import Teintes.Core.App.ID ( ID )
 import Teintes.Core.App.Result ( Result )
-import Teintes.Core.Pigments.Domain.Pigment ( Pigment )
-import Teintes.Core.Pigments.Domain.Map ( PigmentsMap )
+import Teintes.Core.Pigments.Pigment ( Pigment )
+import Teintes.Core.Pigments.Map ( PigmentsMap )
 
 data PigmentsStore =
   PigmentsStore { psGetPigments   :: GetPigments

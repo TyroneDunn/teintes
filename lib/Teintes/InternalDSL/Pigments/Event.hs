@@ -2,7 +2,7 @@
 module Teintes.InternalDSL.Pigments.Event where
 
 import Teintes.Core.App
-import Teintes.Core.Pigments.Domain
+import Teintes.Core.Pigments
 import Control.Monad.Free ( Free(..) )
 
 type PigmentsStoreL = Free PigmentsStoreF

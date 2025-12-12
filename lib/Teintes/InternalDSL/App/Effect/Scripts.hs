@@ -9,7 +9,7 @@ import qualified Teintes.InternalDSL.Colours.Effect as CE
 import Teintes.Core.Mixtures
 import Teintes.InternalDSL.Mixtures.Effect ( MixturesStoreControlL )
 import qualified Teintes.InternalDSL.Mixtures.Effect as ME
-import Teintes.Core.Pigments.Domain
+import Teintes.Core.Pigments
 import Teintes.InternalDSL.Pigments.Effect ( PigmentsStoreControlL )
 import qualified Teintes.InternalDSL.Pigments.Effect as PE
 import Control.Monad.Free ( Free(..) )

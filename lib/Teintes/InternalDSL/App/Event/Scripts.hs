@@ -6,7 +6,7 @@ import Teintes.Core.Colours ( Colour )
 import qualified Teintes.InternalDSL.Colours.Event as Colours
 import Teintes.Core.Mixtures ( Mixture, MixtureUnit )
 import qualified Teintes.InternalDSL.Mixtures.Event as Mixtures
-import Teintes.Core.Pigments.Domain ( Pigment )
+import Teintes.Core.Pigments ( Pigment )
 import qualified Teintes.InternalDSL.Pigments.Event as Pigments
 import Control.Monad.Free ( Free(..) )
 

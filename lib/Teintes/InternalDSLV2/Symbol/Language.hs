@@ -1,7 +1,17 @@
-module Teintes.InternalDSLV2.Symbol.Language where  -- TODO - explicit exports
+module Teintes.InternalDSLV2.Symbol.Language
+    ( SymbolL
+    , SymbolF(..)
+    , assertSymbolExists
+    , lookupSymbol
+    , lookupSymbolType
+    , removeSymbol
+    , storeSymbol
+    , symbolAvailable
+    , symbolExists
+    ) where
 
 import Teintes.CoreV2.App ( Error, ID, Result )
-import Teintes.InternalDSLV2.Symbol.Domain ( Symbol, SymbolType )
+import Teintes.CoreV2.Symbol.Domain ( Symbol, SymbolType )
 import Control.Monad.Free ( Free(..) )
 
 

@@ -1,8 +1,7 @@
-module Teintes.CoreV2.Pure where
+module Teintes.CoreV2.Pure
+    ( module Teintes.CoreV2.Pure.Domain
+    , module Teintes.CoreV2.Pure.Map
+    ) where
 
-data PureTone = PureTone
-    { pureToneName         :: String
-    , pureToneCode         :: String
-    , pureToneManufacturer :: String
-    , pureToneSeries       :: String
-    } deriving (Eq, Show, Read)
+import Teintes.CoreV2.Pure.Domain
+import Teintes.CoreV2.Pure.Map

@@ -11,10 +11,10 @@ import Control.Monad.Except ( liftEither )
 import Control.Monad.Trans.Except ( ExceptT(..), runExceptT )
 import Text.Read ( readEither )
 import Teintes.CoreV2.App ( Result, Error(..) )
-import Teintes.InternalDSLV2.Symbol.Domain  -- TODO - Explicit imports
+import Teintes.CoreV2.Symbol.Domain  -- TODO - Explicit imports
+import Teintes.CoreV2.Symbol.Map
 import Teintes.InternalDSLV2.Symbol.Store  -- TODO - Explicit imports
 import Teintes.Persistence.FileIO
-import Teintes.Persistence.Symbol.Map
 
 
 mkFileSymbolsStore :: FilePath -> SymbolsStore

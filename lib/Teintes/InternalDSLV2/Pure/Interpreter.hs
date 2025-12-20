@@ -5,8 +5,8 @@ import Control.Monad.Free ( foldFree )
 import Teintes.CoreV2.App ( failure, success )
 import Teintes.CoreV2.Pure ( PureTone(..) )
 import Teintes.InternalDSLV2.Pure.Language ( PureToneL, PureToneF(..) )
-import Teintes.InternalDSLV2.Utils ( pureTonesDat )
 import Teintes.Persistence.Pure.FileStore
+import Teintes.Persistence.Utils ( pureTonesDat )
 
 -- TODO - Depend upon abstract store interface
 

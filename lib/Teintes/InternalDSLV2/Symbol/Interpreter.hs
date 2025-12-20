@@ -1,13 +1,18 @@
-module Teintes.InternalDSLV2.Symbol.Interpreter where  -- TODO - explicit exports
+module Teintes.InternalDSLV2.Symbol.Interpreter
+    ( runSymbolL ) where
 
 import Control.Monad.Free ( foldFree )
 import Data.Map ( toList )
-import Teintes.CoreV2.App ( Error( ResourceAlreadyExists, ResourceNotFound ), failure, success )
-import Teintes.InternalDSLV2.Symbol.Domain ( Symbol(..) )
+import Teintes.CoreV2.App
+    ( Error( ResourceAlreadyExists, ResourceNotFound ), failure, success )
+import Teintes.CoreV2.Symbol.Domain ( Symbol(..) )
 import Teintes.InternalDSLV2.Symbol.Language ( SymbolL, SymbolF(..) )
-import Teintes.InternalDSLV2.Utils ( symbolsDat )
 import Teintes.Persistence.Symbol.FileStore
-
+    ( fileLookupSymbol
+    , fileRemoveSymbol
+    , fileStoreSymbol
+    , fileSymbolExists )
+import Teintes.Persistence.Utils ( symbolsDat )
 
 runSymbolL :: SymbolL a -> IO a
 runSymbolL = foldFree runSymbolF

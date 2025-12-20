@@ -8,6 +8,7 @@ import Teintes.InternalDSLV2.Pure.Interpreter ( runPureToneL )
 import Teintes.InternalDSLV2.Symbol.Interpreter ( runSymbolL )
 import Teintes.InternalDSLV2.SystemLanguage ( TeintesL, TeintesF(..) )
 
+
 runTeintesL :: TeintesL a -> IO a
 runTeintesL = foldFree runTeintesF
 

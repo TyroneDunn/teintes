@@ -9,7 +9,7 @@ import Teintes.CoreV2.Pure ( PureTone )
 import Teintes.CoreV2.Pure.Map ( PureTonesMap )
 import Teintes.InternalDSLV2.Impure.Language ( ImpureToneL )
 import Teintes.InternalDSLV2.Pure.Language ( PureToneL )
-import Teintes.InternalDSLV2.Symbol.Domain ( Symbol, SymbolType )
+import Teintes.CoreV2.Symbol.Domain ( Symbol, SymbolType )
 import Teintes.InternalDSLV2.Symbol.Language ( SymbolL )
 
 import qualified Teintes.InternalDSLV2.Impure.Language as ImpureToneL
@@ -20,18 +20,18 @@ import qualified Teintes.InternalDSLV2.Symbol.Language as SymbolL
 type TeintesL = Free TeintesF
 
 data TeintesF next
-    = IsDependee ID    (Result Bool -> next)
+    = IsDependee ID (Result Bool -> next)
     | LogError Error (() -> next)
     | forall a. EvalImpureToneL (ImpureToneL a) (a -> next)
-    | forall a. EvalPureToneL   (PureToneL a)   (a -> next)
-    | forall a. EvalSymbolL     (SymbolL a)     (a -> next)
+    | forall a. EvalPureToneL (PureToneL a)   (a -> next)
+    | forall a. EvalSymbolL (SymbolL a)     (a -> next)
 
 instance Functor TeintesF where
     fmap g (IsDependee x next) = IsDependee x (g . next)
-    fmap g (LogError   e next) = LogError   e (g . next)
+    fmap g (LogError e next) = LogError   e (g . next)
     fmap g (EvalImpureToneL script next) = EvalImpureToneL script (g . next)
-    fmap g (EvalPureToneL   script next) = EvalPureToneL   script (g . next)
-    fmap g (EvalSymbolL     script next) = EvalSymbolL     script (g . next)
+    fmap g (EvalPureToneL script next) = EvalPureToneL   script (g . next)
+    fmap g (EvalSymbolL script next) = EvalSymbolL     script (g . next)
 
 
 -- Teintes Language

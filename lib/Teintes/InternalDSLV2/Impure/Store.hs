@@ -1,4 +1,13 @@
-module Teintes.Persistence.Impure.Store where
+module Teintes.InternalDSLV2.Impure.Store
+    ( ImpureTonesStore(..)
+    , AddImpureTone
+    , GetImpureTone
+    , GetImpureTones
+    , ImpureToneExists
+    , ModifyImpureTone
+    , RemoveImpureTone
+    , TakeImpureTone
+    ) where
 
 import Teintes.CoreV2.App ( Result )
 import Teintes.CoreV2.Impure ( ImpureTone )
@@ -12,8 +21,7 @@ data ImpureTonesStore = ImpureTonesStore
     , isImpureToneExists     :: ImpureToneExists   
     , isModifyImpureTone     :: ModifyImpureTone
     , isRemoveImpureTone     :: RemoveImpureTone
-    , isTakeImpureTone       :: TakeImpureTone
-    }
+    , isTakeImpureTone       :: TakeImpureTone }
 
 type AddImpureTone    = ImpureTone -> IO (Result ())
 type GetImpureTone    = String -> IO (Result ImpureTone)

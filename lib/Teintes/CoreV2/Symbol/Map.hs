@@ -1,4 +1,4 @@
-module Teintes.Persistence.Symbol.Map
+module Teintes.CoreV2.Symbol.Map
     ( SymbolsMap
     , lookupSymbol
     , insertSymbol
@@ -10,7 +10,7 @@ import Data.Map ( Map )
 import Teintes.CoreV2.App.Result ( Result )
 import Teintes.CoreV2.App.Error ( Error(..) )
 import Teintes.CoreV2.App.ID ( ID )
-import Teintes.InternalDSLV2.Symbol.Domain ( Symbol(..) )
+import Teintes.CoreV2.Symbol.Domain ( Symbol(..) )
 
 import qualified Data.Map as Map
 

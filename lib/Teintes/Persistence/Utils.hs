@@ -1,4 +1,4 @@
-module Teintes.InternalDSLV2.Utils where
+module Teintes.Persistence.Utils where
 
 import System.Directory ( doesDirectoryExist )
 

@@ -8,7 +8,7 @@ module Teintes.CoreV2.Impure.Map
 
 import Data.Map ( Map )
 import Teintes.CoreV2.App ( ID, Result, success, failure )
-import Teintes.CoreV2.Impure ( ImpureTone(..), Components )
+import Teintes.CoreV2.Impure.Domain ( ImpureTone(..), Components )
 import Teintes.CoreV2.Impure.Error ( impureToneNotFound, impureToneAlreadyExists )
 
 import qualified Data.Map as Map

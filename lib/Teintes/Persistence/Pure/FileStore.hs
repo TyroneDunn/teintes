@@ -1,13 +1,13 @@
 {-# LANGUAGE BlockArguments #-}
 module Teintes.Persistence.Pure.FileStore
-  ( mkFilePureTonesStore
-  , fileGetPureTones
-  , fileGetPureTone
-  , fileAddPureTone
-  , fileModifyPureTone
-  , fileRemovePureTone
-  , filePureToneExists
-  ) where
+    ( mkFilePureTonesStore
+    , fileGetPureTones
+    , fileGetPureTone
+    , fileAddPureTone
+    , fileModifyPureTone
+    , fileRemovePureTone
+    , filePureToneExists
+    ) where
 
 import Control.Monad.Except ( liftEither )
 import Control.Monad.Trans.Except ( ExceptT(..), runExceptT )
@@ -15,20 +15,19 @@ import Text.Read ( readEither )
 import Teintes.CoreV2.App ( Result, Error(..) )
 import Teintes.CoreV2.Pure
 import Teintes.CoreV2.Pure.Map
+import Teintes.InternalDSLV2.Pure.Store
 import Teintes.Persistence.FileIO
-import Teintes.Persistence.Pure.Store
 
--- TODO - Update definition using PureTone data type
 
 mkFilePureTonesStore :: FilePath -> PureTonesStore
 mkFilePureTonesStore fp =
-  PureTonesStore
-    (fileGetPureTones   fp)
-    (fileGetPureTone    fp)
-    (fileAddPureTone    fp)
-    (fileModifyPureTone fp)
-    (fileRemovePureTone fp)
-    (filePureToneExists fp)
+    PureTonesStore
+      (fileGetPureTones   fp)
+      (fileGetPureTone    fp)
+      (fileAddPureTone    fp)
+      (fileModifyPureTone fp)
+      (fileRemovePureTone fp)
+      (filePureToneExists fp)
 
 fileGetPureTones :: FilePath -> GetPureTones
 fileGetPureTones fp = runExceptT do

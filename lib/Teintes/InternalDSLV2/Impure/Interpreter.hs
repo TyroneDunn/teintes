@@ -5,9 +5,15 @@ import Control.Monad.Free ( foldFree )
 import Teintes.CoreV2.App ( Error(ResourceNotFound), ID, failure, success )
 import Teintes.CoreV2.Impure ( ImpureTone(..), Component(..) )
 import Teintes.CoreV2.Impure.Map ( ImpureTonesMap )
-import Teintes.InternalDSLV2.Utils ( impureTonesDat )
 import Teintes.InternalDSLV2.Impure.Language ( ImpureToneL, ImpureToneF(..) )
-import Teintes.Persistence.Impure.FileStore -- TODO - explicit imports
+import Teintes.Persistence.Impure.FileStore
+    ( fileAddImpureTone
+    , fileGetImpureTone
+    , fileGetImpureTones
+    , fileImpureToneExists
+    , fileRemoveImpureTone
+    , fileTakeImpureTone )
+import Teintes.Persistence.Utils ( impureTonesDat )
 
 import qualified Data.Map as Map ( toList )
 import qualified Data.List.NonEmpty as NonEmpty ( map, toList )
@@ -57,10 +63,11 @@ runImpureToneF (TakeImpureTone iid next) = do
       Right i  -> return (next (success i))
       Left err -> return (next (failure err))
 
-
 formatImpureTones :: ImpureTonesMap -> String
 formatImpureTones is =
-    foldl (<>) "" $ map (\(i, cs) -> formatImpureTone (ImpureTone i cs)) $ Map.toList is
+    foldl (<>) ""
+    $ map (\(i, cs) -> formatImpureTone (ImpureTone i cs))
+    $ Map.toList is
 
 formatImpureTone :: ImpureTone -> String
 formatImpureTone (ImpureTone iid cs) =
@@ -70,39 +77,3 @@ formatImpureTone (ImpureTone iid cs) =
 formatComponent :: Component -> String
 formatComponent (Component p cid) =
     "  " ++ show p ++ ": " ++ " " ++ cid ++ "\n"
-
-
-
-{-
-λ IsDependee
-  InsertComponent
-  RemoveComponent
-~ ImpureToneIsDependee
-~ aPureToneIsDepenedee
-
-runImpureToneF (AppendImpureToneUnit iid mu next) = do
-  res <- fileAppendMixtureUnit impureTonesDat iid mu 
-  return (next res)
-
-runImpureToneF (MixturesDependOnMixture iid next) = do
-  eis <- fileGetMixtures impureTonesDat
-  case eis of
-    Right is -> do
-      let isDependedUpon = elem iid $ map (\(MUMixture id) -> id) $ filter isMixture $ map muType $ concat $ map snd $ Map.toList is
-      return (next (Success isDependedUpon))
-    Left err -> return (next (Failure [err]))
-  where
-    isMixture (MUMixture _) = True
-    isMixture _ = False
-
-runImpureToneF (MixturesDependOnPigment pid next) = do
-  eis <- fileGetMixtures impureTonesDat
-  case eis of
-    Right is -> do
-      let isDependedUpon = elem pid $ map (\(MUPigment id) -> id) $ filter isPigment $ map muType $ concat $ map snd $ Map.toList is
-      return (next (Success isDependedUpon))
-    Left err -> return (next (Failure [err]))
-  where
-    isPigment (MUPigment _) = True
-    isPigment _ = False
--}

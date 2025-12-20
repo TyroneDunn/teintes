@@ -14,8 +14,8 @@ module Teintes.Persistence.Impure.FileStore
 import Teintes.CoreV2.App
 import Teintes.CoreV2.Impure
 import Teintes.CoreV2.Impure.Map
+import Teintes.InternalDSLV2.Impure.Store
 import Teintes.Persistence.FileIO ( fRead, fWrite )
-import Teintes.Persistence.Impure.Store
 import Control.Monad.Trans.Except ( ExceptT(..), runExceptT )
 import Control.Monad.Except
 import Text.Read ( readEither )

@@ -15,8 +15,8 @@ import Teintes.CoreV2.App ( Error(..), ID, Result )
 import Teintes.CoreV2.Impure ( ImpureTone(..), Component(..) )
 import Teintes.CoreV2.Impure.Map ( ImpureTonesMap )
 import Teintes.CoreV2.Pure ( PureTone(..) )
+import Teintes.CoreV2.Symbol.Domain ( Symbol(..), SymbolType(..) )
 import Teintes.InternalDSLV2.SystemLanguage ( TeintesL )
-import Teintes.InternalDSLV2.Symbol.Domain ( Symbol(..), SymbolType(..) )
 
 import qualified Data.Map as Map
 import qualified Data.List.NonEmpty as NonEmpty
@@ -87,8 +87,7 @@ storeImpureTone i@(ImpureTone iid cs) = do
     let symbol = Symbol iid ImpureToneType
     sa <- TeintesL.symbolAvailable iid
           >> ( foldl1 (>>)
-             . fmap (\(Component _ cid) -> TeintesL.assertSymbolExists cid)
-             ) cs
+             . fmap (\(Component _ cid) -> TeintesL.assertSymbolExists cid) ) cs
     case sa of
       Left error -> TeintesL.logError error
       Right _    -> TeintesL.storeImpureTone i
@@ -98,12 +97,11 @@ storeImpureTone i@(ImpureTone iid cs) = do
 storePureTone :: PureTone -> TeintesL ()
 storePureTone p = do
     let name   = pureToneName p
-        symbol = Symbol name PureToneType
     sa <- TeintesL.symbolAvailable name
     case sa of
       Left error -> TeintesL.logError error
       Right _    -> TeintesL.storePureTone p
-                    >>  TeintesL.storeSymbol symbol
+                    >>  TeintesL.storeSymbol (Symbol name PureToneType)
                     >>= handleError
 
 view :: ID -> TeintesL ()
@@ -122,7 +120,6 @@ view x = do
           case etone of
             Left error' -> TeintesL.logError error'
             Right tone  -> TeintesL.printPureTone tone
-
 
 assertNotDependee :: String -> TeintesL (Result ())
 assertNotDependee x = do

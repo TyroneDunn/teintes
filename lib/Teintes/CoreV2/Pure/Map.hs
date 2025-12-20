@@ -11,7 +11,7 @@ import Data.Map ( Map )
 import Teintes.CoreV2.App.Error ( Error(..) )
 import Teintes.CoreV2.App.ID ( ID )
 import Teintes.CoreV2.App.Result ( Result )
-import Teintes.CoreV2.Pure ( PureTone(..) )
+import Teintes.CoreV2.Pure.Domain ( PureTone(..) )
 
 import qualified Data.Map as M
 

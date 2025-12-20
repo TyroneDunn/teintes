@@ -1,4 +1,4 @@
-module Teintes.InternalDSLV2.Symbol.Domain
+module Teintes.CoreV2.Symbol.Domain
     ( Symbol(..)
     , SymbolType(..)
     ) where

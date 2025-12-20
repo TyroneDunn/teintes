@@ -27,27 +27,19 @@ data ImpureToneF next
     | ReadImpureTone   ID             (Result ImpureTone -> next)
     | ReadImpureTones                 (Result ImpureTonesMap -> next)
     | RemoveImpureTone String         (Result () -> next)
- --   replace store with put
     | StoreImpureTone  ImpureTone     (Result () -> next)
     | TakeImpureTone   ID             (Result ImpureTone -> next)
- -- | TakeImpureTone ...
- -- | RemoveComponent  ID ID (Result () -> next)
- -- | ImpureToneIsDependee ID (Result Bool -> next)
- -- | PureToneIsDependee ID (Result Bool -> next)
 
 instance Functor ImpureToneF where
-    fmap g (AssertImpureToneExists iid next) = AssertImpureToneExists     iid     (g . next)
-    fmap g (InsertComponent c iid next)    = InsertComponent      c iid   (g . next)
-    fmap g (PrintImpureTone i next)        = PrintImpureTone      i       (g . next)
-    fmap g (PrintImpureTones is next)      = PrintImpureTones     is      (g . next)
-    fmap g (ReadImpureTone iid next)       = ReadImpureTone       iid     (g . next)
-    fmap g (ReadImpureTones next)          = ReadImpureTones              (g . next)
-    fmap g (RemoveImpureTone iid next)     = RemoveImpureTone     iid     (g . next)
-    fmap g (StoreImpureTone i next)        = StoreImpureTone      i       (g . next)
-    fmap g (TakeImpureTone iid next)       = ReadImpureTone       iid     (g . next)
- -- fmap g (RemoveComponent cid iid next)  = RemoveComponent      cid iid (g . next)
- -- fmap g (ImpureToneIsDependee iid next) = ImpureToneIsDependee iid  (g . next)
- -- fmap g (PureToneIsDependee pid next)   = PureToneIsDependee   pid     (g . next)
+    fmap g (AssertImpureToneExists iid next) = AssertImpureToneExists iid (g . next)
+    fmap g (InsertComponent c iid next)      = InsertComponent c iid (g . next)
+    fmap g (PrintImpureTone i next)          = PrintImpureTone i (g . next)
+    fmap g (PrintImpureTones is next)        = PrintImpureTones is (g . next)
+    fmap g (ReadImpureTone iid next)         = ReadImpureTone iid (g . next)
+    fmap g (ReadImpureTones next)            = ReadImpureTones (g . next)
+    fmap g (RemoveImpureTone iid next)       = RemoveImpureTone iid (g . next)
+    fmap g (StoreImpureTone i next)          = StoreImpureTone i (g . next)
+    fmap g (TakeImpureTone iid next)         = ReadImpureTone iid (g . next)
 
   
 assertImpureToneExists :: ID -> ImpureToneL (Result ())
@@ -73,8 +65,3 @@ storeImpureTone i = Free (StoreImpureTone i Pure)
 
 takeImpureTone :: ID -> ImpureToneL (Result ImpureTone)
 takeImpureTone iid = Free (TakeImpureTone iid Pure)
-
-{-
-removeComponent :: ID -> ID -> ImpureToneL (Result ())
-removeComponent cid iid = Free (RemoveComponent cid iid Pure) 
--}

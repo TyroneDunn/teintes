@@ -18,7 +18,7 @@ runPureToneF :: PureToneF a -> IO a
 runPureToneF (LoadPureTone pid next) = do
     ep <- fileGetPureTone pureTonesDat pid
     case ep of
-      Right p -> return (next (success (snd p)))
+      Right p -> return (next (success p))
       Left err -> return (next (failure err))
 
 runPureToneF (LoadPureTones next) = do

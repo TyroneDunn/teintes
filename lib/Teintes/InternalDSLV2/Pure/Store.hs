@@ -21,7 +21,7 @@ data PureTonesStore = PureTonesStore
     , psPureToneExists :: PureToneExists }
 
 type GetPureTones   = IO (Result PureTonesMap)
-type GetPureTone    = String -> IO (Result (String, PureTone))
+type GetPureTone    = String -> IO (Result PureTone)
 type AddPureTone    = PureTone -> IO (Result ())
 type ModifyPureTone = String -> PureTone -> IO (Result ())
 type RemovePureTone = String -> IO (Result ())

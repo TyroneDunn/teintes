@@ -38,7 +38,7 @@ fileGetPureTone :: FilePath -> GetPureTone
 fileGetPureTone fp id = runExceptT do
   ps <- ExceptT (fileGetPureTones fp)
   p  <- liftEither (lookupPureTone id ps)
-  return (id, p)
+  return p
 
 fileAddPureTone :: FilePath -> AddPureTone
 fileAddPureTone fp p@(PureTone name code man ser) = runExceptT do

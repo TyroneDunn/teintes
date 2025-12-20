@@ -27,6 +27,7 @@ library
     import:           shared-options
     exposed-modules:  Teintes.Core,
                       Teintes.CLI,
+                      Teintes.ExternalDSL.Language2,
                       
     other-modules:    Teintes.Core.App,
                       Teintes.Core.App.Error,
@@ -60,10 +61,42 @@ library
                       Teintes.Data.File.Mixtures.Store,
                       Teintes.Data.File.Pigments.Store,
 
+
+                      Teintes.CoreV2.App,
+                      Teintes.CoreV2.App.Error,
+                      Teintes.CoreV2.App.ID,
+                      Teintes.CoreV2.App.Result,
+                      Teintes.CoreV2.Impure,
+                      Teintes.CoreV2.Impure.Error,
+                      Teintes.CoreV2.Impure.Map,
+                      Teintes.CoreV2.Pure,
+                      Teintes.CoreV2.Pure.Map,
+
                       Teintes.ExternalDSL.Parser,
-                      Teintes.ExternalDSL.Lexer,
-                      Teintes.ExternalDSL.Language,
-                      Teintes.ExternalDSL.Language2,
+
+                      Teintes.InternalDSLV2.Error,                      
+                      Teintes.InternalDSLV2.Interpreter,
+                      Teintes.InternalDSLV2.SystemLanguage,
+                      Teintes.InternalDSLV2.QueryLanguage,
+                      Teintes.InternalDSLV2.Utils,
+
+                      Teintes.InternalDSLV2.Impure.Interpreter,
+                      Teintes.InternalDSLV2.Impure.Language,
+                      Teintes.InternalDSLV2.Pure.Interpreter,
+                      Teintes.InternalDSLV2.Pure.Language,
+                      Teintes.InternalDSLV2.Symbol.Domain,
+                      Teintes.InternalDSLV2.Symbol.Interpreter,
+                      Teintes.InternalDSLV2.Symbol.Language,
+                      Teintes.InternalDSLV2.Symbol.Store,
+
+                      Teintes.Persistence.FileIO,
+                      Teintes.Persistence.Impure.FileStore,
+                      Teintes.Persistence.Impure.Store,
+                      Teintes.Persistence.Pure.FileStore,
+                      Teintes.Persistence.Pure.Store,
+                      Teintes.Persistence.Symbol.FileStore,
+                      Teintes.Persistence.Symbol.Map,
+
 
                       Teintes.InternalDSL.App,
                       Teintes.InternalDSL.App.Event,
@@ -108,6 +141,13 @@ library
 executable teintes
     import:           shared-options
     main-is:          Main.hs
+    build-depends:    teintes,
+    hs-source-dirs:   app
+    ghc-options:      -O2 -rtsopts -with-rtsopts=-N
+
+executable runteintes
+    import:           shared-options
+    main-is:          Mainc.hs
     build-depends:    teintes,
     hs-source-dirs:   app
     ghc-options:      -O2 -rtsopts -with-rtsopts=-N

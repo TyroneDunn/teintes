@@ -152,6 +152,13 @@ executable runteintes
     hs-source-dirs:   app
     ghc-options:      -O2 -rtsopts -with-rtsopts=-N
 
+executable teintesi
+    import:           shared-options
+    main-is:          REPL.hs
+    build-depends:    teintes,
+    hs-source-dirs:   app
+    ghc-options:      -O2 -rtsopts -with-rtsopts=-N
+
 test-suite teintes-test
     import:           shared-options
     type:             exitcode-stdio-1.0

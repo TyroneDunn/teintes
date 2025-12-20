@@ -471,10 +471,12 @@ interpret src = do
     let [(tokens, rem)] = parse tokenize src
     if not (null rem)
     then putStrLn ("Lexical analysis error...\nRemaining input: " ++ rem)
-    else do let [(ast', trem)] = ast tokens
-            if not (null trem)
-            then putStrLn ("Syntax analysis error...\nRemaining input: " ++ show trem)
-            else runTeintesL (translate ast')
+    else case ast tokens of
+           [] -> putStrLn "Syntax analysis error"
+           [(ast', trem)] ->
+             if not (null trem)
+             then putStrLn "Syntax analysis error"
+             else runTeintesL (translate ast')
 
 -- We need to update the backend to implement these new functions...
 

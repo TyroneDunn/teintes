@@ -1,6 +1,6 @@
-module Teintes.InternalDSL.Utils where
+module Teintes.InternalDSLV2.Utils where
 
-import System.Directory ( FilePath, doesDirectoryExist )
+import System.Directory ( doesDirectoryExist )
 
 teintesDir :: FilePath
 teintesDir  = ".teintes/"

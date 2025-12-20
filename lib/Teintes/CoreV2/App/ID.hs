@@ -1,20 +1,21 @@
-module Teintes.Core.App.ID
-  ( ID, mkID, getID, module Data.Either.Validation ) where
+module Teintes.CoreV2.App.ID
+    ( ID, sampleID0, sampleID1, sampleID2, sampleID3 ) where
 
-import Teintes.Core.App.Error ( Error(..) )
+import Teintes.CoreV2.App.Error ( Error(..) )
 import Data.Either.Validation
 
-newtype ID = ID String
-  deriving (Ord,Eq,Show,Read)
 
-mkID :: String -> Validation [Error] ID
-mkID s = validateLength s *> Success (ID s)
-  
-validateLength :: String -> Validation [Error] ()
-validateLength s =
-  if length s >= 3
-    then Success ()
-    else Failure [InvalidInput ("ID '" ++ s ++ "' too short.")]
-  
-getID :: ID -> String
-getID (ID s) = s
+type ID = String
+
+
+sampleID0 :: ID
+sampleID0 = "sample"
+
+sampleID1 :: ID
+sampleID1 = "TitaniumWhite"
+
+sampleID2 :: ID
+sampleID2 = "LeadWhite"
+
+sampleID3 :: ID
+sampleID3 = "BlueOchre"

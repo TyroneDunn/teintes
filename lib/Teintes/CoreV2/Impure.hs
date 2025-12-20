@@ -3,30 +3,21 @@ module Teintes.CoreV2.Impure where
 import Teintes.CoreV2.App ( ID )
 import Data.List.NonEmpty
 
+-- TODO - Define Non-Recursive definition invariant
+--        ie. an impure tone cannot contain a component of itself
+
+
 data ImpureTone = ImpureTone ID Components
+    deriving (Eq,Show,Read)
+
 type Components = NonEmpty Component
-data Component  = Component Proportion ID
+
+data Component = Component Proportion ID
+    deriving (Eq,Show,Read)
+
 type Proportion = Int
 
-
 {-
-type ImpureTone = [MixtureUnit]
-
-data MixtureUnitType
-  = MUPigment ID
-  | MUMixture ID
-  deriving (Eq,Ord,Read,Show)
-
-getMUTypeID :: MixtureUnitType -> ID
-getMUTypeID (MUPigment pid) = pid
-getMUTypeID (MUMixture mid) = mid
-
--- TODO - Improve naming. Perhaps, Component
-data MixtureUnit
-  = MixtureUnit { muType     :: MixtureUnitType
-                , muQuantity :: Int }
-  deriving (Read,Show)
-
 simplify :: ImpureTone -> ImpureTone
 simplify [] = []
 simplify ms = m' : simplify rest

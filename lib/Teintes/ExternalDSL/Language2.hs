@@ -1,8 +1,20 @@
 module Teintes.ExternalDSL.Language2 where
 
 import Control.Applicative
-import Teintes.ExternalDSL.Parser (Parser, alphanum, integer, letter, lineSeparator, symbol, token,    parse)
+import Teintes.ExternalDSL.Parser
+    (Parser, alphanum, integer, letter, lineSeparator, symbol, token, parse)
 import qualified Teintes.ExternalDSL.Parser as P (keyword)
+
+
+import Control.Monad.Free ( Free(..) )
+import Data.List.NonEmpty ( NonEmpty(..), (<|) )
+import Teintes.CoreV2.Impure ( Component(..) )
+import Teintes.InternalDSLV2.Interpreter ( runTeintesL )
+import Teintes.InternalDSLV2.QueryLanguage
+import Teintes.InternalDSLV2.SystemLanguage ( TeintesL )
+
+import qualified Teintes.CoreV2.Pure as Pure ( PureTone(..) )
+import qualified Teintes.CoreV2.Impure as Impure ( ImpureTone(..) )
 
 
 {- Language Spec Esquisse
@@ -11,27 +23,25 @@ Stmts          -> Stmt NewLine Stmts | Stmt
 Stmt           -> Cmd | Decl
 
 Cmd            -> Remove
-                | Show
-                | Export
-                | Import
-                | NewWorkspace     -- purpose of workspace?
-                | UsingWorkspace
+                | View
                 | InsertCmp
                 | RemoveCmp
 
-Show           -> show (all | Id)
+View           -> view (Id | all (prints a report of the project) | pure tones | impure tones)
 Remove         -> rm Id
-InsertCmp      -> Proportion Id +> Id
-RemoveCmp      -> Id <* Id
+InsertCmp      -> Proportion Id +> Id  -- TODO - revise operators, these are used in Haskell...
+RemoveCmp      -> Id <* Id             --        <* applicative op
+? EditPigment  -- TODO - define cmd
 
 Decl          -> ImpureColour | PureColour
-PureColour    -> Alias PgmtCode Mftr Ser
-ImpureColour  -> Id = Proportion Id Component
+PureColour    -> Name Code Mftr Ser
+ImpureColour  -> Id = Proportion Id Component  -- replace w/ Components
+-- Components -> ...
 Component     -> : Proportion Id Component | ɛ
 
 Id            -> Letter Alphanum+ \ Keywords
 Proportion    -> Integer
-Keywords      -> { all, new, rm, show, using ... }
+Keywords      -> { all, rm, view ... }
 
 NewLine       -> ...
 Integer       -> ...
@@ -41,11 +51,57 @@ WhiteSpace    -> ...
 
 -}
 
+{- Key Semantic Considerations
+
+Persistent Data
+We want to be able to reference the same data in different sessions
+We would then need to have some environment config, else there would only be one
+store and projects would share the same data, which is not desirable.
+
+
+Symbols
+Cmds reference symbols
+Before commands are executed, symbols are verified for existence and type
+correctness using Symbol Table
+Symbols are unique to project environment
+
+Q: How is the symbol table persisted?
+Ultimately we need a copy on disk
+For the MVP, we can interact with file for every transaction. Optimise later.
+
+
+Q: How do we keep symbols and data in sync?
+A: This application logic should be handled by internal lang scripts:
+   On create resource
+     Ensure symbol not in use >> Create resource >> Create symbol
+
+
+Note: The eDSL will have slightly different syntax due to being embedded
+in Haskell, e.g. no binding syntax to store pure tones, however the language
+semantics will be equivalent as they share the same core.
+
+-}
+
+
 {- TODO
+Define symbol logic into internal DSL.
+data SymbolsStoreControlF next
+  = StoreSymbol ID Symbol (Result () -> next)
+  | RemoveSymbol ID (Result () -> next)
+  | LookupSymbol ID (Symbol -> next)
+  | LookupSymbolType ID (SymbolType -> next)
+  | CheckSymbolExists ID (Validation [Error] Bool -> next)
+
+
+Define environment config syntax Cmds
+  new project
+  using project
+
 Determine error handling strategy
 Make parser inputs generic
 Define AST interpreter
-  Might be able to leverage Free Interpreter if we translate Program into Free Effect Lang script
+  Might be able to leverage Free Interpreter if we translate Program into
+  Free Effect Lang script
 -}
 
 
@@ -53,8 +109,8 @@ Define AST interpreter
 data Terminal = Identifier String 
               | AllKeyword
               | NewKeyword
-              | ShowKeyword
               | RemoveKeyword
+              | ViewKeyword
               | AssignmentOp  
               | CmpOp  
               | InsertCmpOp 
@@ -70,21 +126,20 @@ tokenize :: Parser [Terminal]
 tokenize = many terminal
 
 terminal :: Parser Terminal
-terminal = do keyword
+terminal =    keyword
           <|> operator
           <|> identifierToken
           <|> proportionToken
           <|> Teintes.ExternalDSL.Language2.lineSeparator
 
 keyword :: Parser Terminal
-keyword = do allKeywordToken
+keyword =    allKeywordToken
          <|> newKeywordToken
          <|> removeKeywordToken
-         <|> showKeywordToken
+         <|> viewKeywordToken
 
 allKeywordToken :: Parser Terminal
-allKeywordToken = do P.keyword "all"
-                     pure AllKeyword
+allKeywordToken = const AllKeyword <$> P.keyword "all"
 
 newKeywordToken :: Parser Terminal
 newKeywordToken = const NewKeyword <$> P.keyword "new"
@@ -92,8 +147,8 @@ newKeywordToken = const NewKeyword <$> P.keyword "new"
 removeKeywordToken :: Parser Terminal
 removeKeywordToken = const RemoveKeyword <$> P.keyword "rm"
 
-showKeywordToken :: Parser Terminal
-showKeywordToken = const ShowKeyword <$> P.keyword "show"
+viewKeywordToken :: Parser Terminal
+viewKeywordToken = const ViewKeyword <$> P.keyword "view"
 
 operator :: Parser Terminal
 operator = do componentOpToken
@@ -118,6 +173,7 @@ identifierToken = token identifier'
 proportionToken :: Parser Terminal
 proportionToken = Proportion <$> integer
 
+-- TODO - Fix trailing new lines not parsing
 lineSeparator :: Parser Terminal
 lineSeparator = const LineSeparator <$> Teintes.ExternalDSL.Parser.lineSeparator
 
@@ -154,6 +210,10 @@ data Cmp     = Cmp Int String
                deriving (Eq,Show)
               
 
+toNonEmpty :: Cmps -> NonEmpty Component
+toNonEmpty (Cmps (Cmp p i) cs) = (Component p i) <| toNonEmpty cs
+toNonEmpty (SingleCmp (Cmp p i)) = (Component p i) :| []
+
 
 ast :: [Terminal] -> [(Program, [Terminal])]
 ast = parse' program
@@ -177,8 +237,8 @@ stmt = CmdStmt  <$> cmd
 
 cmd :: Parser' Cmd
 cmd = removeCmd
-  <|> showAllCmd
-  <|> showCmd
+  <|> viewAllCmd
+  <|> viewCmd
   <|> insCmpCmd
   <|> rmCmpCmd
 
@@ -187,13 +247,13 @@ removeCmd  = do removeKeyword
                 i <- identifier
                 pure (Remove i)
 
-showAllCmd :: Parser' Cmd
-showAllCmd = do showKeyword
+viewAllCmd :: Parser' Cmd
+viewAllCmd = do viewKeyword
                 allKeyword
                 pure DisplayAll
 
-showCmd :: Parser' Cmd
-showCmd    = do showKeyword
+viewCmd :: Parser' Cmd
+viewCmd    = do viewKeyword
                 i <- identifier
                 pure (Display i)
 
@@ -253,11 +313,11 @@ removeKeyword = satisfies isRemoveKeyword
     isRemoveKeyword RemoveKeyword = True
     isRemoveKeyword _             = False
 
-showKeyword :: Parser' Terminal
-showKeyword = satisfies isShowKeyword
+viewKeyword :: Parser' Terminal
+viewKeyword = satisfies isViewKeyword
   where
-    isShowKeyword ShowKeyword = True
-    isShowKeyword _           = False
+    isViewKeyword ViewKeyword = True
+    isViewKeyword _           = False
 
 
 assignmentOp :: Parser' Terminal
@@ -349,7 +409,8 @@ instance Monad Parser' where
 
 
 
--- We can make parser generic on input data too, ie. not only Char but Terminal, etc.
+-- We can make parser generic on input data too, ie. not only Char but Terminal,
+-- etc.
 item :: Parser' Terminal
 item = P' (\input -> case input of
                        [] -> []
@@ -358,3 +419,84 @@ item = P' (\input -> case input of
 satisfies :: (Terminal -> Bool) -> Parser' Terminal
 satisfies p = do x <- item
                  if p x then return x else empty
+
+
+---
+
+{-
+
+data Stmt    = CmdStmt Cmd
+             | DeclStmt Decl
+               deriving (Eq,Show)
+
+data Cmd     = Remove String
+             | DisplayAll
+             | Display String
+             | InsCmp Int String String
+             | RmCmp String String
+               deriving (Eq,Show)
+
+data Decl    = PureTone String String String String
+             | ImpureTone String Cmps
+               deriving (Eq,Show)
+
+data Cmps    = Cmps Cmp Cmps
+             | SingleCmp Cmp
+               deriving (Eq,Show)
+
+data Cmp     = Cmp Int String
+               deriving (Eq,Show)
+-}
+
+
+translate :: Program -> TeintesL ()
+translate program = translateProgram (Pure ()) program
+  where
+    translateProgram acc (Program stmts)    = translateStmts acc stmts
+    translateStmts   acc (Stmts stmt stmts) = translateStmts (translateStmt acc stmt) stmts
+    translateStmts   acc (SingleStmt stmt)  = translateStmt acc stmt
+    translateStmt    acc (CmdStmt cmd)      = translateCmd acc cmd
+    translateStmt    acc (DeclStmt decl)    = translateDecl acc decl
+    translateCmd     acc (Remove id)        = acc >> remove id  -- remove
+    translateCmd     acc (Display id)       = acc >> view id  -- view
+    translateCmd     acc DisplayAll         = undefined
+    translateCmd     acc (InsCmp p i j)     = acc >> insertComponent (Component p i) j
+    translateCmd     acc (RmCmp i j)        = acc >> removeComponent i j  -- removeComponent
+    translateDecl    acc (PureTone w x y z) = acc >> storePureTone (Pure.PureTone w x y z)  -- storePigment
+    translateDecl    acc (ImpureTone id cs) = acc >> storeImpureTone (Impure.ImpureTone id (toNonEmpty cs))
+
+
+interpret :: String -> IO ()
+interpret src = do
+    let [(tokens, rem)] = parse tokenize src
+    if not (null rem)
+    then putStrLn ("Lexical analysis error...\nRemaining input: " ++ rem)
+    else do let [(ast', trem)] = ast tokens
+            if not (null trem)
+            then putStrLn ("Syntax analysis error...\nRemaining input: " ++ show trem)
+            else runTeintesL (translate ast')
+
+-- We need to update the backend to implement these new functions...
+
+-- Symbol Table - Polymorphic ID Subsystem
+--   Have single ID symbol table that references data of different types,
+--   Pigment, Mixture, etc.
+--   All UIs then dont rely on Data Model, instead a simple ID
+--   How would this be implemented into the system?
+--   TODO - Investigate how type systems/ symbol tables are implemented
+
+-- determineResource :: ID -> Pigment | Mixture | Colour | Nothing ...
+--   given an ID return an optional resource value with corresponding ID
+--   Easy to implement given a Symbol Table
+
+-- display all
+--   determine how this works... How do we report resources?
+
+-- InsCmp
+--   add additional add mixture unit function that accepts components seq, not
+--   single component
+--   ensure 
+-- RmCmp
+--   add remove mixture unit/component function that filters out a resource
+--   (determined by a polymorphic id)
+

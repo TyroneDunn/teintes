@@ -87,12 +87,14 @@ somespace = do some (satisfies (\c -> generalCategory c == Space))
 
 -- Control chars are for testing, remove in production
 lineSeparator :: Parser ()
-lineSeparator = do some (satisfies (\c -> generalCategory c == LineSeparator
+lineSeparator = do space
+                   some (satisfies (\c -> generalCategory c == LineSeparator
                                           || c == '\n'
                                           || c == '\r'
                                           || c == '\x2028'
                                           || c == '\x2029'
                                           || c == '\x85' ))
+                   space
                    return ()
 
 identifier' :: Parser String
@@ -131,5 +133,6 @@ symbol xs = token (string xs)
 keyword :: String -> Parser String
 keyword xs = do space
                 s <- string xs
-                somespace
+                (somespace <|> lineSeparator)
+                space
                 return s

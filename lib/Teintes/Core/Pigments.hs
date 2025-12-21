@@ -1,6 +1,9 @@
 module Teintes.Core.Pigments
-  ( module Teintes.Core.Pigments.Domain
-  , module Teintes.Core.Pigments.Language ) where
+  ( module Teintes.Core.Pigments.Pigment
+  , module Teintes.Core.Pigments.Store
+  , module Teintes.Core.Pigments.Map
+  ) where
 
-import Teintes.Core.Pigments.Domain
-import Teintes.Core.Pigments.Language
+import Teintes.Core.Pigments.Pigment
+import Teintes.Core.Pigments.Store
+import Teintes.Core.Pigments.Map

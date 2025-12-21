@@ -1,6 +1,6 @@
 module Teintes.Data.File.IO where
 
-import Teintes.Core.App.Domain ( Result, failure, success, Error(..) )
+import Teintes.Core.App ( Result, failure, success, Error(..) )
 import Control.Exception ( IOException, try, displayException )
 import System.IO
   ( IOMode(ReadMode, WriteMode)

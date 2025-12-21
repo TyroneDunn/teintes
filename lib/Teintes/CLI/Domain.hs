@@ -1,0 +1,55 @@
+module Teintes.CLI.Domain where
+
+data Command
+  = Init
+  | Add Resource
+  | Remove ResourceId
+  | Modify Resource
+  | Show ShowResourceArgs 
+  deriving (Read,Show)
+
+data Resource
+  = Pigment PigmentArgs
+  | Mixture MixtureArgs
+  | MixtureUnit MixtureUnitArgs
+  | Colour ColourArgs
+  deriving (Read,Show)
+
+data ResourceId
+  = ColourId String
+  | MixtureId String
+  | PigmentId String
+  deriving (Read,Show)
+
+data ColourArgs
+  = PureArgs   { cid :: String, pigmentId :: String }
+  | ImpureArgs { cid :: String, mixtureId :: String }
+  deriving (Read,Show)
+
+data MixtureArgs = MixtureArgs
+  { mid :: String }
+  deriving (Read,Show)
+
+data MixtureUnitArgs = MixtureUnitArgs
+  { targetId :: String
+  , unitType :: String
+  , unitId   :: String
+  , quantity :: Int }
+  deriving (Read,Show)
+
+data PigmentArgs = PigmentArgs
+  { pid          :: String
+  , name         :: String
+  , code         :: String
+  , manufacturer :: String
+  , series       :: String }
+  deriving (Read,Show)
+
+data ShowResourceArgs
+  = ShowColoursArgs
+  | ShowColourArgs { id :: String }
+  | ShowMixturesArgs
+  | ShowMixtureArgs { id :: String }
+  | ShowPigmentsArgs
+  | ShowPigmentArgs  { id :: String }
+  deriving (Read,Show)

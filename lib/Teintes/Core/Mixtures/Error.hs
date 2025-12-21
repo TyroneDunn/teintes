@@ -1,0 +1,9 @@
+module Teintes.Core.Mixtures.Error where
+
+import Teintes.Core.App ( Error(..), ID, getID )
+
+mixtureAlreadyExists :: ID -> Error
+mixtureAlreadyExists mid = InvalidInput ("Mixture " ++ getID mid ++ " already exists")
+
+mixtureNotFound :: ID -> Error
+mixtureNotFound mid = ResourceNotFound ("Mixture '" ++ getID mid ++ "' not found")

@@ -1,6 +1,7 @@
 module Teintes.InternalDSLV2.QueryLanguage
     ( assertNotDependee
     , insertComponent
+    , insertComponents
     , remove
     , removeComponent
     , storeImpureTone
@@ -12,7 +13,7 @@ import Control.Monad.Free ( Free(..) )
 import Data.List ( intercalate )
 import Data.List.NonEmpty ( (<|) )
 import Teintes.CoreV2.App ( Error(..), ID, Result )
-import Teintes.CoreV2.Impure ( ImpureTone(..), Component(..) )
+import Teintes.CoreV2.Impure ( ImpureTone(..), Component(..), Components )
 import Teintes.CoreV2.Impure.Map ( ImpureTonesMap )
 import Teintes.CoreV2.Pure ( PureTone(..) )
 import Teintes.CoreV2.Symbol.Domain ( Symbol(..), SymbolType(..) )
@@ -21,18 +22,6 @@ import Teintes.InternalDSLV2.SystemLanguage ( TeintesL )
 import qualified Data.Map as Map
 import qualified Data.List.NonEmpty as NonEmpty
 import qualified Teintes.InternalDSLV2.SystemLanguage as TeintesL
-
-
-{- TODO - Define simplify impure tone command
-        - Define collect common components command
-
-  ~ simplify impure tone components
-  ~   get all proportion gcd
-  ~   div all proportions by gcd
-
-simplify should be a seperate command...
-if actively mixing a tone, there is some context for proportions
--}
 
 
 insertComponent :: Component -> ID -> TeintesL ()
@@ -50,20 +39,22 @@ insertComponent c@(Component _ cid) iid = do
             >> storeImpureTone (ImpureTone iid (c <| cs))
             >> return ()
 
-removeComponent :: ID -> ID -> TeintesL ()
-removeComponent cid iid = do
-    ei <- TeintesL.assertImpureToneExists iid
-          >> TeintesL.takeImpureTone iid
-    case ei of
+insertComponents :: Components -> ID -> TeintesL ()
+insertComponents cs iid = do
+    r <- TeintesL.assertImpureToneExists iid
+         >> ( foldl1 (>>)
+            . fmap (\(Component _ cid) -> TeintesL.assertSymbolExists cid) ) cs    
+    case r of
       Left error -> TeintesL.logError error
-      Right (ImpureTone _ cs) -> do
-        let cs' = NonEmpty.filter (\(Component _ cid') -> cid /= cid') cs
-        if null cs'
-        then TeintesL.storeImpureTone (ImpureTone iid cs)
-             >> TeintesL.logError (InvalidInput "No remaining component(s)")
-             -- TODO - ^ Use a more descriptive error type 
-        else TeintesL.storeImpureTone (ImpureTone iid (NonEmpty.fromList cs'))
-             >> return ()
+      Right _ -> do
+        ei <- TeintesL.takeImpureTone iid
+        case ei of
+          Left error' -> TeintesL.logError error'
+          Right (ImpureTone _ cs') -> 
+            TeintesL.removeSymbol iid
+            >> storeImpureTone (ImpureTone iid (cs <> cs'))
+            >> return ()
+
 
 remove :: String -> TeintesL ()
 remove x = do
@@ -81,6 +72,21 @@ remove x = do
             PureToneType   -> TeintesL.removePureTone x
                               >>  TeintesL.removeSymbol x
                               >>= handleError
+
+removeComponent :: ID -> ID -> TeintesL ()
+removeComponent cid iid = do
+    ei <- TeintesL.assertImpureToneExists iid
+          >> TeintesL.takeImpureTone iid
+    case ei of
+      Left error -> TeintesL.logError error
+      Right (ImpureTone _ cs) -> do
+        let cs' = NonEmpty.filter (\(Component _ cid') -> cid /= cid') cs
+        if null cs'
+        then TeintesL.storeImpureTone (ImpureTone iid cs)
+             >> TeintesL.logError (InvalidInput "No remaining component(s)")
+             -- TODO - ^ Use a more descriptive error type 
+        else TeintesL.storeImpureTone (ImpureTone iid (NonEmpty.fromList cs'))
+             >> return ()
 
 storeImpureTone :: ImpureTone -> TeintesL ()
 storeImpureTone i@(ImpureTone iid cs) = do

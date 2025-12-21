@@ -1,7 +1,7 @@
 module Main ( main ) where
 
 import System.IO ( BufferMode( NoBuffering ), hSetBuffering, stdout )
-import Teintes.ExternalDSL.Language2 ( interpret )
+import Teintes.ExternalDSL.Interpreter ( interpret )
 
 
 -- todo - Implement REPL interface

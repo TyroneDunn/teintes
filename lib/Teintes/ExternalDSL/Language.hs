@@ -336,7 +336,7 @@ satisfies p = do x <- item
 ---
 
 translate :: Program -> TeintesL ()
-translate program = translateProgram (Pure ()) program
+translate = translateProgram (Pure ())
   where
     translateProgram acc (Program stmts) =
       translateStmts acc stmts

@@ -1,6 +1,6 @@
 cabal-version:      3.0
 name:               teintes
-version:            0.1.1.0
+version:            0.1.2.0
 
 synopsis:           Embedded and external DSL experiments for a DSL for the description of demi-teintes and formal languages
 description:        See README.md for details
